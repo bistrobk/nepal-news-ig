@@ -1,0 +1,50 @@
+{
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: the day's top stories at a glance.\n\n1. Committee formed to study curbing price rises\n2. Congress says economy weakening under government inaction\n3. NAST staff protest science academy ordinance\n4. Health Ministry approves 977 new posts\n5. Australia tightens tourist visa rules, no extensions\n6. Nepal names 15-member World Cup playoff squad\n\nनेपालमा आज:\n१. मूल्यवृद्धि नियन्त्रणबारे अध्ययन समिति गठन\n२. सरकारी निष्क्रियताले अर्थतन्त्र कमजोर: कांग्रेस\n३. विज्ञान प्रज्ञा अध्यादेशविरुद्ध नास्ट कर्मचारी आन्दोलित\n४. स्वास्थ्य मन्त्रालयद्वारा ९७७ नयाँ पद स्वीकृत\n५. अष्ट्रेलियाको पर्यटक भिसा नियम कडा\n६. विश्वकप प्लेअफका लागि १५ सदस्यीय टोली\n\nWhich story matters most to you today?",
+ "hashtags": [
+  "NepalNews",
+  "TodayInNepal",
+  "NepaliNews",
+  "Nepal"
+ ],
+ "items": [
+  [
+   "Economy",
+   "Committee formed to study curbing price rises",
+   "मूल्यवृद्धि नियन्त्रणबारे अध्ययन समिति गठन"
+  ],
+  [
+   "Politics",
+   "Congress says economy weakening under government inaction",
+   "सरकारी निष्क्रियताले अर्थतन्त्र कमजोर: कांग्रेस"
+  ],
+  [
+   "Politics",
+   "NAST staff protest science academy ordinance",
+   "विज्ञान प्रज्ञा अध्यादेशविरुद्ध नास्ट कर्मचारी आन्दोलित"
+  ],
+  [
+   "Health",
+   "Health Ministry approves 977 new posts",
+   "स्वास्थ्य मन्त्रालयद्वारा ९७७ नयाँ पद स्वीकृत"
+  ],
+  [
+   "Diaspora",
+   "Australia tightens tourist visa rules, no extensions",
+   "अष्ट्रेलियाको पर्यटक भिसा नियम कडा, म्याद थप छैन"
+  ],
+  [
+   "Sport",
+   "Nepal names 15-member World Cup playoff squad",
+   "विश्वकप प्लेअफका लागि १५ सदस्यीय टोली घोषणा"
+  ]
+ ],
+ "story": {
+  "source": "SPARSHA",
+  "link": ""
+ },
+ "theme": "navy",
+ "image": "20261128-2121.jpg"
+}
