@@ -6,6 +6,10 @@ on:
       slug:
         description: 'Explainer name: posts media/explainer-<slug>.mp4 with explainers/<slug>.txt'
         required: true
+      platforms:
+        description: 'Where to post (back catalog: facebook,youtube)'
+        required: false
+        default: 'instagram,facebook,youtube'
 
 permissions:
   contents: write
@@ -22,6 +26,13 @@ jobs:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       SLUG: ${{ inputs.slug }}
+      PLATFORMS: ${{ inputs.platforms }}
+      # optional: a platform whose secrets are not set is skipped
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,23 +46,32 @@ jobs:
           python - <<'PY'
           import json, os
           from datetime import datetime
-          from bot import config, publish
+          from bot import config, crosspost, publish
           slug = os.environ["SLUG"]
+          want = [x.strip() for x in (os.environ.get("PLATFORMS") or "instagram,facebook,youtube").split(",")]
           name = f"explainer-{slug}.mp4"
           cap = open(f"explainers/{slug}.txt").read().strip()
-          mid = publish.post_reel(config.MEDIA / name, cap, video_url=f"{config.MEDIA_BASE}/{name}")
-          print("posted", mid)
+          entry = {"time": datetime.now(config.NPT).strftime("%Y-%m-%dT%H:%M+05:45"),
+                   "id": "", "type": "explainer", "category": "Explainer",
+                   "headline_en": cap.splitlines()[0], "source": "own analysis", "link": "", "slug": slug}
+          if "instagram" in want:
+              mid = publish.post_reel(config.MEDIA / name, cap, video_url=f"{config.MEDIA_BASE}/{name}")
+              print("instagram: posted", mid)
+              entry["id"] = str(mid)
+          other = crosspost.post_all(config.MEDIA / name, cap, [w for w in want if w != "instagram"])
+          entry.update({k: v for k, v in other.items()})
           p = config.STATE / "posted.json"
           log = json.loads(p.read_text())
-          log.append({"time": datetime.now(config.NPT).strftime("%Y-%m-%dT%H:%M+05:45"),
-                      "id": str(mid), "type": "explainer", "category": "Explainer",
-                      "headline_en": cap.splitlines()[0], "source": "own analysis", "link": ""})
+          if entry["id"] or other:
+              log.append(entry)
           p.write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n")
+          if other and all(v.startswith("error") for v in other.values()) and "instagram" not in want:
+              raise SystemExit("every platform failed")
           PY
       - name: Save post log
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add state/posted.json
-          git commit -m "posted explainer: $SLUG"
+          git commit -m "posted explainer: $SLUG ($PLATFORMS)"
           git pull --rebase && git push

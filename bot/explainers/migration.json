@@ -1,0 +1,86 @@
+{
+  "slug": "migration",
+  "mood": "story",
+  "captions": "clean",
+  "source": "Source: Census 2001–2021 (NSO) · own analysis",
+  "charts": "~/nepal-migration/charts",
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Why do so many Nepalis leave home?",
+      "say": "This is Nepal, explained. Today's question is a simple one. Why do so many Nepalis leave home?",
+      "photo": "airport_7.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "2.2M",
+      "sub": "Nepalis live abroad · about 1 in 13",
+      "say": "Right now, about two point two million people from Nepal live abroad. That's roughly one in every thirteen of us.",
+      "photo": "airport_1.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "3% → 0%",
+      "sub": "of district differences explained by conflict",
+      "say": "You might think people leave because of conflict. That was my guess too. But when I looked at the census data, conflict explained almost nothing. Three percent at first, and then close to zero.",
+      "photo": "mugu.jpg"
+    },
+    {
+      "kind": "chart",
+      "img": "12_what_explains.png",
+      "label": "Province: 52% → 64%",
+      "say": "What mattered far more was where you were born. Your province explained about half of the difference between districts. Later, it explained almost two thirds.",
+      "photo": "ghyakar.jpg"
+    },
+    {
+      "kind": "chart",
+      "img": "02_maps_destination.png",
+      "crop": [
+        0,
+        195,
+        1737,
+        980
+      ],
+      "label": "Far west: 92% of migrants go to India",
+      "say": "And where people go depends on where they start. In the far west, ninety two percent of migrants go to India. In the western hills, most head to the Gulf or to Malaysia.",
+      "photo": "mugu.jpg"
+    },
+    {
+      "kind": "chart",
+      "img": "09_study_map.png",
+      "label": "Kathmandu: 27.5 students abroad per 1,000",
+      "say": "Students tell a different story. In Kathmandu, there are twenty seven students abroad for every thousand people. In Dailekh, students are less than one percent of the people who left.",
+      "photo": "kathmandu.jpg"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Richer districts send students.",
+        "Poorer districts send workers."
+      ],
+      "say": "So richer districts send students. Poorer districts send workers.",
+      "photo": "dailekh.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "+10%",
+      "sub": "population growth, 2011–2021 · yet 34 of 75 districts shrank",
+      "say": "Here's the part that surprised me most. Between two thousand eleven and two thousand twenty one, Nepal's population grew by ten percent. Yet thirty four of its seventy five districts got smaller.",
+      "photo": "empty_road.jpg"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Patterns, not causes.",
+        "Leaving follows roads, money and family networks."
+      ],
+      "say": "These are patterns, not causes. But they show that leaving home is not random. It follows roads, money, and family networks.",
+      "photo": "airport_2.jpg"
+    },
+    {
+      "kind": "outro",
+      "say": "Thanks for watching. Follow for the next one."
+    }
+  ],
+  "photos": "drafts/migration/photos"
+}

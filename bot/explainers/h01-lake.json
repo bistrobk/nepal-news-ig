@@ -1,0 +1,162 @@
+{
+  "slug": "h01-lake",
+  "mood": "dramatic",
+  "captions": "clean",
+  "source": "Sources: Sakai et al., Earth, Planets and Space (2016) · Swayambhu Purana",
+  "charts": "",
+  "series": {
+    "ep": 1,
+    "hook": "shocking",
+    "length": 60
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Kathmandu was once underwater",
+      "say": "Kathmandu, the city of temples, used to be the bottom of a lake.",
+      "photo": [
+        "aerial.jpg",
+        {
+          "file": "durbar.jpg",
+          "at": "temples"
+        },
+        {
+          "file": "nasa-ktm.jpg",
+          "at": "bottom"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "So where did",
+        "all the water go?"
+      ],
+      "say": "Not a pond. A lake that filled the whole valley. So where did all that water go?",
+      "photo": [
+        "ranipokhari.jpg",
+        {
+          "file": "aster.jpg",
+          "at": "valley"
+        },
+        {
+          "file": "bagmati.jpg",
+          "at": "water"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "The legend:",
+        "one sword, one cut."
+      ],
+      "say": "Ask the old stories. The Swayambhu Purana says the valley was a lake, with a lotus glowing in the middle. A bodhisattva, Manjushri, came from the north, raised his sword, and cut through the hills at Chobhar. The water rushed out, and people could finally live here.",
+      "photo": [
+        "purana.jpg",
+        {
+          "file": "stupa.jpg",
+          "at": "lotus"
+        },
+        {
+          "file": "manjushri-bronze.jpg",
+          "at": "Manjushri"
+        },
+        {
+          "file": "rim.jpg",
+          "at": "north"
+        },
+        {
+          "file": "manjushri.jpg",
+          "at": "sword"
+        },
+        {
+          "file": "chobhar.jpg",
+          "at": "Chobhar"
+        },
+        {
+          "file": "gorge-mist.jpg",
+          "at": "rushed"
+        },
+        {
+          "file": "ktm1925.jpg",
+          "at": "people"
+        }
+      ]
+    },
+    {
+      "kind": "stat",
+      "big": "1 million years",
+      "sub": "since the lake formed, geologists say",
+      "say": "Now ask the geologists. They say the lake was real. It formed about a million years ago, when moving rock blocked the rivers in the south.",
+      "photo": [
+        "ridges.jpg",
+        {
+          "file": "sat-ktm.jpg",
+          "at": "million"
+        },
+        {
+          "file": "ridges.jpg",
+          "at": "rock"
+        },
+        {
+          "file": "river-bend.jpg",
+          "at": "rivers"
+        }
+      ]
+    },
+    {
+      "kind": "stat",
+      "big": "12,000",
+      "sub": "years ago: the last water drains",
+      "say": "It didn't drain in one day. The water dropped in stages, maybe after big earthquakes. The last of it was gone about twelve thousand years ago, most likely through the same gorge at Chobhar.",
+      "photo": [
+        "bagmati.jpg",
+        {
+          "file": "sat-ktm2.jpg",
+          "at": "stages"
+        },
+        {
+          "file": "quake2015.jpg",
+          "at": "earthquakes"
+        },
+        {
+          "file": "valley.jpg",
+          "at": "last"
+        },
+        {
+          "file": "chobhar.jpg",
+          "at": "gorge"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "The lake left",
+        "black, fertile soil."
+      ],
+      "say": "And the lake left a gift. Thick black clay at the bottom, called kalimati. It made the valley floor very fertile, one reason so many people came to farm and live here.",
+      "photo": [
+        "fields.jpg",
+        {
+          "file": "rice.jpg",
+          "at": "fertile"
+        },
+        {
+          "file": "terraces.jpg",
+          "at": "farm"
+        },
+        {
+          "file": "aerial.jpg",
+          "at": "live"
+        }
+      ]
+    },
+    {
+      "kind": "outro",
+      "say": "So the legend and the science point to the same gorge. Next time: a baby born in a garden in Lumbini, who changed half of Asia."
+    }
+  ],
+  "photos": "drafts/h01-lake/photos"
+}

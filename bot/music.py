@@ -1,7 +1,7 @@
 """Short background tracks made from scratch (no copyright, so Instagram never mutes them).
 
 make(path, seconds, mood, hits)  writes a mono 16-bit WAV.
-mood: urgent | serious | upbeat | calm | somber
+mood: urgent | serious | upbeat | calm | somber | dramatic
 hits: times in seconds for scene changes; each gets a whoosh, the first one an impact.
 
 Standard library only. ffmpeg resamples it when the video is muxed.
@@ -22,6 +22,7 @@ MOODS = {
     "upbeat": (116, [[-2, 2, 5], [5, 9, 12], [7, 10, 14], [3, 7, 10]], "four", True),  # G D Em C
     "calm": (80, [[6, 10, 13, 17], [3, 6, 10, 13], [-1, 3, 6, 10], [1, 5, 8, 12]], "soft", True),
     "somber": (66, [[3, 6, 10], [-1, 3, 6], [6, 10, 13], [1, 5, 8]], None, False),   # Cm Ab Eb Bb
+    "dramatic": (76, [[0, 3, 7], [-4, 0, 3], [5, 8, 12], [-5, -1, 2]], "epic", False),  # Am F Dm E
 }
 
 
@@ -63,6 +64,18 @@ def _kick(amp=1.0):
         f = 45 + 95 * math.exp(-t * 28)
         ph += TAU * f / SR
         out.append(math.sin(ph) * math.exp(-t * 11) * amp)
+    return out
+
+
+def _tom(amp=1.0, f0=70, length=.6):
+    """Low drum: pitched sine that bends down, with a soft noise skin hit."""
+    out, ph = [], 0.0
+    for i in range(int(length * SR)):
+        t = i / SR
+        f = f0 * (1 + .6 * math.exp(-t * 18))
+        ph += TAU * f / SR
+        skin = random.uniform(-1, 1) * math.exp(-t * 60) * .25
+        out.append((math.sin(ph) * math.exp(-t * 5.5) + skin) * amp)
     return out
 
 
@@ -120,7 +133,15 @@ def make(path, seconds, mood="serious", hits=()):
             for det in (-0.08, 0.08):
                 _osc(pad, start, bar + int(.15 * SR), hz(s + 12 + det), SAW, .07, .35, .5)
         root = chords[b % len(chords)][0]
-        if drums == "drive":  # pulsing 8th-note bass
+        if drums == "epic":  # low 8th-note ostinato, accent on the beat, plus a held sub
+            for k in range(8):
+                _osc(music, start + int(k * beat / 2 * SR), int(beat / 2 * SR * .8), hz(root - 12),
+                     SAW if k % 2 == 0 else SOFT, .16 if k % 2 == 0 else .10, .004, .06)
+            _osc(music, start, bar, hz(root - 24), SINE, .30, .2, .5)
+            top = chords[b % len(chords)][-1] + 24  # slow high string line
+            for det in (-0.06, 0.06):
+                _osc(pad, start, bar + int(.15 * SR), hz(top + det), SAW, .035, .8, .6)
+        elif drums == "drive":  # pulsing 8th-note bass
             for k in range(8):
                 _osc(music, start + int(k * beat / 2 * SR), int(beat / 2 * SR * .9), hz(root - 12),
                      SOFT, .30, .005, .05)
@@ -140,14 +161,24 @@ def make(path, seconds, mood="serious", hits=()):
 
     # drums
     kick, hat = _kick(.9), _noise(.04, 90, amp=.25)
+    tom, boom, tom_lo = _tom(.8), _tom(1.0, 55), _tom(.5, 80)
     snare = _noise(.18, 22, hp=False, amp=.32, lp=.5)
     nbeats = int(seconds / beat) + 1
     for k in range(nbeats):
         t0 = int(k * beat * SR)
         if drums is None:
             continue
+        if drums == "epic":  # taiko-like toms: boom on 1, rolling hits into bar 2 and 4
+            pat = k % 8
+            if pat in (0, 4):
+                _add(music, t0, boom)
+            if pat in (6, 7):
+                for h in (0, .5):
+                    _add(music, t0 + int(h * beat * SR), tom if pat == 7 or h else tom_lo)
+            if pat in (2, 6) and k % 16 >= 8:
+                _add(music, t0, [v * .7 for v in snare])
         on_kick = {"drive": True, "four": True, "lofi": k % 4 in (0, 2) or k % 8 == 7,
-                   "soft": k % 4 == 0}[drums]
+                   "soft": k % 4 == 0, "epic": k % 8 in (0, 4)}[drums]
         if on_kick:
             _add(music, t0, kick)
             for j in range(int(.22 * SR)):  # sidechain the pad under each kick
@@ -155,16 +186,20 @@ def make(path, seconds, mood="serious", hits=()):
                     duck[t0 + j] = min(duck[t0 + j], .35 + .65 * j / (.22 * SR))
         if drums in ("lofi", "four", "drive") and k % 2 == 1:
             _add(music, t0, snare)
-        if drums != "soft":
+        if drums not in ("soft", "epic"):
             for h in (0, .5):
                 _add(music, t0 + int(h * beat * SR), hat if h else [v * .5 for v in hat])
 
     # sound design synced to the cuts
     sfx = [0.0] * total
+    epic = drums == "epic"
     for n, t in enumerate(hits):
-        w = _whoosh()
-        _add(sfx, int(t * SR) - len(w), [v * .45 for v in w])
-        if n == 0:
+        w = _whoosh(1.2 if epic else .7)
+        _add(sfx, int(t * SR) - len(w), [v * (.6 if epic else .45) for v in w])
+        if epic:  # boom + rumble on every cut
+            _add(sfx, int(t * SR), _tom(1.1, 42, 1.2))
+            _add(sfx, int(t * SR), _noise(.9, 4, hp=False, amp=.14, lp=.04))
+        elif n == 0:
             _add(sfx, int(t * SR), [v * 1.1 for v in _kick()])
             _add(sfx, int(t * SR), _noise(.5, 6, hp=False, amp=.18, lp=.08))
 

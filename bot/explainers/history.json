@@ -1,0 +1,82 @@
+{
+  "slug": "history",
+  "mood": "dramatic",
+  "captions": "clean",
+  "source": "Sources: Britannica · Whelpton, A History of Nepal (2005)",
+  "charts": "",
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Nepal's history in 90 seconds",
+      "say": "This is Nepal, explained. Today, the whole history of Nepal, in about ninety seconds.",
+      "photo": "changu.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "464 AD",
+      "sub": "Nepal's oldest dated inscription · Licchavi era",
+      "say": "It starts in the Kathmandu Valley. The Licchavi kings ruled here for centuries. Their stone inscription at Changu Narayan, from four sixty four AD, is the oldest dated record we have.",
+      "photo": "changu.jpg"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Mallas: one valley,",
+        "three kingdoms."
+      ],
+      "say": "Then came the Mallas. They built the temples and palace squares we still see today. But by the late fourteen hundreds, the valley had split into three rival kingdoms. Kathmandu, Patan and Bhaktapur.",
+      "photo": "patan.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "1768",
+      "sub": "Prithvi Narayan Shah takes Kathmandu",
+      "say": "In seventeen sixty eight, Prithvi Narayan Shah, the king of the small hill state of Gorkha, took Kathmandu. Dozens of small states were joined into one country. Modern Nepal was born.",
+      "photo": "pns.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "1816",
+      "sub": "Treaty of Sugauli · about a third of the land lost",
+      "say": "Nepal kept growing, until it ran into the British East India Company. After a two year war, the Treaty of Sugauli in eighteen sixteen took away about a third of its land. But Nepal was never colonised.",
+      "photo": "sugauli.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "104 years",
+      "sub": "of Rana rule · 1846–1951",
+      "say": "In eighteen forty six, Jung Bahadur Rana seized power in the Kot massacre. For one hundred and four years, his family ruled as prime ministers, and the king was only a figurehead. Nepal was closed to the world.",
+      "photo": "jung.jpg"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "1951: democracy.",
+        "1960: the king takes it back."
+      ],
+      "say": "In nineteen fifty one, a revolt ended Rana rule and brought democracy. It did not last. In nineteen sixty, King Mahendra dismissed the elected government, and banned political parties for thirty years.",
+      "photo": "tribhuvan.jpg"
+    },
+    {
+      "kind": "stat",
+      "big": "17,000",
+      "sub": "killed in the civil war · 1996–2006",
+      "say": "A people's movement brought parties back in nineteen ninety. Six years later, the Maoists started a war. In two thousand one, King Birendra and much of his family were shot dead in the palace. By the time peace came in two thousand six, about seventeen thousand people had been killed.",
+      "photo": "narayanhiti.jpg"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "2008: the monarchy ends.",
+        "2015: a new constitution."
+      ],
+      "say": "In two thousand eight, Nepal became a republic. Two hundred and forty years of Shah kings were over. And in two thousand fifteen, a new constitution split the country into seven provinces.",
+      "photo": "singha.jpg"
+    },
+    {
+      "kind": "outro",
+      "say": "That's Nepal in ninety seconds. Follow for the next one."
+    }
+  ],
+  "photos": "drafts/history/photos"
+}
