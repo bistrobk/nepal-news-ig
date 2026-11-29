@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reels Uploader: TikTok login</title>
+<body style="font:16px/1.5 system-ui;max-width:680px;margin:40px auto;padding:0 16px">
+<h1>TikTok login</h1>
+<p id="msg">Reading the reply from TikTok...</p>
+<p><input id="code" readonly style="width:100%;font:14px monospace;padding:8px" hidden></p>
+<p><button id="copy" hidden>Copy code</button></p>
+<p><a href="./">Reels Uploader</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+<script>
+const q = new URLSearchParams(location.search), msg = document.getElementById("msg");
+if (q.get("code")) {
+  const box = document.getElementById("code"), btn = document.getElementById("copy");
+  box.value = q.get("code"); box.hidden = btn.hidden = false;
+  msg.textContent = "Access allowed. Copy this one-time code and paste it into the terminal. It works once and expires in a few minutes.";
+  btn.onclick = () => { navigator.clipboard.writeText(box.value); btn.textContent = "Copied"; };
+  history.replaceState(null, "", location.pathname);
+} else {
+  msg.textContent = "TikTok did not send a code" + (q.get("error") ? ": " + q.get("error") + " " + (q.get("error_description") || "") : ".");
+}
+</script>
+</body>

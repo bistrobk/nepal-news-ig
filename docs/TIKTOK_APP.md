@@ -10,6 +10,8 @@ TikTok **inbox as a draft** and you tap Post in the app (this needs a smaller re
 2. Manage apps → Connect an app → type: **Individual / personal use**.
 3. Fill the fields below. Add products: **Login Kit** and **Content Posting API**
    (turn on **Direct Post**). Scopes: `user.info.basic`, `video.publish`, `video.upload`.
+   Login Kit > Web > Redirect URI: `https://bistrobk.github.io/nepal-news-ig/site/tiktok-callback.html`
+   Then run `.venv-tts/bin/python -m bot.tiktok_auth draft` (or `direct` once Direct Post is approved).
 4. URLs it asks for: website, privacy policy, terms of service. TikTok checks you own the site
    (a file or DNS record). The simplest free option is GitHub Pages on this repo; tell Claude if you
    want that set up. Draft pages are in `docs/site/`.
