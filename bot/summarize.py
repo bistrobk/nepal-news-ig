@@ -23,6 +23,9 @@ Writing rules:
 - caption: hook line, English summary (2-3 sentences), Nepali summary (2-3 sentences),
   one question to invite comments, then "Source: <outlet>". No hashtags in caption.
 - hashtags: 4 tags, no '#', mix of broad (NepalNews) and topic tags.
+- stat: the single key figure from the story exactly as given (e.g. '172-98', '5°C', 'Rs 1,200'),
+  max 10 characters, or an empty string if the story has no clear key number.
+- stat_label: max 6 words saying what the figure is (e.g. 'votes in favour'), or empty if no stat.
 """
 
 SCHEMA = {
@@ -39,9 +42,11 @@ SCHEMA = {
         "points_en": {"type": "array", "items": {"type": "string"}},
         "caption": {"type": "string"},
         "hashtags": {"type": "array", "items": {"type": "string"}},
+        "stat": {"type": "string"},
+        "stat_label": {"type": "string"},
     },
     "required": ["ok", "index", "category", "headline_ne", "headline_en",
-                 "points_ne", "points_en", "caption", "hashtags"],
+                 "points_ne", "points_en", "caption", "hashtags", "stat", "stat_label"],
     "additionalProperties": False,
 }
 

@@ -40,14 +40,17 @@ def prepare(reel=False, save=True):
         theme = "navy" if post["category"] in config.NAVY_TOPICS else "light"
     elif theme == "mix":  # alternate navy / light, one post each
         theme = ("navy", "light")[len(posted) % 2]
-    render.card(post, img, theme)
+    photo = None  # the story's own photo (og:image), shared by the card and the reel
+    if (os.environ.get("CARD_PHOTOS", "1") == "1" or (reel and os.environ.get("REEL_PHOTOS", "1") == "1")) \
+            and post.get("story", {}).get("link"):
+        photo = fetch.og_image(post["story"]["link"], config.MEDIA / f"{stamp}-photo.jpg")
+    render.card(post, img, theme, photo if os.environ.get("CARD_PHOTOS", "1") == "1" else None)
     post["theme"] = theme
     post["image"] = img.name
     if reel:
         vid = config.MEDIA / f"{stamp}.mp4"
-        photo = None
-        if os.environ.get("REEL_PHOTOS", "1") == "1" and post.get("story", {}).get("link"):
-            photo = fetch.og_image(post["story"]["link"], config.MEDIA / f"{stamp}-photo.jpg")
+        if os.environ.get("REEL_PHOTOS", "1") != "1":
+            photo = None
         try:
             from . import reel as motion
             motion.make(post, photo, vid, theme)

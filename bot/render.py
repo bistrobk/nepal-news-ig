@@ -161,50 +161,145 @@ def footer(d, left, t):
     d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=t["accent"])
 
 
-def card(post, path, theme=None):
+def photo_band(img, photo, top, t):
+    """Story photo from `top` to the bottom edge: cover-cropped, tinted toward forest,
+    fading in from the background at the top and sinking dark behind the footer."""
+    try:
+        src = Image.open(photo).convert("RGB")
+    except Exception:
+        return False
+    ph = H - top
+    sw, sh = src.size
+    s = max(W / sw, ph / sh)
+    src = src.resize((max(W, int(sw * s + 0.5)), max(ph, int(sh * s + 0.5))), Image.LANCZOS)
+    x0, y0 = (src.width - W) // 2, int((src.height - ph) * 0.4)
+    band = src.crop((x0, y0, x0 + W, y0 + ph))
+    band = Image.blend(band, Image.new("RGB", band.size, t["bg2"]), 0.22)
+    mask = Image.new("L", (1, ph))
+    fade = min(200, ph // 2)
+    for y in range(ph):
+        mask.putpixel((0, y), int(255 * min(1.0, y / fade) ** 1.6))
+    img.paste(band, (0, top), mask.resize((W, ph)))
+    # dark floor so the footer and hint stay readable
+    floor = 330
+    shade = Image.new("L", (1, floor))
+    for y in range(floor):
+        shade.putpixel((0, y), int(238 * (y / floor) ** 1.8))
+    img.paste(Image.new("RGB", (W, floor), t["bg2"]), (0, H - floor), shade.resize((W, floor)))
+    return True
+
+
+def card(post, path, theme=None, photo=None):
     t = THEMES.get(theme or config.THEME, THEMES["sparsha"])
     img = backdrop(t)
     d = header(img, post["category"], t)
-
-    # headline: biggest size that fits in 4 lines, full width
     hw = W - 2 * PAD
-    for size in (96, 88, 80, 72, 64, 58):
-        hf = font("NotoSans.ttf", size, "ExtraBold")
-        lines = wrap(d, post["headline_en"], hf, hw)
-        if len(lines) <= 4:
+    TOP, LIMIT = 292, 1150  # content runs from TOP down to LIMIT (hint + footer below)
+    PHOTO_MIN = 420         # photo needs at least this much height at the bottom
+
+    ne = post.get("headline_ne", "") if RAQM else ""
+    nf = font("NotoSansDevanagari.ttf", 52, "Bold")
+    ne_lines = wrap(d, ne, nf, hw)[:2] if ne else []
+    stat = (post.get("stat") or "").strip()[:12]
+    stat_label = (post.get("stat_label") or "").strip()
+    sf = font("NotoSans.ttf", 150, "ExtraBold")
+    lf = font("NotoSans.ttf", 32, "SemiBold")
+    pf = font("NotoSans.ttf", 34, "Regular")
+    blocks = [wrap(d, p, pf, hw - 40)[:2] for p in post["points_en"][:3]]
+    LH, PGAP = 48, 26
+
+    def stat_layout():
+        if not stat:
+            return 0, [], 0
+        sw = d.textlength(stat, font=sf)
+        room = hw - sw - 36
+        side = wrap(d, stat_label, lf, room) if room > 260 else []
+        if stat_label and side and len(side) <= 3:
+            return 160, side, sw + 36   # label beside the number
+        below = wrap(d, stat_label, lf, hw)[:2] if stat_label else []
+        return 160 + len(below) * 42, below, 0
+
+    st_h, st_lines, st_dx = stat_layout()
+
+    def height(size, nlines, nblocks):
+        h = nlines * int(size * 1.06) + 26 + 8 + 34 + len(ne_lines) * 72
+        if stat:
+            h += 30 + st_h
+        if nblocks:
+            h += 44 + sum(len(b) * LH + PGAP for b in blocks[:nblocks]) - PGAP
+        return h
+
+    # pick the biggest headline that fits; with a photo, keep room for it (drop a point, then the photo, if tight)
+    sizes = (128, 116, 106, 96, 88, 80, 72, 64, 58)
+    plan = None
+    # a photo is only worth it if the headline stays big
+    for use_photo, nb, min_size in ((bool(photo), 3, 88), (bool(photo), 2, 80), (False, 3, 0)):
+        limit = (H - PHOTO_MIN - 40) if use_photo else LIMIT
+        for size in (z for z in sizes if z >= min_size):
+            hf = font("NotoSans.ttf", size, "ExtraBold")
+            lines = wrap(d, post["headline_en"], hf, hw)
+            if len(lines) <= 4 and TOP + height(size, len(lines), nb) <= limit:
+                plan = (use_photo, nb, size, hf, lines)
+                break
+        if plan:
             break
-    lines = lines[:4]
-    y = 292
+    if not plan:  # very long text: smallest size, cut to fit
+        hf = font("NotoSans.ttf", 58, "ExtraBold")
+        plan = (False, 2, 58, hf, wrap(d, post["headline_en"], hf, hw)[:4])
+    use_photo, nb, size, hf, lines = plan
+
+    # spare room (no photo): spread it between the blocks so the card is full, not top-heavy
+    spare = LIMIT - TOP - height(size, len(lines), nb) if not use_photo else 0
+    gap = min(70, max(0, spare) // 4)
+    y = TOP + (min(40, max(0, spare - 3 * gap)) if not use_photo else 0)
+
+    content_end_guess = TOP + height(size, len(lines), nb)
+    if use_photo and not photo_band(img, photo, content_end_guess - 60, t):
+        use_photo = False
+    d = ImageDraw.Draw(img)
+
     for ln in lines:
         d.text((PAD, y), ln, font=hf, fill=t["ink"])
-        y += int(size * 1.08)
+        y += int(size * 1.06)
     y += 26
-    d.rectangle([PAD, y, PAD + 96, y + 8], fill=t["accent"])  # brand bar
+    d.rectangle([PAD, y, PAD + 110, y + 8], fill=t["accent"])  # brand bar
     y += 34
+    for ln in ne_lines:
+        d.text((PAD, y), ln, font=nf, fill=t["ink"])
+        y += 72
 
-    # Nepali headline under the bar (needs shaping)
-    ne = post.get("headline_ne", "") if RAQM else ""
-    if ne:
-        nf = font("NotoSansDevanagari.ttf", 44, "Bold")
-        for ln in wrap(d, ne, nf, hw)[:2]:
-            d.text((PAD, y), ln, font=nf, fill=t["second"])
-            y += 62
-    head_end = y
+    if stat:
+        y += 30 + gap
+        d.text((PAD, y - 20), stat, font=sf, fill=t["accent"])
+        if st_dx:  # label beside, centred on the number
+            ly = y + 92 - len(st_lines) * 21
+            for ln in st_lines:
+                d.text((PAD + st_dx, ly), ln, font=lf, fill=t["second"])
+                ly += 42
+            y += st_h
+        else:
+            y += 160
+            for ln in st_lines:
+                d.text((PAD, y), ln, font=lf, fill=t["second"])
+                y += 42
 
-    # points
-    pf = font("NotoSans.ttf", 32, "Regular")
-    blocks = [wrap(d, p, pf, hw - 44)[:2] for p in post["points_en"][:3]]
-    lh, gap = 44, 22
-    y = head_end + 44
-    for b in blocks:
-        if y + len(b) * lh > 1185:
-            break
-        cy = y + 23
-        d.ellipse([PAD + 2, cy - 7, PAD + 16, cy + 7], fill=t["accent"])
-        for ln in b:
-            d.text((PAD + 44, y), ln, font=pf, fill=t["ink"])
-            y += lh
-        y += gap
+    if nb:
+        y += 44 + gap
+        for b in blocks[:nb]:
+            d.rectangle([PAD, y + 8, PAD + 6, y + len(b) * LH - 8], fill=t["accent"])  # vermilion bar
+            for ln in b:
+                d.text((PAD + 40, y), ln, font=pf, fill=t["ink"])
+                y += LH
+            y += PGAP
+
+    # hint that the full story is in the caption
+    hf2 = font("NotoSans.ttf", 24, "SemiBold")
+    hint = "More in caption"
+    hx = W - PAD - 26 - d.textlength(hint, font=hf2)
+    d.text((hx, 1170), hint, font=hf2, fill=t["ink"] if use_photo else t["muted"])
+    ax, ay = W - PAD - 9, 1186
+    d.line([ax, ay - 12, ax, ay + 8], fill=t["accent"], width=4)
+    d.polygon([(ax - 9, ay + 2), (ax + 9, ay + 2), (ax, ay + 13)], fill=t["accent"])
 
     footer(d, f"Source: {post['story']['source']}", t)
     img.save(path, "JPEG", quality=92)
