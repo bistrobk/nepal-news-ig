@@ -5,6 +5,8 @@ frames of the explainer reels. Layout from top to bottom:
   progress line + vermilion dot · mono label (NO. 014 · TOPIC) · big number (slash in vermilion)
   · English sentence · lighter Nepali line · footer (स avatar, handle, mono timer/date)
 """
+import re
+
 from PIL import Image, ImageDraw, ImageFilter
 
 from . import config
@@ -57,11 +59,40 @@ def field(w, h, p):
     return img
 
 
-def big_number(d, x, y, text, fnt, p):
-    """Draw the stat; '/' and '%' in the accent colour. Returns width."""
+DEVA = re.compile(r"[\u0900-\u097F]")
+
+
+def stat_runs(text):
+    """Split the stat into runs drawn whole (so Devanagari shapes): (text, is_accent, is_deva)."""
+    runs = []
     for ch in text:
-        d.text((x, y), ch, font=fnt, fill=p["accent"] if ch in "/%" else p["ink"])
-        x += d.textlength(ch, font=fnt)
+        acc, dev = ch in "/%", bool(DEVA.match(ch))
+        if ch == " " and runs:
+            dev = runs[-1][2]
+        if runs and runs[-1][1] == acc and runs[-1][2] == dev and not acc:
+            runs[-1][0] += ch
+        else:
+            runs.append([ch, acc, dev])
+    return runs
+
+
+def stat_fonts(size):
+    return font("NotoSans.ttf", size, "ExtraBold"), font("NotoSansDevanagari.ttf", int(size * 0.9), "ExtraBold")
+
+
+def stat_width(d, text, size):
+    lat, dev = stat_fonts(size)
+    return sum(d.textlength(t, font=dev if v else lat) for t, a, v in stat_runs(text))
+
+
+def big_number(d, x, y, text, size, p):
+    """Draw the stat; '/' and '%' in the accent colour, Devanagari in its own font. Returns end x."""
+    lat, dev = stat_fonts(size)
+    base = y + lat.getmetrics()[0]
+    for t, acc, isdev in stat_runs(text):
+        f = dev if isdev else lat
+        d.text((x, base), t, font=f, fill=p["accent"] if acc else p["ink"], anchor="ls")
+        x += d.textlength(t, font=f)
     return x
 
 
@@ -114,10 +145,8 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
     big = (big or "").strip()
     if big:
         bsize = 420 if tall else 300
-        bf = font("NotoSans.ttf", bsize, "ExtraBold")
-        while bsize > 120 and d.textlength(big, font=bf) > hw:
+        while bsize > 120 and stat_width(d, big, bsize) > hw:
             bsize -= 10
-            bf = font("NotoSans.ttf", bsize, "ExtraBold")
         sizes, weight, maxl = ((96, 88, 80, 72, 64, 58) if tall else (78, 72, 66, 60, 54, 48)), "Bold", 4
     else:   # title mode: the headline is the hero
         bsize = 0
@@ -130,7 +159,7 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
             break
     en = en[:maxl]
     lh = int(es * (1.12 if big else 1.06))
-    nf = font("NotoSansDevanagari.ttf", 54 if tall else 46, "Regular")
+    nf = font("NotoSansDevanagari.ttf", 56 if tall else 48, "SemiBold")
     ne = wrap(d, line_ne, nf, hw)[:2] if (line_ne and RAQM) else []
 
     num_h = int(bsize * 0.92) + 40 if big else 0
@@ -140,7 +169,7 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
     y = max(top, top + (foot - top - block) // 2 - (60 if tall else 20))
 
     if big:
-        big_number(d, pad - bsize * 0.04, y - bsize * 0.18, big, bf, p)
+        big_number(d, pad - bsize * 0.04, y - bsize * 0.18, big, bsize, p)
         y += num_h
     for ln in en:
         d.text((pad, y), ln, font=ef, fill=p["ink"])

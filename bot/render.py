@@ -391,7 +391,7 @@ def reel(card_path, out_path, seconds=10, mood=None, tall=False):
 
 def slideshow(slides, out_path, seconds=None, mood="serious", each=2.4, fade=0.35):
     """Several 1080x1920 stills as one Reel: slow zoom on each, quick cross-fades, and a
-    music track (bot.music) with a whoosh on every cut. Returns the path."""
+    music track (bot.music), no sound effects. Returns the path."""
     import tempfile
     from pathlib import Path
     import imageio_ffmpeg
@@ -417,7 +417,7 @@ def slideshow(slides, out_path, seconds=None, mood="serious", each=2.4, fade=0.3
     chains.append(f"[{last}]scale=out_range=tv,format=yuv420p[v]")
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / "music.wav"
-        music.make(wav, seconds, mood, hits=cuts)
+        music.make(wav, seconds, mood, hits=())
         cmd = [ff, "-y", *inputs, "-i", str(wav), "-filter_complex", ";".join(chains),
                "-map", "[v]", "-map", f"{n}:a",
                "-af", f"afade=t=in:d=0.3,afade=t=out:st={seconds - 1.2}:d=1.2",
