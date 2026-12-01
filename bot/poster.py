@@ -10,18 +10,18 @@ from PIL import Image, ImageDraw, ImageFilter
 from . import config
 from .render import BONE, FOREST, VERMILION, RAQM, font, wrap
 
-INK = (21, 41, 33)      # dark forest text on the light themes
-RED = (236, 92, 60)     # vermilion as printed on light paper
+INK = (7, 23, 15)       # brand deep dark #07170F, text on light grounds
+RED = (255, 74, 43)     # brand vermilion #FF4A2B, "the point"
 # Four looks, rotated post by post so the grid alternates (order copied from the mood board)
-PALETTES = {
-    "forest": dict(bg2=(6, 24, 17), glow=(24, 72, 52), ink=BONE, muted=(150, 176, 162), track=(52, 84, 70),
-                   fill=BONE, dot=VERMILION, accent=VERMILION, badge=BONE, badge_ink=FOREST),
-    "bone": dict(bg2=(236, 230, 221), glow=(248, 245, 240), ink=INK, muted=(112, 122, 114), track=(214, 206, 194),
-                 fill=INK, dot=RED, accent=RED, badge=INK, badge_ink=BONE),
-    "mint": dict(bg2=(186, 214, 199), glow=(214, 234, 223), ink=INK, muted=(80, 108, 94), track=(160, 192, 176),
-                 fill=INK, dot=RED, accent=RED, badge=INK, badge_ink=(194, 220, 206)),
-    "vermilion": dict(bg2=(230, 84, 54), glow=(246, 116, 84), ink=INK, muted=(105, 36, 20), track=(204, 70, 44),
-                      fill=INK, dot=BONE, accent=BONE, badge=INK, badge_ink=RED),
+PALETTES = {   # exact hex from the Sparsha brand book (System board)
+    "forest": dict(bg2=(11, 42, 31), glow=(20, 64, 47), ink=(242, 237, 228), muted=(185, 220, 203), track=(68, 90, 80),
+                   fill=(242, 237, 228), dot=RED, accent=RED, badge=(242, 237, 228), badge_ink=(11, 42, 31)),
+    "bone": dict(bg2=(242, 237, 228), glow=(251, 248, 243), ink=INK, muted=(110, 133, 121), track=(207, 196, 179),
+                 fill=INK, dot=RED, accent=RED, badge=(11, 42, 31), badge_ink=(242, 237, 228)),
+    "mint": dict(bg2=(185, 220, 203), glow=(231, 243, 236), ink=INK, muted=(59, 122, 97), track=(143, 196, 172),
+                 fill=INK, dot=RED, accent=RED, badge=(11, 42, 31), badge_ink=(185, 220, 203)),
+    "vermilion": dict(bg2=(255, 74, 43), glow=(255, 112, 86), ink=INK, muted=(122, 26, 8), track=(217, 53, 21),
+                      fill=INK, dot=(242, 237, 228), accent=(242, 237, 228), badge=INK, badge_ink=(255, 74, 43)),
 }
 ROTATION = ("forest", "bone", "mint", "bone", "vermilion", "forest", "mint", "forest", "bone")
 
@@ -74,8 +74,10 @@ def avatar(img, cx, cy, r, p):
     if RAQM:
         f = font("AnekDevanagari-SemiBold.ttf", int(r * 1.25 * s))
         ld.text((r * s, r * s * 1.02), "स", font=f, fill=p["badge_ink"], anchor="mm")
-    dr = r * 0.26 * s
-    dx, dy = r * s * 1.62, r * s * 0.38
+    k = r * 2 * s / 220   # brand icon geometry is drawn on a 220 px square
+    ld.rectangle([59.5 * k, 66.5 * k, 164 * k, 79.3 * k], fill=p["badge_ink"])   # headline run-out
+    dr = 12.8 * k
+    dx, dy = 176 * k, 72.9 * k
     ld.ellipse([dx - dr, dy - dr, dx + dr, dy + dr], fill=p["dot"])
     lay = lay.resize((lay.width // s, lay.height // s), Image.LANCZOS)
     img.paste(lay, (cx - r, cy - r), lay)
