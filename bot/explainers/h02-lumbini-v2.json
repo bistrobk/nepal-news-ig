@@ -1,0 +1,67 @@
+{
+  "slug": "h02-lumbini-v2",
+  "theme": "sparsha",
+  "look": "motion",
+  "mood": "pulse",
+  "captions": "clean",
+  "source": "Sources: Coningham et al., Antiquity 87 (2013) · UNESCO · Map: Gati (CC BY 4.0), Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 2,
+    "hook": "question",
+    "length": 60
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "How do we know the Buddha was born in Nepal?",
+      "say": "How do we know where the Buddha was born, two and a half thousand years ago?",
+      "anim": "lumbini_title"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "A queen,",
+        "a garden, a tree."
+      ],
+      "say": "The story goes like this. Queen Maya of the Shakya clan was travelling to her parents' home. She stopped in a garden called Lumbini, held on to a tree, and gave birth to a son. Siddhartha Gautama. Later, the Buddha.",
+      "anim": "garden"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Then the place",
+        "was forgotten."
+      ],
+      "say": "For centuries, pilgrims came. Then the site was lost, under the forest of the Terai.",
+      "anim": "forgotten"
+    },
+    {
+      "kind": "stat",
+      "big": "1896",
+      "sub": "a buried stone pillar is found",
+      "say": "In eighteen ninety six, a buried stone pillar was dug up. Carved on it: here the Buddha was born. Who put it there is our next story.",
+      "anim": "pillar"
+    },
+    {
+      "kind": "stat",
+      "big": "6th century BC",
+      "sub": "wooden shrine found under the temple · 2013",
+      "say": "Then in two thousand thirteen, archaeologists dug under the Maya Devi temple. They found the post holes of a wooden shrine, built around an open space, maybe for a tree. They dated it to the sixth century BC. Some scholars still argue over the date.",
+      "anim": "shrine"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Today: Lumbini, Nepal.",
+        "UNESCO World Heritage, 1997."
+      ],
+      "say": "So the answer is stone and soil. Lumbini, in today's Nepal, is the place. It became a UNESCO World Heritage Site in nineteen ninety seven.",
+      "anim": "today"
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: the emperor who left that pillar, and what he wrote on it."
+    }
+  ]
+}

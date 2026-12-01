@@ -85,6 +85,85 @@ def wordmark(F, frac=1.0, dot=1.0, ext=0.5):
         d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=ACCENT + (int(255 * clamp(dot)),))
     return lay, b
 
+# ---------- motion helpers (used by the opt-in "motion" look in bot/motion.py) ----------
+
+def ease_out_back(p, s=1.4):
+    """0 -> 1 with a small overshoot (s=1.4 peaks near 1.07). For pops."""
+    p = clamp(p) - 1
+    return 1 + (s + 1) * p ** 3 + s * p ** 2
+
+
+def ease_in_out(p):
+    """Cubic ease-in-out. For camera moves."""
+    p = clamp(p)
+    return 4 * p ** 3 if p < .5 else 1 - (-2 * p + 2) ** 3 / 2
+
+
+def ease_in(p):
+    """Cubic ease-in. For exits."""
+    return clamp(p) ** 3
+
+
+_GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#/+*"
+
+
+def typewriter_decode(text, t, cps=25, scramble=3, seed=0, glyphs=_GLYPHS):
+    """Text as it looks t seconds after it starts decoding: settled letters on the left,
+    a few random glyphs ahead of them (they change every frame). Spaces stay spaces."""
+    if t <= 0:
+        return ""
+    n = int(t * cps)
+    if n >= len(text):
+        return text
+    r = np.random.default_rng(seed * 7919 + int(t * FPS))
+    tail = "".join(c if c == " " else glyphs[r.integers(len(glyphs))] for c in text[n:n + scramble])
+    return text[:n] + tail
+
+
+def dotted_line_draw(d, pts, p, fill, width=4, dash=12, gap=10, offset=0.0, arrow=18):
+    """Draw the first p (0..1) of a dotted polyline on ImageDraw d, with an arrowhead at the moving tip.
+    offset shifts the dashes (animate it for a marching line)."""
+    pts = [tuple(map(float, q)) for q in pts]
+    seg = [np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(seg)
+    if p <= 0 or total <= 0:
+        return None
+    upto = total * clamp(p)
+    per = dash + gap
+    s0 = -(offset % per)
+    tip, ang, run = pts[0], 0.0, 0.0
+    for (a, b), L in zip(zip(pts, pts[1:]), seg):
+        if L <= 0:
+            continue
+        ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        end = min(L, upto - run)
+        if end <= 0:
+            break
+        s = s0 + np.ceil((run - s0) / per) * per - run if run > s0 else s0 - run
+        s = max(s, -dash)
+        while s < end:
+            u0, u1 = max(s, 0), min(s + dash, end)
+            if u1 > u0:
+                d.line([(a[0] + ux * u0, a[1] + uy * u0), (a[0] + ux * u1, a[1] + uy * u1)], fill=fill, width=width)
+            s += per
+        tip, ang = (a[0] + ux * end, a[1] + uy * end), np.arctan2(uy, ux)
+        run += L
+    if arrow:
+        c, sn = np.cos(ang), np.sin(ang)
+        bx, by = tip[0] - c * arrow, tip[1] - sn * arrow
+        d.polygon([tip, (bx - sn * arrow * .55, by + c * arrow * .55), (bx + sn * arrow * .55, by - c * arrow * .55)], fill=fill)
+    return tip
+
+
+def camera(scale, cx, cy, ox=W / 2, oy=900):
+    """World -> screen mapping: world point (cx, cy) lands on screen (ox, oy), zoomed by scale.
+    Returns f(x, y) -> (sx, sy); f.scale holds the zoom."""
+    def f(x, y):
+        return ox + (x - cx) * scale, oy + (y - cy) * scale
+    f.scale, f.cx, f.cy = scale, cx, cy
+    return f
+
+
 LEAD, GAP, SCENE_GAP, TAIL = 0.6, 0.25, 0.45, 1.6
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 
@@ -1932,9 +2011,16 @@ def make(script_path, preview=True):
     voice *= 0.9 / pk
     with tempfile.TemporaryDirectory() as tmp:
         mw = Path(tmp) / "music.wav"
+        cls = Explainer
+        if script.get("look") == "motion":  # opt-in motion-graphics look; other looks are untouched
+            from bot.motion import MotionExplainer as cls
+        r = cls(script, scenes, caps, end, spoken)
         mood = script.get("mood", "calm")
         if mood == "story":
             score.make(mw, end, [a for a, _ in scenes])
+        elif mood == "pulse":  # hits on every shot cut, big hits on chapter cards
+            music.make(mw, end, mood, [t for t, _ in getattr(r, "shots", [])[1:]] or [a for a, _ in scenes[1:]],
+                       getattr(r, "big", []))
         else:
             music.make(mw, end, mood)
         m = load_mono(mw)[:n]
@@ -1956,7 +2042,6 @@ def make(script_path, preview=True):
                "-pix_fmt", "yuv420p", "-color_range", "tv",
                "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
                "-shortest", "-movflags", "+faststart", str(out)]
-        r = Explainer(script, scenes, caps, end, spoken)
         want = {int((a + min(2.5, (b - a) * 0.6)) * FPS): k for k, (a, b) in enumerate(scenes)} if preview else {}
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         for i in range(int(end * FPS)):
