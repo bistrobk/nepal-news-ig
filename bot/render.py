@@ -89,14 +89,13 @@ def nepali_date():
 
 
 def backdrop(t):
-    """Brand field: soft vertical gradient plus big faint fingerprint rings off the bottom-right corner."""
+    """Brand field: soft vertical gradient (plain, no rings)."""
     top, bot = t["bg"], t["bg2"]
     grad = Image.new("RGB", (1, H))
     for y in range(H):
         f = y / (H - 1)
         grad.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * f) for i in range(3)))
     img = grad.resize((W, H))
-    rings(img, 930, 1120, t["rings"], None, k=3.4, width=4)
     return img
 
 
