@@ -44,7 +44,14 @@ def prepare(reel=False, save=True):
     if (os.environ.get("CARD_PHOTOS", "1") == "1" or (reel and os.environ.get("REEL_PHOTOS", "1") == "1")) \
             and post.get("story", {}).get("link"):
         photo = fetch.og_image(post["story"]["link"], config.MEDIA / f"{stamp}-photo.jpg")
-    render.card(post, img, theme, photo if os.environ.get("CARD_PHOTOS", "1") == "1" else None)
+    if theme == "poster":  # big-number poster, colour rotates post by post (forest/bone/mint/vermilion)
+        from .poster import poster, palette_for
+        theme = palette_for(len(posted))
+        poster(img, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
+               label=f"No. {len(posted) + 1:03d} · {post['category']}",
+               corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1350), palette=theme)
+    else:
+        render.card(post, img, theme, photo if os.environ.get("CARD_PHOTOS", "1") == "1" else None)
     post["theme"] = theme
     post["image"] = img.name
     if reel:
