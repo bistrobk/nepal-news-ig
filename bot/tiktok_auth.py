@@ -23,15 +23,36 @@ SCOPES = {"draft": "user.info.basic,video.upload",
 
 
 def main(mode="draft"):
-    key = getpass.getpass("TikTok Client key (hidden): ").strip()
-    sec = getpass.getpass("TikTok Client secret (hidden): ").strip()
+    clean = lambda s: "".join(ch for ch in s if ch.isascii() and ch.isalnum())
+    def grab(what):   # read from the Mac clipboard: pasting into a hidden prompt can silently fail
+        input(f"Copy the {what} in Chrome, then press Enter here: ")
+        val = clean(subprocess.run(["pbpaste"], capture_output=True, text=True).stdout)
+        if not val:
+            val = clean(getpass.getpass(f"  Clipboard was empty. Paste the {what} (hidden): "))
+        return val
+
+    key = grab("TikTok Client key")
+    print(f"  Key check: {len(key)} characters, starts with '{key[:4]}'.")
+    if not key.startswith("sb"):
+        print("  This does not look like a Sandbox key (those start with 'sb'). Production keys only work after review.")
+        if input("  Use it anyway? (y/n): ").strip().lower() != "y":
+            sys.exit("Stopped. Copy the Client key from the Sandbox page (click the eye icon first).")
+    sec = grab("TikTok Client secret")
+    print(f"  Secret check: {len(sec)} characters.")
+    if sec == key:
+        sys.exit("The secret is the same as the key. Copy the Client secret instead.")
+    subprocess.run(["pbcopy"], input=b"")   # clear the clipboard
     state = secrets.token_urlsafe(12)
     url = "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
         "client_key": key, "scope": SCOPES[mode], "response_type": "code",
         "redirect_uri": REDIRECT, "state": state})
     print("Opening TikTok login in your browser. Allow access, then copy the code the page shows.")
     webbrowser.open(url)
-    code = getpass.getpass("Paste the code (hidden): ").strip()
+    input("Click 'Copy code' on the page, then press Enter here: ")
+    code = subprocess.run(["pbpaste"], capture_output=True, text=True).stdout.strip()
+    if not code:
+        code = getpass.getpass("  Clipboard was empty. Paste the code (hidden): ").strip()
+    subprocess.run(["pbcopy"], input=b"")
     code = urllib.parse.unquote(code.split("code=")[-1].split("&")[0])
     r = requests.post("https://open.tiktokapis.com/v2/oauth/token/", data={
         "client_key": key, "client_secret": sec, "code": code,

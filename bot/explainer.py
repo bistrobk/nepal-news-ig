@@ -1255,9 +1255,14 @@ class Explainer:
             tw = 0.5 + 0.5 * np.sin(lt * 2 + k)
             pd.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=(255, 230, 160, int(160 * tw * pa)))
         pd.rectangle([0, base, self.PW, PH], fill=(24, 74, 54))
-        gp = ease(prog(lt, 1.6, 1.0))
-        self._halo(pan, 440, 150, 110, gp * (0.8 + 0.2 * np.sin(lt * 2)), blur=24)
-        self._tree(pan, 440, base, 1.0, prog(lt, 0.9, 1.8), lt)
+        gp = ease(prog(lt, 0.4, 1.0))
+        self._halo(pan, 440, 150, 110, gp * (0.8 + 0.2 * np.sin(lt * 3)), blur=24)
+        self._tree(pan, 440, base, 1.0, prog(lt, 0.3, 1.6), lt)
+        qa = ease(prog(lt, 0.3, 0.4)) * (1 - ease(prog(lt, 2.2, 0.6)))
+        if qa > 0:  # pulsing question mark: the hook
+            pulse = 0.6 + 0.4 * np.sin(lt * 4)
+            pd.text((575, 115), "?", font=font(LAT, 72 + int(8 * pulse), "Bold"),
+                    fill=(255, 230, 160, int(255 * qa * pulse)), anchor="mm")
         for k, x in enumerate((150, 250, 640, 740)):
             self._tree(pan, x, base, 0.55, prog(lt, 1.4 + k * 0.15, 1.2), lt, (31, 88, 65))
         lp = ease(prog(lt, 2.4, 0.8))
