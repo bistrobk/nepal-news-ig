@@ -223,6 +223,25 @@ def photo_slots(ph, heard, dur):
 
 # ---------- drawing ----------
 
+def _torn(w, h, seed, j=7, step=22):
+    """Jagged polygon around a w x h box: torn paper edge."""
+    r = np.random.default_rng(seed)
+    pts = []
+    for x in range(0, w + 1, step):
+        pts.append((x, r.uniform(0, j)))
+    for y in range(0, h + 1, step):
+        pts.append((w - r.uniform(0, j), y))
+    for x in range(w, -1, -step):
+        pts.append((x, h - r.uniform(0, j)))
+    for y in range(h, -1, -step):
+        pts.append((r.uniform(0, j), y))
+    return pts
+
+
+def _seed(s):
+    return sum(map(ord, str(s)))
+
+
 class Explainer:
     def __init__(self, script, scenes, caps, end, spoken=None):
         self.s, self.scenes, self.caps, self.end = script, scenes, caps, end
@@ -243,6 +262,115 @@ class Explainer:
         self.shade = {k: self._shade(k) for k in ("title", "other")}
         self.glow = self._glow()
         self.credit_font = font(LAT, 24, "Medium")
+        self.look = script.get("look")
+        self._strip = False
+        if self.look == "collage":
+            self.base = self._paper()
+
+    def _paper(self):
+        """Cream paper with flat colour blobs and a torn forest band at the top (collage look)."""
+        r = np.random.default_rng(7)
+        a = np.full((H, W, 3), (238, 230, 214), np.float32) + r.normal(0, 4, (H, W, 1))
+        img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        for (cx, cy, rx, ry), col in (((W * .72, 1260, 330, 290), SECOND), ((W * .2, 1080, 210, 180), (245, 190, 170)),
+                                      ((W * .15, 1700, 170, 140), SECOND)):
+            q = np.random.default_rng(int(cx + cy))
+            pts = []
+            for k in range(14):
+                t = k / 14 * 2 * np.pi
+                f = q.uniform(0.85, 1.12)
+                pts.append((cx + np.cos(t) * rx * f, cy + np.sin(t) * ry * f))
+            d.polygon(pts, fill=col)
+        for hgt, col, sd in ((452, (252, 249, 242), 3), (430, BG, 5)):
+            m = Image.new("L", (W + 40, hgt + 40), 0)
+            ImageDraw.Draw(m).polygon([(x, y) for x, y in _torn(W + 40, hgt + 40, sd, j=16, step=26)], fill=255)
+            m = m.crop((20, 0, W + 20, hgt + 20))
+            img.paste(col, (0, -20), m)
+        return img.convert("RGB")
+
+    def strip(self, text, fnt, fill):
+        """Text on a torn paper strip with a soft shadow, slightly tilted."""
+        key = ("strip", text, fnt.size, fill)
+        if key in self.cache:
+            return self.cache[key]
+        if fill == ACCENT:
+            tc, bg = INK, ACCENT
+        elif fill == INK:
+            tc, bg = BG, (252, 249, 242)
+        else:
+            tc, bg = fill, (252, 249, 242)
+        sp, _ = sprite(text, fnt, tc)
+        px, py = 30, 12
+        w, h = sp.width + 2 * px, sp.height + 2 * py
+        sd = _seed(text)
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).polygon(_torn(w, h, sd, j=6, step=14), fill=255)
+        pad = 24
+        out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+        sh = Image.new("L", out.size, 0)
+        sh.paste(m, (pad + 4, pad + 8))
+        sh = sh.filter(ImageFilter.GaussianBlur(6)).point(lambda v: int(v * 0.35))
+        out.paste((20, 30, 25, 255), (0, 0), sh)
+        paper = Image.new("RGBA", (w, h), bg + (255,))
+        paper.putalpha(m)
+        out.alpha_composite(paper, (pad, pad))
+        out.alpha_composite(sp, (pad + px, pad + py))
+        out = out.rotate(((sd % 5) - 2) * 0.6, Image.BICUBIC, expand=True)
+        self.cache[key] = out
+        return out
+
+    def cutout(self, name):
+        """Photo cut out with a thick torn sticker border, shadow and a tilt."""
+        key = ("cut", name)
+        if key in self.cache:
+            return self.cache[key]
+        im = Image.open(self.photos / name).convert("RGB")
+        cw, ch = 560, 470
+        s = max(cw / im.width, ch / im.height)
+        im = im.resize((int(im.width * s + 1), int(im.height * s + 1)), Image.LANCZOS)
+        x, y = (im.width - cw) // 2, (im.height - ch) // 2
+        im = im.crop((x, y, x + cw, y + ch))
+        sd = _seed(name)
+        b = 18
+        w, h = cw + 2 * b, ch + 2 * b
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).polygon(_torn(w, h, sd, j=9, step=18), fill=255)
+        pad = 40
+        out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+        sh = Image.new("L", out.size, 0)
+        sh.paste(m, (pad + 6, pad + 12))
+        sh = sh.filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.4))
+        out.paste((20, 30, 25, 255), (0, 0), sh)
+        border = [(252, 249, 242), ACCENT, SECOND][sd % 3]
+        card = Image.new("RGBA", (w, h), border + (255,))
+        card.putalpha(m)
+        out.alpha_composite(card, (pad, pad))
+        out.paste(im, (pad + b, pad + b))
+        out = out.rotate((sd % 9) - 4, Image.BICUBIC, expand=True)
+        self.cache[key] = out
+        return out
+
+    def draw_collage(self, img, idx, lt, dur):
+        """Photos pile up: each new cut-out pops in front, older ones shrink and slide aside."""
+        sl = [x for x in (self.slots.get(idx) or []) if x[1] <= lt][-4:]
+        if not sl:
+            return
+        z = 1 + 0.05 * clamp(lt / max(dur, 0.1))
+        for k, (name, s0, ln) in enumerate(sl):
+            r = sum(ease(prog(lt, s1, 0.45)) for _, s1, _ in sl[k + 1:])
+            u = lt - s0
+            q = clamp(u / 0.45) - 1
+            pop = 1 + 2.70158 * q ** 3 + 1.70158 * q ** 2
+            sc = z * (1 - 0.13 * r) * (0.6 + 0.4 * pop)
+            a = min(1.0, u * 3) * clamp(3 - r)
+            if a <= 0 or sc <= 0.05:
+                continue
+            c = self.cutout(name)
+            c = c.resize((max(1, int(c.width * sc)), max(1, int(c.height * sc))), Image.BILINEAR)
+            side = -1 if (k + len(sl)) % 2 else 1
+            cx, cy = W / 2 + side * 150 * r, 1290 - 50 * r
+            img.alpha_composite(fade(c, a), (int(cx - c.width / 2), int(cy - c.height / 2)))
 
     # backgrounds
     @staticmethod
@@ -307,15 +435,19 @@ class Explainer:
         if not c:
             return
         txt = f"Photo: {c['artist']} / Wikimedia Commons · {c['license']}"
-        sp, _ = sprite(txt, self.credit_font, (205, 210, 225))
+        cc = (60, 70, 60) if self.look == "collage" else (205, 210, 225)
+        sp, _ = sprite(txt, self.credit_font, cc)
         img.alpha_composite(fade(sp, a * 0.85), (X0, 1850 - sp.height // 2))
         if c.get("what"):
-            sp2, _ = sprite(c["what"], self.credit_font, (205, 210, 225))
+            sp2, _ = sprite(c["what"], self.credit_font, cc)
             img.alpha_composite(fade(sp2, a * 0.85), (X0, 1850 - sp.height // 2 - sp2.height - 8))
 
     # helpers
     def text_c(self, img, text, fnt, fill, cy, a=1.0, dy=0, x=None):
-        sp, (ox, oy) = sprite(text, fnt, fill)
+        if self._strip:
+            sp = self.strip(text, fnt, fill)
+        else:
+            sp, (ox, oy) = sprite(text, fnt, fill)
         px = (W - sp.width) // 2 if x is None else x
         img.alpha_composite(fade(sp, a), (px, int(cy - sp.height / 2 + dy)))
         return sp.height
@@ -378,6 +510,16 @@ class Explainer:
                 d.rectangle([x, cy - t / 2, hx + 2, cy + t / 2], fill=ACCENT)
                 d.polygon([(hx, cy - f.size * 0.22), (x + aw, cy), (hx, cy + f.size * 0.22)], fill=ACCENT)
                 x += aw + gap
+        if self.look == "collage":  # sticker: white outline and a hard forest shadow
+            al = out.getchannel("A")
+            sm = al.resize((max(1, al.width // 4), max(1, al.height // 4)), Image.BILINEAR).filter(ImageFilter.MaxFilter(7))
+            ol = sm.resize(al.size, Image.BILINEAR).point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.GaussianBlur(1.5))
+            o = 28
+            st = Image.new("RGBA", (out.width + 2 * o + 12, out.height + 2 * o + 12), (0, 0, 0, 0))
+            st.paste(BG + (255,), (o + 10, o + 12), ol)
+            st.paste((252, 249, 242, 255), (o, o), ol)
+            st.alpha_composite(out, (o, o))
+            out = st
         self.cache[text] = out
         return out
 
@@ -400,8 +542,9 @@ class Explainer:
         kt = self.kicker_text()
         kw = d.textlength(kt, font=self.kicker) + 6 * (len(kt) - 1)
         lay = Image.new("RGBA", (W, 60), (0, 0, 0, 0))
-        spaced(ImageDraw.Draw(lay), ((W - kw) / 2, 4), kt, self.kicker, (0, 0, 0, 230), 6)
-        lay = lay.filter(ImageFilter.GaussianBlur(5))  # dark halo so the kicker reads on bright photos
+        if self.look != "collage":
+            spaced(ImageDraw.Draw(lay), ((W - kw) / 2, 4), kt, self.kicker, (0, 0, 0, 230), 6)
+            lay = lay.filter(ImageFilter.GaussianBlur(5))  # dark halo so the kicker reads on bright photos
         spaced(ImageDraw.Draw(lay), ((W - kw) / 2, 4), kt, self.kicker, ACCENT, 6)
         img.alpha_composite(fade(lay, a), (0, 560))
         f = font(LAT, 96, "Black")
@@ -1232,11 +1375,15 @@ class Explainer:
                         ld.text((x, cy + dy), w, font=f, fill=col + (alpha,), anchor="lm",
                                 stroke_width=st["stroke"], stroke_fill=((7, 23, 15) if THEME else (8, 10, 20)) + (alpha,))
                     x += ww + sp
-            shadow = shadow.filter(ImageFilter.GaussianBlur(10 if st["stroke"] else 14))
             out = Image.new("RGBA", lay.size, (0, 0, 0, 0))
-            out.paste((0, 0, 0, 255), (0, 0), shadow)
-            if not st["stroke"]:  # stronger soft shadow when there is no outline
-                out.alpha_composite(out.copy())
+            if self.look == "collage":  # dark rounded pill instead of a soft shadow
+                pw = max(d.textlength(ln, font=f) for ln in lines) + 72
+                ImageDraw.Draw(out).rounded_rectangle([(W - pw) / 2, 8, (W + pw) / 2, lay.height - 8], 34, fill=BG + (235,))
+            else:
+                shadow = shadow.filter(ImageFilter.GaussianBlur(10 if st["stroke"] else 14))
+                out.paste((0, 0, 0, 255), (0, 0), shadow)
+                if not st["stroke"]:  # stronger soft shadow when there is no outline
+                    out.alpha_composite(out.copy())
             out.alpha_composite(lay)
             q = ease(clamp((t - a) / 0.12))
             img.alpha_composite(fade(out, q), (0, int(y0 - pad + (1 - q) * 14)))
@@ -1251,8 +1398,16 @@ class Explainer:
         lt = t - a
         photo, pl, ps, pd, prev, prev_d = self.pick_photo(sc, idx, lt, b - a)
         # the animation is the picture: plain glowing page behind it
-        img.alpha_composite(self.glow)
-        img.alpha_composite(fade(rings_layer(RINGS, BG, scale=1.25, spin=t * 3, width=2), 0.35), (0, 560))
+        collage = self.look == "collage"
+        self._strip = collage and sc["kind"] != "outro"
+        if collage and sc["kind"] == "outro":
+            img.paste(BG + (255,), (0, 0, W, H))
+        if collage:
+            if sc["kind"] != "outro":
+                self.draw_collage(img, idx, lt, b - a)
+        else:
+            img.alpha_composite(self.glow)
+            img.alpha_composite(fade(rings_layer(RINGS, BG, scale=1.25, spin=t * 3, width=2), 0.35), (0, 560))
         # scene on its own layer, punched in at each cut
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         self._idx = idx
@@ -1265,7 +1420,7 @@ class Explainer:
         if photo:
             u, show = lt - ps, min(pd, self.SHOW)
             ca = ease(prog(u, 0.0, 0.5)) * (1 - ease(prog(u, show - 0.4, 0.4)))
-            if photo != "kalimati.jpg":  # the soil scene draws its own kalimati card
+            if photo != "kalimati.jpg" and not collage:  # the soil scene draws its own kalimati card
                 self.draw_card(img, photo, ca, 1010 if sc["kind"] == "title" else 688)  # title: under the headline
             self.photo_credit(img, photo, ca)
         self.top_bar(img, t)
@@ -1275,6 +1430,8 @@ class Explainer:
         # flash-wipe at each cut
         if idx and lt < 0.25:
             fl, amt = (FOREST2, 0.45) if THEME == "sparsha" else (ACCENT, 0.45)
+            if collage:
+                fl = (250, 245, 235)
             out = Image.blend(out, Image.new("RGB", (W, H), fl), amt * (1 - lt / 0.25))
         out = Image.blend(out, self.grain[i % 4], 0.035)
         if t > self.end - 0.25:
