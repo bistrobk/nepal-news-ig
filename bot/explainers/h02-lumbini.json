@@ -1,6 +1,7 @@
 {
   "slug": "h02-lumbini",
   "theme": "sparsha",
+  "look": "collage",
   "mood": "calm",
   "captions": "clean",
   "source": "Sources: Coningham et al., Antiquity 87 (2013) · UNESCO",
@@ -13,9 +14,17 @@
   "scenes": [
     {
       "kind": "title",
-      "head": "How do we know where the Buddha was born?",
+      "head": "How do we know the Buddha was born in Nepal?",
       "say": "How do we know where the Buddha was born, two and a half thousand years ago?",
-      "anim": "lumbini_title"
+      "anim": "lumbini_title",
+      "photo": [
+        {
+          "file": "buddha-portrait.jpg",
+          "clean": true,
+          "until": 2.6,
+          "q": ""
+        }
+      ]
     },
     {
       "kind": "text",
@@ -24,7 +33,14 @@
         "a garden, a tree."
       ],
       "say": "The story goes like this. Queen Maya of the Shakya clan was travelling to her parents' home. She stopped in a garden called Lumbini, held on to a tree, and gave birth to a son. Siddhartha Gautama. Later, the Buddha.",
-      "anim": "garden"
+      "anim": "garden",
+      "photo": [
+        {
+          "file": "maya-buddha.jpg",
+          "at": "held",
+          "clean": true
+        }
+      ]
     },
     {
       "kind": "text",
@@ -62,5 +78,6 @@
       "kind": "outro",
       "say": "Next time: the emperor who left that pillar, and what he wrote on it."
     }
-  ]
+  ],
+  "photos": "drafts/h02-lumbini/photos"
 }

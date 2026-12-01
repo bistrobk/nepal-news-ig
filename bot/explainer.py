@@ -218,6 +218,9 @@ def photo_slots(ph, heard, dur):
         for k in range(a + 1, b):
             at[k] = lo + (hi - lo) * (k - a) / (b - a)
     ends = at[1:] + [dur]
+    for k, p in enumerate(ph):  # "until": the photo leaves at this time (seconds into the scene)
+        if isinstance(p, dict) and p.get("until"):
+            ends[k] = min(ends[k], p["until"])
     return [(n, s, max(e - s, 0.01)) for n, s, e in zip(names, at, ends)]
 
 
@@ -263,6 +266,17 @@ class Explainer:
         self.glow = self._glow()
         self.credit_font = font(LAT, 24, "Medium")
         self.look = script.get("look")
+        # "clean" photos (e.g. a painting) show full colour over the animation, no tint
+        self.clean, self.until, self.photo_q = set(), set(), {}
+        for sc in script["scenes"]:
+            ph = sc.get("photo") or []
+            for q in [ph] if isinstance(ph, (str, dict)) else ph:
+                if isinstance(q, dict) and q.get("clean"):
+                    self.clean.add(q["file"])
+                    if q.get("until"):
+                        self.until.add(q["file"])
+                    if q.get("q"):
+                        self.photo_q[q["file"]] = q["q"]
         self._strip = False
         if self.look == "collage":
             self.base = self._paper()
@@ -357,6 +371,27 @@ class Explainer:
         if not sl:
             return
         z = 1 + 0.05 * clamp(lt / max(dur, 0.1))
+        if getattr(self, "_corner", False):
+            allsl = self.slots.get(idx) or []
+            n0 = len(allsl) - len(sl) + (len(allsl) > 4) * 0
+            for k, (name, s0, ln) in enumerate(sl):
+                gk = allsl.index((name, s0, ln))
+                r = sum(ease(prog(lt, s1, 0.45)) for _, s1, _ in sl[k + 1:])
+                u = lt - s0
+                q = clamp(u / 0.5) - 1
+                pop = 1 + 2.70158 * q ** 3 + 1.70158 * q ** 2
+                a = min(1.0, u * 4) * clamp(2 - r)
+                if a <= 0:
+                    continue
+                side = 1 if (gk + idx) % 2 else -1
+                sc = (0.45 - 0.08 * clamp(r)) * (0.5 + 0.5 * pop)
+                c = self.cutout(name)
+                c = c.resize((max(1, int(c.width * sc)), max(1, int(c.height * sc))), Image.BILINEAR)
+                fl = 8 * np.sin(lt * 1.6 + gk)
+                cx = W / 2 + side * (330 + 30 * clamp(r)) + side * 120 * (1 - ease(clamp(u / 0.5)))
+                cy = min(1265, self._cardbot - 20) + fl - 30 * clamp(r)
+                img.alpha_composite(fade(c, a), (int(cx - c.width / 2), int(cy - c.height / 2)))
+            return
         for k, (name, s0, ln) in enumerate(sl):
             r = sum(ease(prog(lt, s1, 0.45)) for _, s1, _ in sl[k + 1:])
             u = lt - s0
@@ -434,7 +469,7 @@ class Explainer:
         c = self.credits.get(name)
         if not c:
             return
-        txt = f"Photo: {c['artist']} / Wikimedia Commons · {c['license']}"
+        txt = f"{c.get('kind', 'Photo')}: {c['artist']} / Wikimedia Commons · {c['license']}"
         cc = (60, 70, 60) if self.look == "collage" else (205, 210, 225)
         sp, _ = sprite(txt, self.credit_font, cc)
         img.alpha_composite(fade(sp, a * 0.85), (X0, 1850 - sp.height // 2))
@@ -546,10 +581,11 @@ class Explainer:
             spaced(ImageDraw.Draw(lay), ((W - kw) / 2, 4), kt, self.kicker, (0, 0, 0, 230), 6)
             lay = lay.filter(ImageFilter.GaussianBlur(5))  # dark halo so the kicker reads on bright photos
         spaced(ImageDraw.Draw(lay), ((W - kw) / 2, 4), kt, self.kicker, ACCENT, 6)
-        img.alpha_composite(fade(lay, a), (0, 560))
+        up = 90 if self.look == "collage" else 0  # collage: sit higher, closer to the top bar
+        img.alpha_composite(fade(lay, a), (0, 560 - up))
         f = font(LAT, 96, "Black")
         lines = wrap(d, sc["head"], f, COLW)
-        y = 700
+        y = 700 - up
         for j, ln in enumerate(lines):
             p = ease(prog(lt, 0.45 + j * 0.18, 0.6))
             self.text_c(img, ln, f, INK, y + 60, p, dy=(1 - p) * 50)
@@ -707,11 +743,13 @@ class Explainer:
     PW, PH = 880, 600
 
     def _pan(self, ph=None):
-        return Image.new("RGBA", (self.PW, ph or self.PH), BG + (235,))
+        return Image.new("RGBA", (self.PW, ph or self.PH), BG + ((0,) if self.look == "collage" else (235,)))
 
     def _panel_out(self, img, pan, pa, y=670, dx=0, dy=0):
         """Blow the animation up edge to edge so it is the main picture, feathered top and bottom."""
         PW, PH = pan.size
+        if self.look == "collage":
+            return self._panel_card(img, pan, pa, y, dx, dy)
         bh = int(PH * W / PW)
         big = pan.resize((W, bh), Image.BICUBIC)
         f = 36
@@ -721,6 +759,105 @@ class Explainer:
         big.putalpha(Image.fromarray((np.asarray(big.getchannel("A"), np.float32) * ramp[:, None]).astype(np.uint8)))
         top = y - (bh - PH) // 2
         img.alpha_composite(fade(big, pa), (int(dx), int(top + (1 - pa) * 40 + dy)))
+
+    def _card_photo(self, name, cw, ch, p):
+        """Photo cover-cropped to the card, slow zoom (p 0 -> 1)."""
+        key = ("cphoto", name, cw, ch)
+        if key not in self.cache:
+            im = Image.open(self.photos / name).convert("RGB")
+            bw, bh = int(cw * 1.12), int(ch * 1.12)
+            s = max(bw / im.width, bh / im.height)
+            im = im.resize((int(im.width * s + 1), int(im.height * s + 1)), Image.LANCZOS)
+            x, y = (im.width - bw) // 2, (im.height - bh) // 2
+            self.cache[key] = im.crop((x, y, x + bw, y + bh))
+        big = self.cache[key]
+        z = 1.12 - 0.1 * clamp(p)
+        ww, hh = cw * z, ch * z
+        x0, y0 = (big.width - ww) / 2, (big.height - hh) / 2
+        return big.resize((cw, ch), Image.BILINEAR, box=(x0, y0, x0 + ww, y0 + hh)).convert("RGBA")
+
+    def _card_back(self, cw, ch):
+        """Inside of the card: the scene's photo (crossfading on its cue word), tinted dark so the drawing reads."""
+        back = Image.new("RGBA", (cw, ch), BG + (255,))
+        ph = getattr(self, "_ph", None)
+        if not ph or not ph[0] or not self.photos:
+            return back
+        name, ps, pd, prev, prev_d = ph
+        if name in self.clean:
+            return back
+        lt = self._lt
+        if prev:
+            back.alpha_composite(self._card_photo(prev, cw, ch, 1.0))
+        u = lt - ps
+        cur = self._card_photo(name, cw, ch, u / max(pd, 4.0))
+        back.alpha_composite(fade(cur, ease(clamp(u / 0.5)) if prev else min(1.0, 0.3 + u / 0.6)))
+        key = ("ctint", cw, ch)
+        if key not in self.cache:
+            al = np.interp(np.arange(ch), [0, ch * 0.5, ch], [0.38, 0.5, 0.8])
+            col = np.zeros((ch, cw, 4), np.uint8)
+            col[..., :3] = BG
+            col[..., 3] = (al * 255).astype(np.uint8)[:, None]
+            self.cache[key] = Image.fromarray(col, "RGBA")
+        back.alpha_composite(self.cache[key])
+        return back
+
+    BOT = 1440  # card bottom, just above the captions
+
+    def _panel_card(self, img, pan, pa, y, dx, dy):
+        """Collage look: one torn paper card; the scene's photo fills it and the animation is drawn on top.
+        The card stretches up to the text above it, so photo and drawing share one frame and never overlap."""
+        PW, PH = pan.size
+        if self._idx == 0:
+            y -= 90  # title moved up with the heading
+        if y == 670:  # full panels: start higher, under the moved-up heading
+            y = 640
+        cw, bot = (780, self.BOT + 50) if self._idx == 0 else (1000, self.BOT)  # opener: narrower, taller
+        ch = int(PH * cw / PW)
+        top = y + 15
+        tot = max(ch, bot - top)
+        E = tot - ch
+        b = 14
+        key = ("pmask", cw, tot)
+        if key not in self.cache:
+            m = Image.new("L", (cw + 2 * b, tot + 2 * b), 0)
+            ImageDraw.Draw(m).polygon(_torn(cw + 2 * b, tot + 2 * b, PH, j=8, step=20), fill=255)
+            self.cache[key] = m
+        m = self.cache[key]
+        inner = self._card_back(cw, tot)
+        inner.alpha_composite(pan.resize((cw, ch), Image.BICUBIC), (0, E))
+        ph = getattr(self, "_ph", None)
+        if ph and ph[0] in self.clean:  # the painting takes over the whole card
+            u = self._lt - ph[1]
+            fa = ease(clamp(u / 0.7))
+            if ph[0] in self.until:  # leaves on time, the animation underneath takes over
+                fa *= 1 - ease(clamp((u - ph[2]) / 0.5))
+            if fa > 0:
+                lay = self._card_photo(ph[0], cw, tot, u / max(ph[2], 4.0)).copy()
+                q = self.photo_q.get(ph[0])
+                if q:
+                    self._q_pill(lay, q, ease(prog(u, 0.5, 0.4)))
+                inner.alpha_composite(fade(lay, fa))
+        card = Image.new("RGBA", m.size, (252, 249, 242, 255))
+        card.alpha_composite(inner, (b, b))
+        card.putalpha(m)
+        t = self._lt if hasattr(self, "_lt") else 0
+        q = clamp(pa) - 1
+        pop = 1 + 2.70158 * q ** 3 + 1.70158 * q ** 2
+        ang = (0.6 if self._idx % 2 else -0.6) * (1 + (1 - pa) * 5) + 0.25 * np.sin(t * 1.3)
+        card = card.rotate(ang, Image.BICUBIC, expand=True)
+        sc = 0.75 + 0.25 * pop
+        if sc != 1:
+            card = card.resize((max(1, int(card.width * sc)), max(1, int(card.height * sc))), Image.BILINEAR)
+        sh = Image.new("RGBA", card.size, (16, 46, 34, 0))
+        sh.putalpha(card.getchannel("A").point(lambda v: int(v * 0.85)))
+        cx = W / 2 + dx
+        cy = top + tot / 2 + dy + 4 * np.sin(t * 1.1)
+        cy = min(cy, bot - tot / 2)
+        x0, y0 = int(cx - card.width / 2), int(cy - card.height / 2)
+        a = min(1.0, pa * 2)
+        img.alpha_composite(fade(sh, a), (x0 + 12, y0 + 14))
+        img.alpha_composite(fade(card, a), (x0, y0))
+        self._cardbot = y0 + card.height
 
     def photo_card(self, name):
         """The kalimati-style card: big photo, light frame, short label underneath (cached)."""
@@ -765,11 +902,32 @@ class Explainer:
             if ca > 0:
                 self.chip(img, txt, y, ca)
 
-    def _head2(self, img, lines, lt, y=(520, 600), size=64):
+    def _head2(self, img, lines, lt, y=None, size=64):
+        y = y or ((485, 565) if self.look == "collage" else (520, 600))
         f = font(LAT, size, "ExtraBold")
         for j, (ln, yy) in enumerate(zip(lines, y)):
             p = ease(prog(lt, 0.15 + j * 0.2, 0.5))
             self.text_c(img, ln, self.fit(ln, size, "ExtraBold"), INK if j == 0 else ACCENT, yy, p, dy=(1 - p) * 30)
+
+    def _q_pill(self, lay, text, a):
+        """Question on a painting: forest pill, vermilion dot, bold text, near the bottom."""
+        if a <= 0:
+            return
+        size = 50
+        while True:  # shrink to fit the card
+            f = font(LAT, size, "Bold")
+            tw = int(ImageDraw.Draw(lay).textlength(text, font=f))
+            if tw + 100 <= lay.width - 60 or size <= 32:
+                break
+            size -= 2
+        w, h = tw + 100, 92
+        pill = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(pill)
+        d.rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=FOREST2 + (240,))
+        d.ellipse([30, h // 2 - 9, 48, h // 2 + 9], fill=ACCENT)
+        d.text((66, h // 2), text, font=f, fill=(250, 244, 230), anchor="lm")
+        dy = int(30 * (1 - a))
+        lay.alpha_composite(fade(pill, a), ((lay.width - w) // 2, lay.height - h - 40 + dy))
 
     def _label(self, d, xy, text, col, a, size=28, anchor="ms", weight="Bold"):
         if a > 0.01:
@@ -1246,6 +1404,9 @@ class Explainer:
         pa = ease(prog(lt, 0.6, 0.5))
         if pa <= 0:
             return
+        ph = self._ph
+        if ph[0] in self.until:  # a painting opens the card; the garden grows once it leaves
+            lt = max(0.0, lt - (ph[1] + ph[2] - 0.2))
         PH = 290
         pan = self._pan(PH)
         pd = ImageDraw.Draw(pan)
@@ -1397,7 +1558,7 @@ class Explainer:
             self._label(pd, (300, 165), "Brahmi script, c. 250 BC", MUTED, ease(prog(lt, tc + 1.4, 0.5)), 26, "ls")
         qa = ease(prog(lt, tw, 0.5))
         if qa > 0:
-            self._label(pd, (300, 240), "WHO PUT IT HERE?  →  NEXT EPISODE", ACCENT, qa, 28, "ls")
+            self._label(pd, (300, 240), "WHO PUT IT HERE? · NEXT EPISODE", ACCENT, qa, 28, "ls")
         self._panel_out(img, pan, pa, 1150)
 
     def anim_shrine(self, img, sc, lt, dur):
@@ -1571,7 +1732,7 @@ class Explainer:
                 if c and (c["artist"], c["license"]) not in seen:
                     seen.append((c["artist"], c["license"]))
         if seen:
-            txt = "Photos (Wikimedia Commons): " + " · ".join(f"{a} ({l})" for a, l in seen)
+            txt = "Images (Wikimedia Commons): " + " · ".join(f"{a} ({l})" for a, l in seen)
             f = font(LAT, 26, "Medium")
             y = 1480
             for ln in wrap(ImageDraw.Draw(img), txt, f, COLW):
@@ -1658,7 +1819,7 @@ class Explainer:
             now = max([j for j, s0 in enumerate(starts) if s0 <= t] or [0])
             sp = d.textlength(" ", font=f)
             pad = 40
-            y0 = 1560 - len(lines) * lh / 2
+            y0 = (1655 if getattr(self, "_idx", 1) == 0 else 1560) - len(lines) * lh / 2
             lay = Image.new("RGBA", (W, int(len(lines) * lh + 2 * pad)), (0, 0, 0, 0))
             shadow = Image.new("L", lay.size, 0)
             ld, sd = ImageDraw.Draw(lay), ImageDraw.Draw(shadow)
@@ -1715,20 +1876,23 @@ class Explainer:
         if collage and sc["kind"] == "outro":
             img.paste(BG + (255,), (0, 0, W, H))
         if collage:
-            if sc["kind"] != "outro":
-                self.draw_collage(img, idx, lt, b - a)
+            pass
         else:
             img.alpha_composite(self.glow)
             img.alpha_composite(fade(rings_layer(RINGS, BG, scale=1.25, spin=t * 3, width=2), 0.35), (0, 560))
         # scene on its own layer, punched in at each cut
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        self._idx = idx
+        self._idx, self._lt = idx, lt
+        self._cardbot = 1400
+        self._ph = (photo, ps, pd, prev, prev_d)
         getattr(self, "anim_" + sc["anim"] if sc.get("anim") else sc["kind"])(lay, sc, lt, b - a)
         if idx and lt < 0.35:
             z = 1.06 - 0.06 * ease(lt / 0.35)
             zw, zh = int(W * z), int(H * z)
             lay = lay.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
         img.alpha_composite(lay)
+        if collage and sc["kind"] != "outro" and not sc.get("anim"):
+            self.draw_collage(img, idx, lt, b - a)
         if photo:
             u, show = lt - ps, min(pd, self.SHOW)
             ca = ease(prog(u, 0.0, 0.5)) * (1 - ease(prog(u, show - 0.4, 0.4)))
