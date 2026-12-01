@@ -387,3 +387,43 @@ def reel(card_path, out_path, seconds=10, mood=None, tall=False):
                "-shortest", "-movflags", "+faststart", str(out_path)]
         subprocess.run(cmd, check=True, capture_output=True)
     return out_path
+
+
+def slideshow(slides, out_path, seconds=None, mood="serious", each=2.4, fade=0.35):
+    """Several 1080x1920 stills as one Reel: slow zoom on each, quick cross-fades, and a
+    music track (bot.music) with a whoosh on every cut. Returns the path."""
+    import tempfile
+    from pathlib import Path
+    import imageio_ffmpeg
+    from . import music
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    n = len(slides)
+    if seconds:
+        each = (seconds + fade * (n - 1)) / n
+    seconds = round(each * n - fade * (n - 1), 2)
+    frames = int(each * 30) + 2
+    inputs, chains = [], []
+    for i, s in enumerate(slides):
+        inputs += ["-loop", "1", "-t", f"{each:.3f}", "-i", str(s)]
+        z = "min(zoom+0.0007,1.06)" if i % 2 == 0 else "if(eq(on,0),1.06,max(zoom-0.0007,1))"
+        chains.append(f"[{i}:v]scale=1080:1920,zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
+                      f"y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,trim=duration={each:.3f},setpts=PTS-STARTPTS[s{i}]")
+    last, cuts = "s0", []
+    for i in range(1, n):
+        off = round(i * (each - fade), 3)
+        cuts.append(off)
+        chains.append(f"[{last}][s{i}]xfade=transition=fade:duration={fade}:offset={off}[x{i}]")
+        last = f"x{i}"
+    chains.append(f"[{last}]scale=out_range=tv,format=yuv420p[v]")
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "music.wav"
+        music.make(wav, seconds, mood, hits=cuts)
+        cmd = [ff, "-y", *inputs, "-i", str(wav), "-filter_complex", ";".join(chains),
+               "-map", "[v]", "-map", f"{n}:a",
+               "-af", f"afade=t=in:d=0.3,afade=t=out:st={seconds - 1.2}:d=1.2",
+               "-t", str(seconds), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+               "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv",
+               "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+               "-movflags", "+faststart", str(out_path)]
+        subprocess.run(cmd, check=True, capture_output=True)
+    return out_path

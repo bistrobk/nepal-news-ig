@@ -74,7 +74,8 @@ def prepare(reel=False, save=True):
             render.reel(img, vid)
         post["video"] = vid.name
     elif os.environ.get("AUDIO", "1") == "1":   # image posts get little reach: send every post as a Reel with music
-        audio_reel(post, img, stamp, tall=post["theme"] in PALETTES and config.MEDIA / f"{stamp}-reel.jpg")
+        audio_reel(post, img, stamp, tall=post["theme"] in PALETTES and config.MEDIA / f"{stamp}-reel.jpg",
+                   photo=photo)
     print(f"Prepared: {post['headline_en']} ({post['story']['source']})")
     if save:
         config.STATE.mkdir(exist_ok=True)
@@ -120,7 +121,7 @@ def digest(save=True):
     return post
 
 
-def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9):
+def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
     """Turn a still post into a short Reel with music (mood from the headline). For poster
     posts `tall` is a 1080x1920 copy of the poster that fills the frame; the 4:5 card stays
     the grid cover. Any failure leaves the post as a plain image."""
@@ -133,7 +134,12 @@ def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9):
             poster(tall, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                    label=f"No. {post['no']:03d} · {post['category']}" if post.get("no") else post["category"],
                    corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1920), palette=post["theme"])
-            render.reel(tall, vid, seconds, mood=mood, tall=True)
+            from . import slides
+            pics = slides.make(post, stamp, photo, tall)
+            if len(pics) >= 2:   # several pictures in one Reel, ~2.4 s each
+                render.slideshow(pics, vid, mood=mood, each=2.4 if len(pics) > 3 else 3.0)
+            else:
+                render.reel(tall, vid, seconds, mood=mood, tall=True)
         else:
             render.reel(img, vid, seconds, mood=mood)
         post["video"] = vid.name

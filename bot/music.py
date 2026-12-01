@@ -1,7 +1,7 @@
 """Short background tracks made from scratch (no copyright, so Instagram never mutes them).
 
 make(path, seconds, mood, hits)  writes a mono 16-bit WAV.
-mood: urgent | serious | upbeat | calm | somber | dramatic
+mood: urgent | serious | upbeat | calm | somber | dramatic | hype | tech | folk
 hits: times in seconds for scene changes; each gets a whoosh, the first one an impact.
 
 Standard library only. ffmpeg resamples it when the video is muxed.
@@ -23,7 +23,12 @@ MOODS = {
     "calm": (80, [[6, 10, 13, 17], [3, 6, 10, 13], [-1, 3, 6, 10], [1, 5, 8, 12]], "soft", True),
     "somber": (66, [[3, 6, 10], [-1, 3, 6], [6, 10, 13], [1, 5, 8]], None, False),   # Cm Ab Eb Bb
     "dramatic": (76, [[0, 3, 7], [-4, 0, 3], [5, 8, 12], [-5, -1, 2]], "epic", False),  # Am F Dm E
+    # trendier beats for slideshow Reels
+    "hype": (140, [[0, 3, 7], [-4, 0, 3], [-7, -3, 0], [-5, -1, 2]], "trap", True),    # Am F Dm E, trap 808
+    "tech": (112, [[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]], "synth", True),     # Am F C G, synthwave
+    "folk": (100, [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]], "folk", True),      # A D E A, madal groove
 }
+PENTA = (0, 2, 4, 7, 9, 12, 14, 16)   # major pentatonic, for the folk pluck
 
 
 def _table(harmonics):
@@ -65,6 +70,19 @@ def _kick(amp=1.0):
         ph += TAU * f / SR
         out.append(math.sin(ph) * math.exp(-t * 11) * amp)
     return out
+
+
+def _808(buf, start, length, f):
+    """Trap 808: sine that drops from 2x into f, then rings."""
+    ph = 0.0
+    end = min(len(buf), start + length)
+    rel = int(.05 * SR)
+    for i in range(max(0, start), end):
+        j = i - start
+        t = j / SR
+        ph += TAU * f * (1 + 1.0 * math.exp(-t * 40)) / SR
+        env = min(1.0, j / 30, (length - j) / rel) * (0.55 + 0.45 * math.exp(-t * 2))
+        buf[i] += math.tanh(2.2 * math.sin(ph)) * .32 * env
 
 
 def _tom(amp=1.0, f0=70, length=.6):
@@ -141,13 +159,30 @@ def make(path, seconds, mood="serious", hits=()):
             top = chords[b % len(chords)][-1] + 24  # slow high string line
             for det in (-0.06, 0.06):
                 _osc(pad, start, bar + int(.15 * SR), hz(top + det), SAW, .035, .8, .6)
+        elif drums == "trap":  # 808: long sine with a pitch drop, hits on 1 and the 'and' of 2
+            for pos, ln in ((0, 1.5), (1.5, 1.0), (3, .75)):
+                _808(music, start + int(pos * beat * SR), int(ln * beat * SR), hz(root - 24))
+        elif drums == "synth":  # octave-bouncing 8ths
+            for k in range(8):
+                _osc(music, start + int(k * beat / 2 * SR), int(beat / 2 * SR * .8),
+                     hz(root - 12 + (12 if k % 2 else 0)), SAW, .14, .004, .05)
         elif drums == "drive":  # pulsing 8th-note bass
             for k in range(8):
                 _osc(music, start + int(k * beat / 2 * SR), int(beat / 2 * SR * .9), hz(root - 12),
                      SOFT, .30, .005, .05)
         else:
             _osc(music, start, bar, hz(root - 12), SOFT, .26 if drums else .18, .05, .4)
-        if arp:  # 8th-note arpeggio pluck, up an octave
+        if arp and drums == "folk":  # bright pentatonic pluck, like a sarangi/flute riff
+            for k in range(8):
+                n = root + 24 + PENTA[(k * 3 + b * 2) % len(PENTA)]
+                _osc(music, start + int(k * beat / 2 * SR), int(beat * SR), hz(n), SOFT,
+                     .10, .002, .1, decay=12)
+        elif arp and drums == "trap":  # sparse bell melody, quarter notes
+            notes = chords[b % len(chords)]
+            for k in (0, 1, 2, 3):
+                _osc(music, start + int(k * beat * SR), int(beat * SR), hz(notes[k % len(notes)] + 36),
+                     SINE, .07, .002, .2, decay=6)
+        elif arp:  # 8th-note arpeggio pluck, up an octave
             notes = chords[b % len(chords)]
             for k in range(8):
                 n = notes[k % len(notes)] + 24 + (12 if k in (3, 7) else 0)
@@ -163,6 +198,9 @@ def make(path, seconds, mood="serious", hits=()):
     kick, hat = _kick(.9), _noise(.04, 90, amp=.25)
     tom, boom, tom_lo = _tom(.8), _tom(1.0, 55), _tom(.5, 80)
     snare = _noise(.18, 22, hp=False, amp=.32, lp=.5)
+    clap = [a + b for a, b in zip(_noise(.2, 18, amp=.30), _noise(.2, 30, hp=False, amp=.15, lp=.6))]
+    open_hat = _noise(.16, 20, amp=.18)
+    dha, tin = _tom(.55, 95, .45), _tom(.35, 190, .22)
     nbeats = int(seconds / beat) + 1
     for k in range(nbeats):
         t0 = int(k * beat * SR)
@@ -177,8 +215,22 @@ def make(path, seconds, mood="serious", hits=()):
                     _add(music, t0 + int(h * beat * SR), tom if pat == 7 or h else tom_lo)
             if pat in (2, 6) and k % 16 >= 8:
                 _add(music, t0, [v * .7 for v in snare])
+        if drums == "trap":
+            if k % 4 == 2:
+                _add(music, t0, clap)
+            roll = k % 8 == 7
+            for h in ((0, 1 / 6, 2 / 6, .5, 4 / 6, 5 / 6) if roll else (0, .25, .5, .75)):
+                _add(music, t0 + int(h * beat * SR), [v * (.8 if h else 1.0) for v in hat])
+        if drums == "synth":
+            _add(music, t0 + int(.5 * beat * SR), open_hat)
+        if drums == "folk":  # madal: dha . tin tin | dha . tin tin(soft), in 8ths
+            for h, slot in ((0, 2 * k % 8), (.5, (2 * k + 1) % 8)):
+                hit = {0: dha, 2: tin, 3: tin, 4: dha, 6: tin, 7: [v * .5 for v in tin]}.get(slot)
+                if hit:
+                    _add(music, t0 + int(h * beat * SR), hit)
         on_kick = {"drive": True, "four": True, "lofi": k % 4 in (0, 2) or k % 8 == 7,
-                   "soft": k % 4 == 0, "epic": k % 8 in (0, 4)}[drums]
+                   "soft": k % 4 == 0, "epic": k % 8 in (0, 4), "trap": k % 4 == 0,
+                   "synth": True, "folk": k % 4 == 0}[drums]
         if on_kick:
             _add(music, t0, kick)
             for j in range(int(.22 * SR)):  # sidechain the pad under each kick
@@ -186,7 +238,9 @@ def make(path, seconds, mood="serious", hits=()):
                     duck[t0 + j] = min(duck[t0 + j], .35 + .65 * j / (.22 * SR))
         if drums in ("lofi", "four", "drive") and k % 2 == 1:
             _add(music, t0, snare)
-        if drums not in ("soft", "epic"):
+        if drums == "synth" and k % 2 == 1:
+            _add(music, t0, clap)
+        if drums in ("lofi", "four", "drive"):
             for h in (0, .5):
                 _add(music, t0 + int(h * beat * SR), hat if h else [v * .5 for v in hat])
 

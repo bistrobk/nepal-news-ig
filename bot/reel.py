@@ -54,9 +54,15 @@ def mood(post):
         return "somber"
     if re.search(r"\b(arrest|protest|strike|fire|crisis|clash|curfew|warn|alert|emergency|scam|raid|ban)", text):
         return "urgent"
-    if cat in ("Sport", "Sports", "Tech", "Technology", "Culture", "Entertainment") or \
-            re.search(r"\b(win|wins|won|record|festival|celebrat|launch|first|award|medal|victory)", text):
-        return "upbeat"
+    if cat in ("Sport", "Sports", "Entertainment") or \
+            re.search(r"\b(win|wins|won|record|award|medal|victory|champion|trophy|goal)", text):
+        return "hype"      # trap beat
+    if cat in ("Culture", "Diaspora", "Religion") or \
+            re.search(r"\b(festival|celebrat|dashain|tihar|jatra|tradition|temple|heritage)", text):
+        return "folk"      # madal groove
+    if cat in ("Tech", "Technology", "Science", "Business", "Economy", "Market", "Markets") or \
+            re.search(r"\b(launch|first|startup|digital|nepse|stock|investment)", text):
+        return "tech"      # synthwave
     if cat in ("Health", "Education", "Weather", "Environment"):
         return "calm"
     return "serious"
