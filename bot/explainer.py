@@ -1133,12 +1133,35 @@ class Explainer:
             return f"HISTORY OF NEPAL · EP {ep}" if ep else "HISTORY OF NEPAL"
         return "NEPAL, EXPLAINED"
 
+    def shirorekha(self, img, t):
+        """Brand-book progress line: faint 1 px rest, 3 px bone fill, vermilion point at the head.
+        In the last 0.8 s the point lifts and lands on the line's end (overshoot ease)."""
+        x0, x1, y = 96, W - 96, 168
+        lay = Image.new("RGBA", (W, 60), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        ly = 30
+        d.line([x0, ly, x1, ly], fill=INK + (70,), width=1)
+        p = clamp(t / max(self.end - 0.8, 0.1))
+        hx = x0 + (x1 - x0) * p
+        d.rectangle([x0, ly - 1, hx, ly + 1], fill=INK + (255,))
+        r, dy = 8, 0.0
+        land = t - (self.end - 0.8)
+        if land > 0:  # drop 0.55 F onto the end, with overshoot, like the sting
+            if land < 0.25:   # lift
+                dy = -22 * ease(land / 0.25)
+            else:             # fall and settle (back-out ease)
+                q = clamp((land - 0.25) / 0.4) - 1
+                dy = -22 * (1 - (1 + 2.70158 * q ** 3 + 1.70158 * q ** 2))
+        d.ellipse([hx + 4, ly - r + dy, hx + 4 + 2 * r, ly + r + dy], fill=ACCENT + (255,))
+        img.alpha_composite(lay, (0, y - ly))
+
     def top_bar(self, img, t):
         d = ImageDraw.Draw(img)
         if THEME == "sparsha":
             if not hasattr(self, "_wm"):
                 self._wm = wordmark(62)[0]
             img.alpha_composite(self._wm, ((W - self._wm.width) // 2, 232))
+            self.shirorekha(img, t)
         else:
             tw = d.textlength(config.BRAND.upper(), font=self.brand) + 9 * (len(config.BRAND) - 1)
             spaced(d, ((W - tw) / 2, 268), config.BRAND.upper(), self.brand, INK, 9)
