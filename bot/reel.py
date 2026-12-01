@@ -52,10 +52,10 @@ def mood(post):
     cat = post.get("category", "")
     if re.search(r"\b(kill|killed|dead|death|died|dies|accident|flood|landslide|crash|blast|victim|mourn|tragedy|earthquake)", text):
         return "somber"
-    if re.search(r"\b(arrest|protest|strike|fire|crisis|clash|curfew|warn|alert|emergency|scam|raid|ban)", text):
+    if re.search(r"\b(arrest|arrests|arrested|protest|protests|strike|strikes|fire|fires|crisis|clash|clashes|curfew|warn|warns|warned|warning|alert|emergency|scam|raid|ban|bans|banned)\b", text):
         return "urgent"
     if cat in ("Sport", "Sports", "Entertainment") or \
-            re.search(r"\b(win|wins|won|record|award|medal|victory|champion|trophy|goal)", text):
+            re.search(r"\b(win|wins|won|record|records|award|awards|medal|medals|victory|champion|champions|trophy|goal|goals)\b", text):
         return "hype"      # trap beat
     if cat in ("Culture", "Diaspora", "Religion") or \
             re.search(r"\b(festival|celebrat|dashain|tihar|jatra|tradition|temple|heritage)", text):
