@@ -21,7 +21,8 @@ NPT = config.NPT
 
 def caption_text(post):
     tags = " ".join(f"#{h}" for h in post["hashtags"])
-    return f"{post['caption'].strip()}\n\n{tags}"[:2200]
+    follow = f"Follow {config.HANDLE} for Nepal news in Nepali and English."
+    return f"{post['caption'].strip()}\n\n{follow}\n\n{tags}"[:2200]
 
 
 def prepare(reel=False, save=True):
@@ -208,26 +209,82 @@ def cleanup():
             print(f"deleted {f.name}")
 
 
+def _n(x):
+    return x if isinstance(x, (int, float)) else 0
+
+
+def _pct(a, b):
+    return f"{100 * a / b:.1f}%" if b else "-"
+
+
 def report():
+    """Weekly growth scorecard: account numbers, week-on-week change, per-post table."""
     from . import publish as ig
     rows = ig.recent_insights()
+    acct = ig.account_stats()
     posted = {p["id"]: p for p in fetch.load_posted()}
-    lines = ["# Weekly Instagram report", "",
-             f"Generated {datetime.now(NPT):%Y-%m-%d} (Nepal time)", "",
-             "| Date | Type | Category | Reach | Views | Likes | Comments | Saves | Shares | Headline |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+    hist_path = config.STATE / "growth.json"
+    hist = json.loads(hist_path.read_text()) if hist_path.exists() else []
+    prev = hist[-1] if hist else {}
+
+    reach = sum(_n(r.get("reach")) for r in rows)
+    shares = sum(_n(r.get("shares")) for r in rows)
+    saves = sum(_n(r.get("saved")) for r in rows)
+    likes = sum(_n(r.get("like_count")) for r in rows)
+    watch = [_n(r.get("ig_reels_avg_watch_time")) / 1000 for r in rows if r.get("ig_reels_avg_watch_time")]
+    week = {"date": f"{datetime.now(NPT):%Y-%m-%d}", "followers": _n(acct.get("followers_count")),
+            "account_reach": _n(acct.get("reach")), "profile_views": _n(acct.get("profile_views")),
+            "posts": len(rows), "post_reach": reach, "shares": shares, "saves": saves, "likes": likes,
+            "avg_watch_s": round(sum(watch) / len(watch), 1) if watch else 0}
+    hist = [h for h in hist if h["date"] != week["date"]] + [week]
+    hist_path.write_text(json.dumps(hist, indent=1) + "\n")
+
+    def delta(k):
+        if k not in prev:
+            return ""
+        d = week[k] - prev[k]
+        return f" ({'+' if d >= 0 else ''}{round(d, 1)})"
+
+    lines = ["# Weekly growth scorecard", "", f"Generated {week['date']} (Nepal time)", "",
+             "| Measure | This week | Target |", "|---|---|---|",
+             f"| Followers | {week['followers']}{delta('followers')} | +5% a week |",
+             f"| Account reach | {week['account_reach']}{delta('account_reach')} | rising |",
+             f"| Profile views | {week['profile_views']}{delta('profile_views')} | rising |",
+             f"| Shares per 100 reach | {_pct(shares, reach)} | 1%+ |",
+             f"| Saves per 100 reach | {_pct(saves, reach)} | 1%+ |",
+             f"| Likes per 100 reach | {_pct(likes, reach)} | 3%+ |",
+             f"| Avg Reel watch time | {week['avg_watch_s']}s{delta('avg_watch_s')} | 5s+ |",
+             f"| Posts | {week['posts']} | |", ""]
+    if not reach:
+        lines += ["> Reach is 0 for every post: insights could not be read. Check the token has "
+                  "`instagram_manage_insights` and see the workflow log for the API error.", ""]
+
+    top = sorted(rows, key=lambda r: -(_n(r.get("shares")) * 3 + _n(r.get("saved")) * 2 + _n(r.get("reach")) / 100))[:5]
+    lines += ["## Top 5 posts (shares, saves, reach)", ""]
+    for r in top:
+        p = posted.get(r["id"], {})
+        lines.append(f"- {p.get('headline_en', (r.get('caption') or '')[:60])}: reach {_n(r.get('reach'))}, "
+                     f"shares {_n(r.get('shares'))}, saves {_n(r.get('saved'))} ({r.get('permalink', '')})")
+
     by_cat = {}
     for r in rows:
+        cat = posted.get(r["id"], {}).get("category", "?")
+        by_cat.setdefault(cat, []).append(r)
+    lines += ["", "## By category", "", "| Category | Posts | Avg reach | Shares/100 reach |", "|---|---|---|---|"]
+    for cat, rs in sorted(by_cat.items(), key=lambda kv: -sum(_n(r.get("reach")) for r in kv[1]) / len(kv[1])):
+        cr = sum(_n(r.get("reach")) for r in rs)
+        lines.append(f"| {cat} | {len(rs)} | {cr // len(rs)} | {_pct(sum(_n(r.get('shares')) for r in rs), cr)} |")
+
+    lines += ["", "## All posts", "",
+              "| Date | Type | Category | Reach | Views | Likes | Saves | Shares | Watch s | Headline |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
         p = posted.get(r["id"], {})
-        cat = p.get("category", "?")
-        reach = r.get("reach") or 0
-        by_cat.setdefault(cat, []).append(reach)
-        lines.append(f"| {r['timestamp'][:10]} | {r['media_type']} | {cat} | {reach} | {r.get('views', '')} | "
-                     f"{r.get('like_count', '')} | {r.get('comments_count', '')} | {r.get('saved', '')} | "
-                     f"{r.get('shares', '')} | {p.get('headline_en', (r.get('caption') or '')[:50])} |")
-    lines += ["", "## Average reach by category", ""]
-    for cat, v in sorted(by_cat.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
-        lines.append(f"- {cat}: {sum(v) // len(v)} ({len(v)} posts)")
+        w = r.get("ig_reels_avg_watch_time")
+        lines.append(f"| {r['timestamp'][:10]} | {r.get('media_product_type', r['media_type'])} | "
+                     f"{p.get('category', '?')} | {_n(r.get('reach'))} | {r.get('views', '')} | "
+                     f"{r.get('like_count', '')} | {r.get('saved', '')} | {r.get('shares', '')} | "
+                     f"{round(w / 1000, 1) if w else ''} | {p.get('headline_en', (r.get('caption') or '')[:50])} |")
     out = config.STATE / "report.md"
     out.write_text("\n".join(lines) + "\n")
     print(out.read_text())

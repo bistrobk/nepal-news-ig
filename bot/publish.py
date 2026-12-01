@@ -77,19 +77,57 @@ def post_reel(video_path, caption, video_url=None, cover_url=None):
     return _publish(cid)
 
 
+POST_METRICS = ["reach", "views", "saved", "shares", "total_interactions"]
+REEL_METRICS = ["ig_reels_avg_watch_time"]
+_errors = []
+
+
+def _value(d):
+    v = (d.get("values") or [{}])[0].get("value")
+    return v if v is not None else d.get("total_value", {}).get("value")
+
+
+def _insights(media_id, metrics):
+    """Try all metrics in one call; if that fails, try them one by one. Log the first errors."""
+    url = f"{config.IG_API}/{media_id}/insights"
+    r = requests.get(url, params=_params(metric=",".join(metrics)), timeout=30)
+    if r.ok:
+        return {d["name"]: _value(d) for d in r.json().get("data", [])}
+    out = {}
+    for m in metrics:
+        r = requests.get(url, params=_params(metric=m), timeout=30)
+        if r.ok:
+            out.update({d["name"]: _value(d) for d in r.json().get("data", [])})
+        elif len(_errors) < 5:
+            _errors.append(f"{m}: {r.status_code} {r.text[:200]}")
+            print("insights error", _errors[-1])
+    return out
+
+
 def recent_insights(limit=70):
-    """Per-post numbers for the last ~week of posts. Metrics that fail are skipped."""
+    """Per-post numbers for the last ~week of posts. Failing metrics are logged and skipped."""
     j = _check(requests.get(f"{config.IG_API}/{config.IG_USER_ID}/media", params=_params(
-        fields="id,caption,media_type,timestamp,permalink,like_count,comments_count",
+        fields="id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count",
         limit=limit), timeout=30))
     rows = []
     for m in j.get("data", []):
-        stats = {}
-        r = requests.get(f"{config.IG_API}/{m['id']}/insights",
-                         params=_params(metric="reach,views,saved,shares,total_interactions"),
-                         timeout=30)
+        metrics = POST_METRICS + (REEL_METRICS if m.get("media_product_type") == "REELS" else [])
+        rows.append({**m, **_insights(m["id"], metrics)})
+    return rows
+
+
+def account_stats(days=7):
+    """Followers now, plus account reach / profile views / engaged accounts over the last `days`."""
+    out = _check(requests.get(f"{config.IG_API}/{config.IG_USER_ID}", params=_params(
+        fields="followers_count,media_count"), timeout=30))
+    until = int(time.time())
+    for metric in ["reach", "profile_views", "accounts_engaged", "follows_and_unfollows"]:
+        r = requests.get(f"{config.IG_API}/{config.IG_USER_ID}/insights", params=_params(
+            metric=metric, period="day", metric_type="total_value",
+            since=until - days * 86400, until=until), timeout=30)
         if r.ok:
             for d in r.json().get("data", []):
-                stats[d["name"]] = (d.get("values") or [{}])[0].get("value", d.get("total_value", {}).get("value"))
-        rows.append({**m, **stats})
-    return rows
+                out[d["name"]] = _value(d)
+        else:
+            print("account insights error", metric, r.status_code, r.text[:200])
+    return out

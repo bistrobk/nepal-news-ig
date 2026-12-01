@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/report.md
+          git add state/report.md state/growth.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -q -m "report: $(TZ=Asia/Kathmandu date +%Y-%m-%d)"
           git pull -q --rebase && git push -q

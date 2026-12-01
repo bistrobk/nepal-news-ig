@@ -21,7 +21,11 @@ Writing rules:
 - headline_ne / headline_en: max 9 words each.
 - points_ne / points_en: 2 or 3 short bullet facts each, max 14 words per bullet.
 - caption: hook line, English summary (2-3 sentences), Nepali summary (2-3 sentences),
-  one question to invite comments, then "Source: <outlet>". No hashtags in caption.
+  one question to invite comments, then one "send" line, then "Source: <outlet>". No hashtags in caption.
+  - The hook line starts with the plain words people would search for (e.g. "Nepal visa fees", "Kathmandu
+    weather", "NEPSE today"), because Instagram search reads captions.
+  - The send line names who needs this story, e.g. "Send this to a friend working in Qatar." or
+    "Share with someone preparing for SEE." Make it fit the story; never generic like "share this post".
 - hashtags: 4 tags, no '#', mix of broad (NepalNews) and topic tags.
 - stat: the single key figure from the story exactly as given (e.g. '172-98', '5°C', 'Rs 1,200'),
   max 10 characters, or an empty string if the story has no clear key number.
@@ -88,7 +92,7 @@ Instagram account. You get the headlines the account posted today.
 - lines_en: each one a short plain line, max 8 words. No opinion, no new facts.
 - lines_ne: the same lines in Nepali (Devanagari), same order, max 8 words each.
 - caption: hook line, then the stories as a short English list, then a short Nepali (Devanagari) list,
-  then one question to invite comments. No hashtags in caption.
+  then one question to invite comments, then "Send this to someone who missed today's news." No hashtags in caption.
 - hashtags: 4 tags, no '#', e.g. NepalNews, TodayInNepal.
 """
 
