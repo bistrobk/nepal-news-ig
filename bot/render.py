@@ -348,23 +348,42 @@ def digest_card(items, path, sources, theme="sparsha"):
     return path
 
 
-def reel(card_path, out_path, seconds=10):
-    """Slow zoom on the card, 1080x1920 with blurred fill, silent audio track."""
+def reel(card_path, out_path, seconds=10, mood=None, tall=False):
+    """Slow zoom on a still, as a 1080x1920 Reel. A 4:5 card sits on a blurred fill;
+    `tall` stills (already 1080x1920) zoom full-frame. With `mood`, a made-to-measure
+    music track (bot.music) plays under it, so every post can go out as a Reel with sound."""
+    import tempfile
+    from pathlib import Path
     import imageio_ffmpeg
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     frames = seconds * 30
-    vf = (
-        "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,"
-        "eq=brightness=-0.15[bg];"
-        f"[0:v]scale=1080:-2,zoompan=z='min(zoom+0.0006,1.08)':d={frames}:"
-        "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1350:fps=30[fg];"
-        "[bg][fg]overlay=(W-w)/2:(H-h)/2,scale=out_range=tv,format=yuv420p[v]"
-    )
-    cmd = [ff, "-y", "-loop", "1", "-i", str(card_path),
-           "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
-           "-filter_complex", vf, "-map", "[v]", "-map", "1:a",
-           "-t", str(seconds), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
-           "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv", "-c:a", "aac", "-b:a", "128k",
-           "-shortest", "-movflags", "+faststart", str(out_path)]
-    subprocess.run(cmd, check=True, capture_output=True)
+    if tall:
+        vf = (f"[0:v]scale=1080:1920,zoompan=z='min(zoom+0.0004,1.05)':d={frames}:"
+              "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,"
+              "scale=out_range=tv,format=yuv420p[v]")
+    else:
+        vf = (
+            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,"
+            "eq=brightness=-0.15[bg];"
+            f"[0:v]scale=1080:-2,zoompan=z='min(zoom+0.0006,1.08)':d={frames}:"
+            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1350:fps=30[fg];"
+            "[bg][fg]overlay=(W-w)/2:(H-h)/2,scale=out_range=tv,format=yuv420p[v]"
+        )
+    with tempfile.TemporaryDirectory() as tmp:
+        if mood:
+            from . import music
+            wav = Path(tmp) / "music.wav"
+            music.make(wav, seconds, mood)
+            audio = ["-i", str(wav)]
+            af = ["-af", f"afade=t=in:d=0.4,afade=t=out:st={seconds - 1.2}:d=1.2"]
+        else:
+            audio = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+            af = []
+        cmd = [ff, "-y", "-loop", "1", "-i", str(card_path), *audio,
+               "-filter_complex", vf, "-map", "[v]", "-map", "1:a", *af,
+               "-t", str(seconds), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+               "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv",
+               "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+               "-shortest", "-movflags", "+faststart", str(out_path)]
+        subprocess.run(cmd, check=True, capture_output=True)
     return out_path

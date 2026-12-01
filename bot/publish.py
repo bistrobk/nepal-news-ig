@@ -51,12 +51,14 @@ def post_story(image_url):
     return _publish(j["id"])
 
 
-def post_reel(video_path, caption, video_url=None):
-    """Resumable upload of the local file; falls back to a public video_url."""
+def post_reel(video_path, caption, video_url=None, cover_url=None):
+    """Resumable upload of the local file; falls back to a public video_url.
+    `cover_url` (a public JPEG) becomes the grid thumbnail."""
+    extra = {"cover_url": cover_url} if cover_url else {}
     try:
         j = _check(requests.post(f"{config.IG_API}/{config.IG_USER_ID}/media",
                                  data=_params(media_type="REELS", upload_type="resumable",
-                                              caption=caption, share_to_feed="true"), timeout=60))
+                                              caption=caption, share_to_feed="true", **extra), timeout=60))
         size = os.path.getsize(video_path)
         with open(video_path, "rb") as f:
             _check(requests.post(j["uri"], data=f, timeout=300, headers={
@@ -69,7 +71,7 @@ def post_reel(video_path, caption, video_url=None):
         print(f"resumable upload failed ({e}); trying video_url")
         j = _check(requests.post(f"{config.IG_API}/{config.IG_USER_ID}/media",
                                  data=_params(media_type="REELS", video_url=video_url,
-                                              caption=caption, share_to_feed="true"), timeout=60))
+                                              caption=caption, share_to_feed="true", **extra), timeout=60))
         cid = j["id"]
     _wait(cid)
     return _publish(cid)

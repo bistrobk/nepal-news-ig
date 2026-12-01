@@ -14,6 +14,7 @@ import time
 from datetime import datetime
 
 from . import config, fetch, render
+from .poster import PALETTES
 
 NPT = config.NPT
 
@@ -47,6 +48,7 @@ def prepare(reel=False, save=True):
     if theme == "poster":  # big-number poster, colour rotates post by post (forest/bone/mint/vermilion)
         from .poster import poster, palette_for
         theme = palette_for(len(posted))
+        post["no"] = len(posted) + 1
         poster(img, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                label=f"No. {len(posted) + 1:03d} · {post['category']}",
                corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1350), palette=theme)
@@ -71,6 +73,8 @@ def prepare(reel=False, save=True):
             print(f"Motion reel failed, using still: {e}")
             render.reel(img, vid)
         post["video"] = vid.name
+    elif os.environ.get("AUDIO", "1") == "1":   # image posts get little reach: send every post as a Reel with music
+        audio_reel(post, img, stamp, tall=post["theme"] in PALETTES and config.MEDIA / f"{stamp}-reel.jpg")
     print(f"Prepared: {post['headline_en']} ({post['story']['source']})")
     if save:
         config.STATE.mkdir(exist_ok=True)
@@ -105,6 +109,8 @@ def digest(save=True):
     post = {"type": "digest", "category": "Digest", "headline_en": "Today in Nepal",
             "caption": out["caption"], "hashtags": out["hashtags"], "items": out["items"],
             "story": {"source": config.BRAND, "link": ""}, "theme": "navy", "image": img.name}
+    if os.environ.get("AUDIO", "1") == "1":
+        audio_reel(post, img, stamp, mood="serious")
     print(f"Prepared summary of {len(out['items'])} stories")
     if save:
         config.STATE.mkdir(exist_ok=True)
@@ -112,6 +118,30 @@ def digest(save=True):
     else:
         print(caption_text(post))
     return post
+
+
+def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9):
+    """Turn a still post into a short Reel with music (mood from the headline). For poster
+    posts `tall` is a 1080x1920 copy of the poster that fills the frame; the 4:5 card stays
+    the grid cover. Any failure leaves the post as a plain image."""
+    from . import reel as motion
+    vid = config.MEDIA / f"{stamp}.mp4"
+    try:
+        mood = mood or motion.mood(post)
+        if tall:
+            from .poster import poster
+            poster(tall, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
+                   label=f"No. {post['no']:03d} · {post['category']}" if post.get("no") else post["category"],
+                   corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1920), palette=post["theme"])
+            render.reel(tall, vid, seconds, mood=mood, tall=True)
+        else:
+            render.reel(img, vid, seconds, mood=mood)
+        post["video"] = vid.name
+        post["cover"] = img.name
+        post["type"] = post.get("type") or "reel"
+        print(f"Audio reel: {vid.name} ({mood})")
+    except Exception as e:
+        print(f"Audio reel failed, posting the image: {e}")
 
 
 def publish():
@@ -123,7 +153,8 @@ def publish():
     cap = caption_text(post)
     if post.get("video"):
         media_id = ig.post_reel(config.MEDIA / post["video"], cap,
-                                video_url=f"{config.MEDIA_BASE}/{post['video']}")
+                                video_url=f"{config.MEDIA_BASE}/{post['video']}",
+                                cover_url=post.get("cover") and f"{config.MEDIA_BASE}/{post['cover']}")
     else:
         media_id = ig.post_image(f"{config.MEDIA_BASE}/{post['image']}", cap)
     if post.get("story_image"):   # a failed Story never blocks the feed post
