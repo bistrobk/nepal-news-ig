@@ -68,28 +68,28 @@ def _yt_access():
     return j["access_token"]
 
 
-def yt_meta(caption):
+def yt_meta(caption, ai_voice=True, category="27"):
     lines = [l for l in caption.splitlines() if l.strip()]
     title = re.sub(r"[<>]", "", lines[0])
     title = (title[:90].rsplit(" ", 1)[0] if len(title) > 90 else title) + " #Shorts"
     tags = [t[1:] for t in re.findall(r"#\w+", caption)][:15]
     return {
         "snippet": {"title": title, "description": caption.replace("<", "").replace(">", "")[:4900],
-                    "tags": tags, "categoryId": "27", "defaultLanguage": "en"},  # 27 = Education
-        # the voice is AI-cloned, so declare it (YouTube's altered/synthetic content label)
+                    "tags": tags, "categoryId": category, "defaultLanguage": "en"},  # 27 = Education, 25 = News
+        # explainers: the voice is AI-cloned, so declare it (YouTube's altered/synthetic label)
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
-                   "containsSyntheticMedia": True},
+                   "containsSyntheticMedia": ai_voice},
     }
 
 
-def youtube(video_path, caption):
+def youtube(video_path, caption, **meta):
     tok = _yt_access()
     r = requests.post(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
         headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                  "X-Upload-Content-Type": "video/mp4",
                  "X-Upload-Content-Length": str(os.path.getsize(video_path))},
-        data=json.dumps(yt_meta(caption)), timeout=60)
+        data=json.dumps(yt_meta(caption, **meta)), timeout=60)
     _ok(r, "YT start")
     with open(video_path, "rb") as f:
         j = _ok(requests.put(r.headers["Location"], data=f, timeout=900,
@@ -167,8 +167,9 @@ PLATFORMS = {
 }
 
 
-def post_all(video_path, caption, only=None):
-    """Returns {platform: id or 'error: ...'}. One failure never stops the others."""
+def post_all(video_path, caption, only=None, yt=None):
+    """Returns {platform: id or 'error: ...'}. One failure never stops the others.
+    `yt` = extra YouTube metadata, e.g. {"ai_voice": False, "category": "25"}."""
     out = {}
     for name, (ready, fn) in PLATFORMS.items():
         if only is not None and name not in only:
@@ -177,7 +178,7 @@ def post_all(video_path, caption, only=None):
             print(f"{name}: no secrets, skipped")
             continue
         try:
-            out[name] = str(fn(video_path, caption))
+            out[name] = str(fn(video_path, caption, **(yt or {})) if name == "youtube" else fn(video_path, caption))
             print(f"{name}: posted {out[name]}")
         except Exception as e:
             out[name] = f"error: {e}"[:300]

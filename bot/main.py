@@ -156,6 +156,7 @@ def publish():
         except Exception as e:
             print(f"Story failed: {e}")
     posted = fetch.load_posted()
+    other = crosspost_news(post, cap, posted)
     posted.append({
         "time": datetime.now(NPT).isoformat(timespec="minutes"),
         "id": media_id,
@@ -165,10 +166,31 @@ def publish():
         "headline_ne": post.get("headline_ne", ""),
         "source": post["story"]["source"],
         "link": post["story"]["link"],
+        **other,
     })
     config.POSTED_FILE.write_text(json.dumps(posted[-600:], ensure_ascii=False, indent=1))
     config.PENDING_FILE.unlink()
     print(f"Published {media_id}")
+
+
+YT_NEWS_PER_DAY = 4   # YouTube's free quota is ~6 uploads a day; leave room for explainers
+
+
+def crosspost_news(post, cap, posted):
+    """Same Reel to Facebook, YouTube Shorts and TikTok. Never blocks the Instagram post."""
+    if not post.get("video"):
+        return {}
+    from . import crosspost
+    today = datetime.now(NPT).strftime("%Y-%m-%d")
+    yt_today = sum(1 for p in posted if p.get("time", "").startswith(today) and p.get("type") != "explainer"
+                   and p.get("youtube") and not str(p["youtube"]).startswith("error"))
+    only = [k for k in crosspost.PLATFORMS if k != "youtube" or yt_today < YT_NEWS_PER_DAY]
+    try:
+        return crosspost.post_all(config.MEDIA / post["video"], cap, only,
+                                  yt={"ai_voice": False, "category": "25"})   # 25 = News & Politics
+    except Exception as e:
+        print(f"cross-post failed: {e}")
+        return {}
 
 
 def cleanup():
