@@ -48,15 +48,26 @@ def make(post, stamp, photo=None, tall=None):
     cat = post.get("category", "News")
     date = datetime.now(NPT).strftime("%d %b").upper()
     out, base = [], config.MEDIA / f"{stamp}-s"
+    tall = str(tall) if tall else None
     if photo and Path(photo).exists():
         try:
             out.append(hook(f"{base}0.jpg", photo, post["headline_en"], cat, pal))
         except Exception as e:
             print(f"Hook slide skipped: {e}")
-    points = [p for p in (post.get("points_en") or []) if p][:3]
+    if not out:   # no photo: the headline opens on a plain title slide
+        if tall and not post.get("stat"):
+            out.append(tall)   # the poster is already the headline in big type
+            tall = None
+        else:
+            out.append(poster(f"{base}0.jpg", "", post["headline_en"], post.get("headline_ne", ""),
+                              label=cat, corner=date, palette=pal))
+    if post.get("type") == "digest":
+        points, n = [it[1] for it in post.get("items", []) if it[1]][:5], 5
+    else:
+        points, n = [p for p in (post.get("points_en") or []) if p][:3], 3
     for i, pt in enumerate(points, 1):
         out.append(poster(f"{base}{i}.jpg", "", pt, "", label=f"{i}/{len(points)} · {cat}",
                           corner=date, progress=i / (len(points) + 1), palette=pal))
     if tall:
-        out.append(str(tall))   # the poster itself (big number or title) closes the reel
+        out.append(tall)   # the poster itself (big number or title) closes the reel
     return [str(x) for x in out]

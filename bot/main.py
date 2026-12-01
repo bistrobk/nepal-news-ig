@@ -62,20 +62,8 @@ def prepare(reel=False, save=True):
         render.card(post, img, theme, photo if os.environ.get("CARD_PHOTOS", "1") == "1" else None)
     post["theme"] = theme
     post["image"] = img.name
-    if reel:
-        vid = config.MEDIA / f"{stamp}.mp4"
-        if os.environ.get("REEL_PHOTOS", "1") != "1":
-            photo = None
-        try:
-            from . import reel as motion
-            motion.make(post, photo, vid, theme)
-        except Exception as e:  # never lose the post: fall back to the still reel
-            print(f"Motion reel failed, using still: {e}")
-            render.reel(img, vid)
-        post["video"] = vid.name
-    elif os.environ.get("AUDIO", "1") == "1":   # image posts get little reach: send every post as a Reel with music
-        audio_reel(post, img, stamp, tall=post["theme"] in PALETTES and config.MEDIA / f"{stamp}-reel.jpg",
-                   photo=photo)
+    # every post goes out as a Reel: headline slide, key-point slides, then the poster
+    audio_reel(post, img, stamp, tall=config.MEDIA / f"{stamp}-reel.jpg", photo=photo)
     print(f"Prepared: {post['headline_en']} ({post['story']['source']})")
     if save:
         config.STATE.mkdir(exist_ok=True)
@@ -110,8 +98,7 @@ def digest(save=True):
     post = {"type": "digest", "category": "Digest", "headline_en": "Today in Nepal",
             "caption": out["caption"], "hashtags": out["hashtags"], "items": out["items"],
             "story": {"source": config.BRAND, "link": ""}, "theme": "navy", "image": img.name}
-    if os.environ.get("AUDIO", "1") == "1":
-        audio_reel(post, img, stamp, mood="serious")
+    audio_reel(post, img, stamp, mood="serious")   # headline slide + one slide per story
     print(f"Prepared summary of {len(out['items'])} stories")
     if save:
         config.STATE.mkdir(exist_ok=True)
@@ -134,12 +121,12 @@ def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
             poster(tall, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                    label=f"No. {post['no']:03d} · {post['category']}" if post.get("no") else post["category"],
                    corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1920), palette=post["theme"])
-            from . import slides
-            pics = slides.make(post, stamp, photo, tall)
-            if len(pics) >= 2:   # several pictures in one Reel, ~2.4 s each
-                render.slideshow(pics, vid, mood=mood, each=2.4 if len(pics) > 3 else 3.0)
-            else:
-                render.reel(tall, vid, seconds, mood=mood, tall=True)
+        from . import slides
+        pics = slides.make(post, stamp, photo, tall)
+        if len(pics) >= 2:   # headline + detail pictures in one Reel, ~2.4 s each
+            render.slideshow(pics, vid, mood=mood, each=2.4 if len(pics) > 3 else 3.0)
+        elif tall:
+            render.reel(tall, vid, seconds, mood=mood, tall=True)
         else:
             render.reel(img, vid, seconds, mood=mood)
         post["video"] = vid.name
