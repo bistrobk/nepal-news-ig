@@ -11,13 +11,16 @@ PAD = 80
 RAQM = features.check("raqm")  # needed to shape Devanagari correctly
 NPT = timezone(timedelta(hours=5, minutes=45))  # Nepal time, for the date on the card
 
+# Sparsha brand: forest + vermilion + bone (same palette as the explainer reels)
+FOREST, FOREST2, BONE, VERMILION = (11, 42, 31), (20, 64, 47), (242, 237, 228), (255, 74, 43)
 THEMES = {
-    "navy": dict(bg=(16, 21, 38), ink=(255, 255, 255), muted=(150, 158, 180),
-                 rule=(42, 49, 72), rings=(54, 62, 90), accent=(235, 72, 92)),
-    "light": dict(bg=(243, 244, 248), ink=(18, 22, 40), muted=(98, 104, 124),
-                  rule=(214, 217, 228), rings=(206, 210, 224), accent=(200, 30, 50)),
+    "sparsha": dict(bg=FOREST, bg2=(7, 30, 22), ink=BONE, muted=(150, 176, 162), second=(185, 220, 203),
+                    rule=FOREST2, rings=(17, 56, 41), chip=FOREST2, accent=VERMILION),
+    "bone": dict(bg=BONE, bg2=(233, 226, 213), ink=FOREST, muted=(92, 112, 101), second=(52, 88, 70),
+                 rule=(220, 212, 197), rings=(230, 222, 207), chip=FOREST, accent=(232, 60, 30)),
 }
-
+THEMES["navy"], THEMES["light"] = THEMES["sparsha"], THEMES["bone"]  # old names still in saved posts
+WM_WORD, WM_HTOP, WM_TH = 1.798, 0.638, 0.094  # wordmark geometry, from the reels
 
 def font(name, size, weight="Bold"):
     f = ImageFont.truetype(str(config.FONTS / name), size,
@@ -54,7 +57,7 @@ def spaced(draw, xy, text, fnt, fill, track):
     return x - track - xy[0]
 
 
-def rings(img, cx, cy, color, accent, scale=3):
+def rings(img, cx, cy, color, accent, scale=3, k=1.0, width=3):
     """Fingerprint-style broken ellipses ('sparsha' = touch), drawn large then shrunk for smooth edges."""
     layer = Image.new("RGBA", (W * scale, H * scale), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
@@ -63,12 +66,14 @@ def rings(img, cx, cy, color, accent, scale=3):
     spec = [(26, 200, 0), (46, 120, 40), (66, 250, 35), (88, 60, 30),
             (110, 170, 45), (132, 300, 30), (156, 20, 40), (180, 220, 35)]
     for r, g0, gap in spec:
+        r *= k
         box = [(cx - r) * s, (cy - r * 1.35) * s, (cx + r) * s, (cy + r * 1.35) * s]
         if gap:
-            d.arc(box, g0 + gap, g0 + 360, fill=color, width=3 * s)
+            d.arc(box, g0 + gap, g0 + 360, fill=color, width=width * s)
         else:
-            d.ellipse(box, outline=color, width=3 * s)
-    d.ellipse([(cx - 8) * s, (cy - 8) * s, (cx + 8) * s, (cy + 8) * s], fill=accent)
+            d.ellipse(box, outline=color, width=width * s)
+    if accent:
+        d.ellipse([(cx - 8) * s, (cy - 8) * s, (cx + 8) * s, (cy + 8) * s], fill=accent)
     layer = layer.resize((W, H), Image.LANCZOS)
     img.paste(layer, (0, 0), layer)
 
@@ -83,81 +88,121 @@ def nepali_date():
         return None
 
 
+def backdrop(t):
+    """Brand field: soft vertical gradient plus big faint fingerprint rings off the bottom-right corner."""
+    top, bot = t["bg"], t["bg2"]
+    grad = Image.new("RGB", (1, H))
+    for y in range(H):
+        f = y / (H - 1)
+        grad.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * f) for i in range(3)))
+    img = grad.resize((W, H))
+    rings(img, 930, 1120, t["rings"], None, k=3.4, width=4)
+    return img
+
+
+def wordmark(d, x, y, F, ink, dot):
+    """Sparsha wordmark (Devanagari word + headline bar + vermilion dot), as in the reels.
+    (x, y) is the top-left; returns the width. Falls back to the Latin name without shaping."""
+    if not RAQM:
+        f = font("NotoSans.ttf", int(F * 0.62), "ExtraBold")
+        w = spaced(d, (x, y + F * 0.12), config.BRAND, f, ink, 4)
+        r = F * 0.09
+        cx, cy = x + w + r * 2.2, y + F * 0.12 + f.size * 0.62
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=dot)
+        return w + r * 3.4
+    f = ImageFont.truetype(str(config.FONTS / "AnekDevanagari-SemiBold.ttf"), F,
+                           layout_engine=ImageFont.Layout.RAQM)
+    b = y + F  # baseline
+    d.text((x, b), "स्पर्श", font=f, fill=ink, anchor="ls")
+    r, ext = 0.085 * F, 0.5
+    top = b - WM_HTOP * F
+    bx0 = x + 0.30 * F
+    full = (WM_WORD + ext - 0.30) * F
+    d.rectangle([bx0, top, bx0 + full, top + WM_TH * F], fill=ink)
+    cx, cy = bx0 + full + 0.95 * r, top + 0.047 * F
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=dot)
+    return cx + r - x
+
+
+def chip(d, x, y, label, t):
+    """Category pill: dark pill, vermilion dot, letter-spaced label. Returns its width."""
+    cf = font("NotoSans.ttf", 22, "Bold")
+    tw = sum(d.textlength(ch, font=cf) + 4 for ch in label) - 4
+    w, h = int(tw + 76), 54
+    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=t["chip"])
+    d.ellipse([x + 22, y + h / 2 - 7, x + 36, y + h / 2 + 7], fill=t["accent"])
+    spaced(d, (x + 52, y + 13), label, cf, BONE, 4)
+    return w
+
+
 def header(img, label, t):
-    """Top row: LABEL | date            brand. Returns the draw object."""
+    """Top row: wordmark left, BS date right; category chip below. Returns the draw object."""
     d = ImageDraw.Draw(img)
-    top = 92
-    cf = font("NotoSans.ttf", 25)
-    cw = spaced(d, (PAD, top), label.upper(), cf, t["accent"], 5)
-    x = PAD + cw + 22
-    d.line([x, top + 4, x, top + 30], fill=t["rule"], width=2)
+    wordmark(d, PAD, 50, 70, t["ink"], t["accent"])
     bs = nepali_date() if RAQM else None
     if bs:
         df = font("NotoSansDevanagari.ttf", 27, "SemiBold")
-        d.text((x + 22, top - 4), bs, font=df, fill=t["muted"])
     else:  # fallback: English date, Nepal time
         df = font("NotoSans.ttf", 23, "SemiBold")
-        d.text((x + 22, top + 2), datetime.now(NPT).strftime("%-d %b %Y").upper(), font=df, fill=t["muted"])
-    if RAQM:
-        bf = font("NotoSansDevanagari.ttf", 58, "ExtraBold")
-        mark, by = "स्पर्श", top - 26
-    else:  # no shaping library: Devanagari would break, use the Latin name
-        bf = font("NotoSans.ttf", 34, "ExtraBold")
-        mark, by = config.BRAND, top - 4
-    d.text((W - PAD - d.textlength(mark, font=bf), by), mark, font=bf, fill=t["ink"])
+        bs = datetime.now(NPT).strftime("%-d %b %Y").upper()
+    d.text((W - PAD - d.textlength(bs, font=df), 88), bs, font=df, fill=t["second"])
+    chip(d, PAD, 190, label.upper(), t)
     return d
 
 
 def footer(d, left, t):
-    d.line([PAD, 1212, W - PAD, 1212], fill=t["rule"], width=2)
-    sf = font("NotoSans.ttf", 24, "Regular")
-    d.text((PAD, 1240), left, font=sf, fill=t["muted"])
+    d.line([PAD, 1222, W - PAD, 1222], fill=t["rule"], width=2)
+    sf = font("NotoSans.ttf", 23, "Regular")
+    d.text((PAD, 1250), left, font=sf, fill=t["muted"])
     hf = font("NotoSans.ttf", 27)
-    d.text((W - PAD - d.textlength(config.HANDLE, font=hf), 1237), config.HANDLE, font=hf, fill=t["ink"])
+    hw = d.textlength(config.HANDLE, font=hf)
+    d.text((W - PAD - hw, 1247), config.HANDLE, font=hf, fill=t["ink"])
+    cx, cy = W - PAD - hw - 20, 1265
+    d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=t["accent"])
 
 
 def card(post, path, theme=None):
-    t = THEMES.get(theme or config.THEME, THEMES["navy"])
-    img = Image.new("RGB", (W, H), t["bg"])
-    rings(img, 968, 400, t["rings"], t["accent"])
+    t = THEMES.get(theme or config.THEME, THEMES["sparsha"])
+    img = backdrop(t)
     d = header(img, post["category"], t)
 
-    # headline: biggest size that fits in 4 lines, left of the rings
-    hw = 730
-    for size in (88, 80, 72, 64, 58):
+    # headline: biggest size that fits in 4 lines, full width
+    hw = W - 2 * PAD
+    for size in (96, 88, 80, 72, 64, 58):
         hf = font("NotoSans.ttf", size, "ExtraBold")
         lines = wrap(d, post["headline_en"], hf, hw)
         if len(lines) <= 4:
             break
     lines = lines[:4]
-    y = 205
+    y = 292
     for ln in lines:
         d.text((PAD, y), ln, font=hf, fill=t["ink"])
-        y += int(size * 1.12)
+        y += int(size * 1.08)
+    y += 26
+    d.rectangle([PAD, y, PAD + 96, y + 8], fill=t["accent"])  # brand bar
+    y += 34
 
-    # Nepali headline under the English one (needs shaping)
+    # Nepali headline under the bar (needs shaping)
     ne = post.get("headline_ne", "") if RAQM else ""
     if ne:
-        nf = font("NotoSansDevanagari.ttf", 46, "Bold")
-        y += 14
+        nf = font("NotoSansDevanagari.ttf", 44, "Bold")
         for ln in wrap(d, ne, nf, hw)[:2]:
-            d.text((PAD, y), ln, font=nf, fill=t["muted"])
-            y += 64
+            d.text((PAD, y), ln, font=nf, fill=t["second"])
+            y += 62
     head_end = y
 
-    # points: right under the headline
+    # points
     pf = font("NotoSans.ttf", 32, "Regular")
-    blocks = [wrap(d, p, pf, W - 2 * PAD - 50)[:2] for p in post["points_en"][:3]]
-    lh, gap = 44, 24
-    y = head_end + 70
+    blocks = [wrap(d, p, pf, hw - 44)[:2] for p in post["points_en"][:3]]
+    lh, gap = 44, 22
+    y = head_end + 44
     for b in blocks:
-        if y + len(b) * lh > 1160:
+        if y + len(b) * lh > 1185:
             break
         cy = y + 23
-        d.ellipse([PAD, cy - 11, PAD + 22, cy + 11], outline=t["accent"], width=3)
-        d.ellipse([PAD + 6, cy - 5, PAD + 16, cy + 5], fill=t["accent"])
+        d.ellipse([PAD + 2, cy - 7, PAD + 16, cy + 7], fill=t["accent"])
         for ln in b:
-            d.text((PAD + 48, y), ln, font=pf, fill=t["ink"])
+            d.text((PAD + 44, y), ln, font=pf, fill=t["ink"])
             y += lh
         y += gap
 
@@ -166,42 +211,43 @@ def card(post, path, theme=None):
     return path
 
 
-def digest_card(items, path, sources, theme="navy"):
+def digest_card(items, path, sources, theme="sparsha"):
     """Evening summary: big title, then up to 6 numbered stories (category, line)."""
-    t = THEMES[theme]
-    img = Image.new("RGB", (W, H), t["bg"])
-    rings(img, 968, 400, t["rings"], t["accent"])
+    t = THEMES.get(theme, THEMES["sparsha"])
+    img = backdrop(t)
     d = header(img, "Daily summary", t)
-    if RAQM:  # English title on one line, Nepali under it
-        d.text((PAD, 205), "Today in Nepal", font=font("NotoSans.ttf", 72, "ExtraBold"), fill=t["ink"])
-        d.text((PAD, 300), "आजको नेपाल", font=font("NotoSansDevanagari.ttf", 56, "Bold"), fill=t["muted"])
-    else:
-        tf = font("NotoSans.ttf", 88, "ExtraBold")
-        d.text((PAD, 205), "Today", font=tf, fill=t["ink"])
-        d.text((PAD, 304), "in Nepal", font=tf, fill=t["ink"])
+    tf = font("NotoSans.ttf", 84, "ExtraBold")
+    d.text((PAD, 288), "Today in Nepal", font=tf, fill=t["ink"])
+    y = 392
+    if RAQM:
+        d.text((PAD, y), "आजको नेपाल", font=font("NotoSansDevanagari.ttf", 50, "Bold"), fill=t["second"])
+        y += 76
+    d.rectangle([PAD, y + 8, PAD + 96, y + 16], fill=t["accent"])
+    y += 52
 
-    nf = font("NotoSans.ttf", 38, "ExtraBold")
+    nf = font("NotoSans.ttf", 40, "ExtraBold")
     cf = font("NotoSans.ttf", 19)
     lf = font("NotoSans.ttf", 30, "SemiBold")
-    nef = font("NotoSansDevanagari.ttf", 27, "Medium")
-    y = 440
+    nef = font("NotoSansDevanagari.ttf", 26, "Medium")
     for n, item in enumerate(items[:6], 1):
         cat, line = item[0], item[1]
         ne = item[2] if len(item) > 2 and RAQM else ""  # Devanagari needs shaping
-        lines = wrap(d, line, lf, W - 2 * PAD - 80)[:2]
-        ne_lines = wrap(d, ne, nef, W - 2 * PAD - 80)[:1] if ne else []
-        if y + 28 + len(lines) * 38 + len(ne_lines) * 38 > 1190:
+        lines = wrap(d, line, lf, W - 2 * PAD - 84)[:2]
+        ne_lines = wrap(d, ne, nef, W - 2 * PAD - 84)[:1] if ne else []
+        if y + 28 + len(lines) * 38 + len(ne_lines) * 36 > 1200:
             break
-        d.text((PAD, y + 6), f"{n:02d}", font=nf, fill=t["accent"])
-        spaced(d, (PAD + 80, y), cat.upper(), cf, t["muted"], 3)
+        if n > 1:
+            d.line([PAD + 84, y - 12, W - PAD, y - 12], fill=t["rule"], width=1)
+        d.text((PAD, y + 4), f"{n:02d}", font=nf, fill=t["accent"])
+        spaced(d, (PAD + 84, y), cat.upper(), cf, t["muted"], 3)
         yy = y + 28
         for ln in lines:
-            d.text((PAD + 80, yy), ln, font=lf, fill=t["ink"])
+            d.text((PAD + 84, yy), ln, font=lf, fill=t["ink"])
             yy += 38
         for ln in ne_lines:
-            d.text((PAD + 80, yy - 2), ln, font=nef, fill=t["muted"])
-            yy += 38
-        y = yy + 18
+            d.text((PAD + 84, yy - 2), ln, font=nef, fill=t["second"])
+            yy += 36
+        y = yy + 26
 
     footer(d, f"From {sources} sources", t)
     img.save(path, "JPEG", quality=92)

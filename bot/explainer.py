@@ -43,6 +43,47 @@ CAP_STYLES = {
     "rise":  dict(font="Montserrat.ttf", weight="Black", size=66, upper=False, lh=82, width=820, stroke=5, mode="rise", hi=(255, 214, 10)),
 }
 NUM = re.compile(r"\d|percent|million|thousand|half|thirds|zero")
+NUMCOL = (255, 214, 10)
+THEME = None
+SECOND = (200, 206, 224)  # tagline under the outro wordmark
+FOREST2 = (20, 64, 47)
+
+
+def apply_theme(name):
+    """Swap the module palette before Explainer() is built. Only 'sparsha' for now."""
+    global BG, INK, MUTED, RULE, RINGS, ACCENT, NUMCOL, THEME, SECOND
+    if name != "sparsha":
+        return
+    THEME = name
+    BG, INK, MUTED = (11, 42, 31), (242, 237, 228), (110, 133, 121)
+    RULE = RINGS = FOREST2
+    ACCENT, NUMCOL, SECOND = (255, 74, 43), (255, 112, 84), (185, 220, 203)
+    CAP_STYLES["punch"]["hi"] = ACCENT
+    CAP_STYLES["clean"]["hi"] = INK
+
+
+WM_WORD, WM_HTOP, WM_TH = 1.798, 0.638, 0.094
+
+
+def wordmark(F, frac=1.0, dot=1.0, ext=0.5):
+    """Sparsha wordmark as an RGBA layer: स्पर्श, a bone bar that draws out, then the vermilion dot.
+    Returns (layer, baseline_y_in_layer)."""
+    r = 0.085 * F
+    w, h = int((WM_WORD + ext) * F + 4 * r), int(1.35 * F)
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    x0, b = 2, int(1.0 * F)
+    d.text((x0, b), "स्पर्श", font=font("AnekDevanagari-SemiBold.ttf", int(F), None), fill=INK, anchor="ls")
+    top = b - WM_HTOP * F
+    bx0 = x0 + 0.30 * F
+    full = (WM_WORD + ext - 0.30) * F
+    bl = (WM_WORD - 0.30) * F + ext * F * clamp(frac)  # the word's own bar is always there; the tail draws out
+    d.rectangle([bx0, top, bx0 + bl, top + WM_TH * F], fill=INK)
+    if dot > 0:
+        cx, cy = bx0 + full + 0.95 * r, top + 0.047 * F
+        rr = r * (0.6 + 0.4 * clamp(dot))
+        d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=ACCENT + (int(255 * clamp(dot)),))
+    return lay, b
 
 LEAD, GAP, SCENE_GAP, TAIL = 0.6, 0.25, 0.45, 1.6
 FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -122,7 +163,7 @@ def timeline(script, voice_dir, style="pop"):
                     caps.append((ct, ct + share, p, None))
                     ct += share
             t += dur + GAP
-        t += SCENE_GAP
+        t += SCENE_GAP + float(sc.get("hold", 0))  # optional silent hold so visuals can finish
         scenes.append([start, t])
         spoken.append(heard)
     end = t + TAIL
@@ -156,11 +197,10 @@ def photo_slots(ph, heard, dur):
     ph = [ph] if isinstance(ph, (str, dict)) else ph
     names = [p["file"] if isinstance(p, dict) else p for p in ph]
     at = [None] * len(ph)
-    at[0] = 0.0
     i0 = 0
     for k, p in enumerate(ph):
         cue = isinstance(p, dict) and p.get("at")
-        if not k or not cue:
+        if not cue:
             continue
         for i in range(i0, len(heard)):
             if _key(heard[i][0]) == _key(cue):
@@ -169,6 +209,8 @@ def photo_slots(ph, heard, dur):
                 break
         else:
             print(f"cue word not heard: {cue!r}")
+    if at[0] is None:
+        at[0] = 0.0
     # spread un-cued photos evenly between known neighbours
     known = [k for k in range(len(at)) if at[k] is not None] + [len(at)]
     for a, b in zip(known, known[1:]):
@@ -233,7 +275,9 @@ class Explainer:
         sl = self.slots[idx]
         if not sl:
             return None, 0, 0.0, dur, None, 0.0
-        k = max([j for j, (_, s0, _) in enumerate(sl) if s0 <= lt] or [0])
+        if lt < sl[0][1]:
+            return None, 0, 0.0, dur, None, 0.0
+        k = max(j for j, (_, s0, _) in enumerate(sl) if s0 <= lt)
         n, s0, ln = sl[k]
         prev = sl[k - 1] if k else None
         return n, k, s0, ln, prev and prev[0], prev[2] if prev else 0.0
@@ -394,6 +438,627 @@ class Explainer:
                 y += 72
             y += 20
 
+    def _cue(self, word, frac, dur):
+        """Seconds into the current scene when `word` is spoken, else a fraction of the scene."""
+        for w, s in self.spoken[self._idx] if self._idx < len(self.spoken) else []:
+            if _key(w).startswith(word):
+                return s
+        return frac * dur
+
+    def geology(self, img, sc, lt, dur):
+        """Counter to a million years, then a valley cross-section: rivers run south, rock rises, a lake fills."""
+        tm = self._cue("million", 0.45, dur)
+        tr = self._cue("rock", 0.75, dur)
+        tb = max(self._cue("blocked", 0.82, dur), tr + 0.6)
+        # counter lands on the word "million"
+        p = ease(prog(lt, 0.3, max(0.6, tm + 0.2 - 0.3)))
+        a = ease(prog(lt, 0.1, 0.4))
+        self.text_c(img, f"{int(round(1_000_000 * p)):,}", font(LAT, 150, "Black"), NUMCOL, 500, a, dy=(1 - a) * 30)
+        lab = "YEARS AGO"
+        kf = font(LAT, 34, "Bold")
+        d = ImageDraw.Draw(img)
+        kw = d.textlength(lab, font=kf) + 8 * (len(lab) - 1)
+        q = ease(prog(lt, 0.5, 0.5))
+        lay = Image.new("RGBA", (W, 50), (0, 0, 0, 0))
+        spaced(ImageDraw.Draw(lay), ((W - kw) / 2, 0), lab, kf, MUTED, 8)
+        img.alpha_composite(fade(lay, q), (0, 600))
+
+        # the cross-section panel (north on the left, south on the right)
+        PW, PH = 880, 600
+        pa = ease(prog(lt, 0.6, 0.6))
+        if pa <= 0:
+            return
+        pan = Image.new("RGBA", (PW, PH), BG + (235,))
+        pd = ImageDraw.Draw(pan)
+        ground = [(0, 150), (90, 120), (170, 190), (250, 330), (320, 420), (600, 432), (690, 445), (880, 470)]
+        floor_y = 432
+        rise = ease(prog(lt, tr, 0.9))
+        stop = ease(prog(lt, tb, 0.5))
+        fill = ease(prog(lt, tb + 0.3, min(2.6, max(0.8, dur - tb - 0.6))))
+        level = floor_y - 8 - fill * 150
+        # lake water sits under the ground layer, so the hills clip it
+        if fill > 0:
+            wl = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+            wd = ImageDraw.Draw(wl)
+            pts = [(x, level + 5 * np.sin(x / 38 + lt * 3)) for x in range(0, 742, 6)]
+            wd.polygon(pts + [(742, PH), (0, PH)], fill=SECOND + (200,))
+            wd.line(pts, fill=INK + (230,), width=4)
+            pan.alpha_composite(wl)
+        pd.polygon(ground + [(PW, PH), (0, PH)], fill=(24, 74, 54))
+        for k, off in enumerate((50, 100, 150)):  # rock strata
+            pd.line([(x, y + off) for x, y in ground], fill=(31, 88, 65) if k % 2 == 0 else (19, 60, 44), width=6)
+        pd.line(ground, fill=MUTED, width=4)
+        # rivers flowing south: dashes that move right, slow to a stop once blocked
+        path = [(x, y - 10) for x, y in ground[3:]]
+        seg = [np.hypot(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in zip(path, path[1:])]
+        total = sum(seg)
+        speed_t = lt if lt < tb else tb + (1 - np.exp(-(lt - tb) * 3)) / 3
+        phase = (speed_t * 140) % 70
+
+        def at(s):
+            for (x1, y1), (x2, y2), L in zip(path, path[1:], seg):
+                if s <= L:
+                    u = s / L
+                    return x1 + (x2 - x1) * u, y1 + (y2 - y1) * u
+                s -= L
+            return path[-1]
+        ra = 1 - fill  # the river disappears under the lake
+        s = phase - 70
+        while s < total:
+            s0, s1 = max(0, s), min(total, s + 40)
+            if s1 > s0:
+                x0, _ = at(s0)
+                down = x0 > 760  # downstream of the ridge dries up once blocked
+                al = ra * (1 - stop if down else 1)
+                if al > 0.02:
+                    pd.line([at(s0), at(s1)], fill=SECOND + (int(255 * al),), width=10)
+            s += 70
+        if ra > 0.3:
+            pd.text((300, 380), "RIVERS", font=font(LAT, 28, "Bold"), fill=SECOND + (int(255 * min(1, (ra - 0.3) * 2)),), anchor="ls")
+            for k in range(3):  # small arrows pointing south
+                ax = 470 + k * 60
+                pd.polygon([(ax, 395), (ax + 16, 404), (ax, 413)], fill=SECOND + (int(200 * ra),))
+        # moving rock rises at the southern gap
+        if rise > 0:
+            top = 470 - rise * 210
+            pd.polygon([(660, PH), (660, 520), (712, top + 30), (752, top), (800, top + 22), (850, 520), (850, PH)],
+                       fill=ACCENT)
+            pd.line([(712, top + 30), (752, top), (800, top + 22)], fill=NUMCOL, width=4)
+            ta = ease(prog(lt, tr + 0.3, 0.4)) * (1 - stop * 0.0)
+            pd.text((755, top - 24), "MOVING ROCK", font=font(LAT, 28, "Bold"), fill=ACCENT[:3] + (int(255 * ta),), anchor="ms")
+            if lt < tr + 1.2:  # push arrows under the ridge
+                for k in (-1, 1):
+                    ax = 755 + k * 40
+                    yy = 560 - 40 * ((lt * 2) % 1)
+                    pd.polygon([(ax - 12, yy + 14), (ax, yy), (ax + 12, yy + 14)], fill=INK + (int(160 * rise),))
+        # blocked: a cross where the river used to leave
+        if stop > 0 and fill < 0.6:
+            xa = 1 - fill / 0.6
+            r = 30 * (0.6 + 0.4 * ease(prog(lt, tb, 0.3)))
+            cx, cy = 640, 400
+            pd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=INK + (int(255 * xa * stop),))
+            k = r * 0.45
+            pd.line([(cx - k, cy - k), (cx + k, cy + k)], fill=ACCENT + (int(255 * xa * stop),), width=7)
+            pd.line([(cx - k, cy + k), (cx + k, cy - k)], fill=ACCENT + (int(255 * xa * stop),), width=7)
+        # lake label
+        la = ease(prog(fill, 0.45, 0.4))
+        if la > 0:
+            pd.text((440, level + 70), "KATHMANDU LAKE", font=font(LAT, 40, "Black"), fill=BG + (int(255 * la),), anchor="ms")
+        # compass letters
+        nf = font(LAT, 30, "Bold")
+        pd.text((36, 56), "N", font=nf, fill=MUTED, anchor="ls")
+        pd.text((PW - 36, 56), "S", font=nf, fill=MUTED, anchor="rs")
+        pd.text((PW / 2, 56), "CROSS-SECTION", font=font(LAT, 24, "Bold"), fill=MUTED, anchor="ms")
+        self._panel_out(img, pan, pa)
+
+        # chips explain each step
+        steps = [(0.9, "Rivers flow south"), (tr, "Moving rock rises"), (tb, "Rivers blocked"),
+                 (tb + 1.1, "A lake fills the valley")]
+        for k, (t0, txt) in enumerate(steps):
+            t1 = steps[k + 1][0] if k + 1 < len(steps) else 1e9
+            ca = ease(prog(lt, t0, 0.25)) * (1 - ease(prog(lt, t1, 0.25)))
+            if ca > 0:
+                self.chip(img, txt, 1410, ca)
+
+    # ---------- animation-first scenes (photos sit behind as backdrop) ----------
+    PW, PH = 880, 600
+
+    def _pan(self, ph=None):
+        return Image.new("RGBA", (self.PW, ph or self.PH), BG + (235,))
+
+    def _panel_out(self, img, pan, pa, y=670, dx=0, dy=0):
+        """Blow the animation up edge to edge so it is the main picture, feathered top and bottom."""
+        PW, PH = pan.size
+        bh = int(PH * W / PW)
+        big = pan.resize((W, bh), Image.BICUBIC)
+        f = 36
+        ramp = np.ones(bh, np.float32)
+        ramp[:f] = np.linspace(0, 1, f)
+        ramp[-f:] = np.linspace(1, 0, f)
+        big.putalpha(Image.fromarray((np.asarray(big.getchannel("A"), np.float32) * ramp[:, None]).astype(np.uint8)))
+        top = y - (bh - PH) // 2
+        img.alpha_composite(fade(big, pa), (int(dx), int(top + (1 - pa) * 40 + dy)))
+
+    def photo_card(self, name):
+        """The kalimati-style card: big photo, light frame, short label underneath (cached)."""
+        key = "card-" + name
+        if key not in self.cache:
+            im = Image.open(self.photos / name).convert("RGB")
+            s = min(im.size)
+            im = im.crop(((im.width - s) // 2, (im.height - s) // 2, (im.width + s) // 2, (im.height + s) // 2)).resize((300, 300), Image.LANCZOS)
+            card = Image.new("RGBA", (316, 370), (0, 0, 0, 0))
+            cd = ImageDraw.Draw(card)
+            cd.rounded_rectangle([0, 0, 315, 369], 26, fill=INK + (255,))
+            m = Image.new("L", (300, 300), 0)
+            ImageDraw.Draw(m).rounded_rectangle([0, 0, 299, 299], 20, fill=255)
+            card.paste(im, (8, 8), m)
+            lab = (self.credits.get(name, {}).get("what") or Path(name).stem.replace("-", " ")).split(",")[0].split("(")[0].strip()
+            for sz in (30, 27, 24, 21):
+                fnt = font(LAT, sz, "Bold")
+                if cd.textlength(lab, font=fnt) <= 290:
+                    break
+            while cd.textlength(lab, font=fnt) > 290:
+                lab = lab[:-2].rstrip() + "…"
+            cd.text((158, 340), lab, font=fnt, fill=BG, anchor="mm")
+            self.cache[key] = card
+        return self.cache[key]
+
+    SHOW = 6.0  # longest a photo card stays (it leaves earlier if the next photo comes)
+    CARD_K = 1080 / 880  # the animation panel is blown up by this much; cards match the kalimati one
+
+    def draw_card(self, img, name, a, y=688):
+        """Same as the kalimati card: right side of the animation, grows in from 80 % and fades."""
+        if a <= 0.01 or not self.photos or not (self.photos / name).exists():
+            return
+        card = self.photo_card(name)
+        s = (0.8 + 0.2 * a) * self.CARD_K
+        c = card.resize((int(card.width * s), int(card.height * s)), Image.LANCZOS)
+        img.alpha_composite(fade(c, a), (W - int(40 * self.CARD_K) - c.width, y))
+
+    def _steps(self, img, lt, steps, y=1410):
+        for k, (t0, txt) in enumerate(steps):
+            t1 = steps[k + 1][0] if k + 1 < len(steps) else 1e9
+            ca = ease(prog(lt, t0, 0.25)) * (1 - ease(prog(lt, t1, 0.25)))
+            if ca > 0:
+                self.chip(img, txt, y, ca)
+
+    def _head2(self, img, lines, lt, y=(520, 600), size=64):
+        f = font(LAT, size, "ExtraBold")
+        for j, (ln, yy) in enumerate(zip(lines, y)):
+            p = ease(prog(lt, 0.15 + j * 0.2, 0.5))
+            self.text_c(img, ln, self.fit(ln, size, "ExtraBold"), INK if j == 0 else ACCENT, yy, p, dy=(1 - p) * 30)
+
+    def _label(self, d, xy, text, col, a, size=28, anchor="ms", weight="Bold"):
+        if a > 0.01:
+            d.text(xy, text, font=font(LAT, size, weight), fill=col[:3] + (int(255 * clamp(a)),), anchor=anchor)
+
+    @staticmethod
+    def _pagoda(d, x, base, s, col, roof):
+        """A tiered pagoda: plinth, three roofs, a gold finial."""
+        d.rectangle([x - 34 * s, base - 14 * s, x + 34 * s, base], fill=col)
+        y = base - 14 * s
+        for k, wdt in enumerate((46, 36, 26)):
+            d.rectangle([x - (wdt - 16) * s, y - 22 * s, x + (wdt - 16) * s, y], fill=col)
+            y -= 22 * s
+            d.polygon([(x - wdt * s, y + 6 * s), (x, y - 16 * s), (x + wdt * s, y + 6 * s)], fill=roof)
+            y -= 6 * s
+        d.line([(x, y - 8 * s), (x, y - 30 * s)], fill=(255, 196, 80), width=max(2, int(4 * s)))
+
+    @staticmethod
+    def _stupa(d, x, base, s, col, roof):
+        d.rectangle([x - 50 * s, base - 12 * s, x + 50 * s, base], fill=col)
+        d.chord([x - 42 * s, base - 70 * s, x + 42 * s, base + 14 * s], 180, 360, fill=col)
+        d.rectangle([x - 14 * s, base - 82 * s, x + 14 * s, base - 56 * s], fill=roof)
+        d.polygon([(x - 12 * s, base - 82 * s), (x, base - 130 * s), (x + 12 * s, base - 82 * s)], fill=(255, 196, 80))
+
+    @staticmethod
+    def _house(d, x, base, s, p, col=INK):
+        if p <= 0:
+            return
+        h = 34 * s * p
+        a = int(255 * clamp(p * 1.5))
+        d.rectangle([x - 16 * s, base - h, x + 16 * s, base], fill=col[:3] + (a,))
+        d.polygon([(x - 22 * s, base - h + 2), (x, base - h - 18 * s * p), (x + 22 * s, base - h + 2)], fill=ACCENT[:3] + (a,))
+
+    @staticmethod
+    def _vpt(th, sc, cx, cy, R=150):
+        r = R * (1 + 0.12 * np.sin(3 * th + 1) + 0.07 * np.sin(5 * th)) * sc
+        return cx + 1.45 * r * np.cos(th), cy + r * np.sin(th)
+
+    NOTCH = np.pi / 2 + 0.15  # Chobhar: the south rim of the valley
+
+    def _map(self, pan, lt, water=1.0, notch=0.0, drain=0.0, glow=0.0, cy=330, label=True):
+        """Top-down valley: hills ring, flat floor, a lake that can fill, and the Chobhar cut in the south."""
+        pd = ImageDraw.Draw(pan)
+        cx = self.PW / 2
+        ths = np.linspace(0, 2 * np.pi, 140)
+        pd.polygon([self._vpt(t, 1.42, cx, cy) for t in ths], fill=(24, 74, 54))
+        for t in np.linspace(0, 2 * np.pi, 26, endpoint=False):  # little peaks on the rim
+            x, y = self._vpt(t + 0.05, 1.22, cx, cy)
+            pd.polygon([(x - 13, y + 8), (x, y - 12), (x + 13, y + 8)], fill=(31, 88, 65))
+        pd.polygon([self._vpt(t, 1.0, cx, cy) for t in ths], fill=(15, 52, 38))
+        pd.line([self._vpt(t, 1.0, cx, cy) for t in ths], fill=MUTED, width=3)
+        if notch > 0:  # the cut through the hills
+            w = 0.13 * notch
+            cut = [self._vpt(self.NOTCH - w, 0.96, cx, cy), self._vpt(self.NOTCH - w * 0.7, 1.5, cx, cy),
+                   self._vpt(self.NOTCH + w * 0.7, 1.5, cx, cy), self._vpt(self.NOTCH + w, 0.96, cx, cy)]
+            pd.polygon(cut, fill=(15, 52, 38))
+        if water > 0.01:
+            wl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            wd = ImageDraw.Draw(wl)
+            pts = [self._vpt(t, 0.97 * water * (1 + 0.015 * np.sin(9 * t + lt * 3)), cx, cy) for t in ths]
+            wd.polygon(pts, fill=SECOND + (215,))
+            wd.line(pts + pts[:1], fill=INK + (230,), width=3)
+            pan.alpha_composite(wl)
+        if drain > 0:  # water pouring out through the cut
+            for k in range(6):
+                u = ((lt * 1.6 + k / 6) % 1)
+                r0, r1 = 0.9 + u * 0.75, 0.9 + u * 0.75 + 0.12
+                pd.line([self._vpt(self.NOTCH, r0, cx, cy), self._vpt(self.NOTCH, r1, cx, cy)],
+                        fill=SECOND + (int(255 * drain * (1 - u)),), width=10)
+        if glow > 0:
+            g = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            ImageDraw.Draw(g).ellipse([cx - 90, cy - 90, cx + 90, cy + 90], fill=(255, 210, 120, int(150 * glow)))
+            pan.alpha_composite(g.filter(ImageFilter.GaussianBlur(28)))
+        if label:
+            self._label(pd, (36, 56), "N", MUTED, 1, 30, "ls")
+            pd.polygon([(52, 66), (60, 82), (44, 82)], fill=MUTED)
+        return cx, cy
+
+    def _lotus(self, pan, cx, cy, p, lt):
+        if p <= 0:
+            return
+        lay = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        s = 0.4 + 0.6 * p
+        for k in range(8):
+            th = k * np.pi / 4 + lt * 0.3
+            tip = (cx + np.cos(th) * 52 * s, cy + np.sin(th) * 52 * s)
+            l = (cx + np.cos(th - 0.45) * 22 * s, cy + np.sin(th - 0.45) * 22 * s)
+            r = (cx + np.cos(th + 0.45) * 22 * s, cy + np.sin(th + 0.45) * 22 * s)
+            ld.polygon([(cx, cy), l, tip, r], fill=(255, 150, 170, 235) if k % 2 else (255, 205, 215, 235))
+        ld.ellipse([cx - 13 * s, cy - 13 * s, cx + 13 * s, cy + 13 * s], fill=(255, 196, 80, 255))
+        pan.alpha_composite(fade(lay, p))
+
+    # scene 0: title over a skyline that sinks under water
+    def anim_lake(self, img, sc, lt, dur):
+        self.title(img, sc, lt, dur)
+        tt = self._cue("temples", 0.35, dur)
+        tb = self._cue("bottom", 0.8, dur)
+        pa = ease(prog(lt, 0.6, 0.5))
+        if pa <= 0:
+            return
+        PH = 290
+        pan = self._pan(PH)
+        pd = ImageDraw.Draw(pan)
+        base = 236
+        rise = ease(prog(lt, tb - 0.2, 1.2))
+        level = base + 30 - rise * 250
+        pd.rectangle([0, base, self.PW, PH], fill=(24, 74, 54))
+        bldg = [(120, 0.9, "p"), (250, 1.15, "p"), (400, 1.0, "s"), (560, 1.3, "p"), (700, 0.95, "p"), (800, 0.7, "p")]
+        for k, (x, s, kind) in enumerate(bldg):
+            p = ease(prog(lt, tt - 0.1 + k * 0.08, 0.35))
+            if p <= 0:
+                continue
+            sl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            sd = ImageDraw.Draw(sl)
+            ss = s * (0.6 + 0.4 * p)
+            (self._pagoda if kind == "p" else self._stupa)(sd, x, base, ss, INK + (255,), ACCENT + (255,))
+            pan.alpha_composite(fade(sl, p))
+        if rise > 0:
+            wl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            wd = ImageDraw.Draw(wl)
+            pts = [(x, level + 6 * np.sin(x / 40 + lt * 3)) for x in range(0, self.PW + 7, 7)]
+            wd.polygon(pts + [(self.PW, PH), (0, PH)], fill=SECOND + (200,))
+            wd.line(pts, fill=INK + (230,), width=4)
+            for k in range(9):  # bubbles
+                u = (lt * 0.6 + k * 0.37) % 1
+                bx = 60 + k * 95 + 8 * np.sin(lt * 4 + k)
+                by = PH - u * (PH - level)
+                if by > level + 10:
+                    wd.ellipse([bx - 5, by - 5, bx + 5, by + 5], outline=INK + (150,), width=2)
+            pan.alpha_composite(wl)
+        self._label(pd, (36, 50), "THE CITY OF TEMPLES", MUTED, ease(prog(lt, tt, 0.4)) * (1 - rise), 26, "ls")
+        self._label(ImageDraw.Draw(pan), (self.PW / 2, max(level + 70, 120)), "ONCE: A LAKE BED", BG, ease(prog(rise, 0.6, 0.3)), 40, "ms", "Black")
+        self._panel_out(img, pan, pa, 1040)
+
+    # scene 1: the valley map fills with water, then: where did it go?
+    def anim_map(self, img, sc, lt, dur):
+        self._head2(img, sc["lines"], lt)
+        tv = self._cue("valley", 0.45, dur)
+        tw = self._cue("water", 0.8, dur)
+        pa = ease(prog(lt, 0.3, 0.5))
+        if pa <= 0:
+            return
+        pan = self._pan()
+        pd = ImageDraw.Draw(pan)
+        fill = ease(prog(lt, tv - 0.9, 1.3))
+        pond = ease(prog(lt, 0.4, 0.4)) * (1 - fill)
+        cx, cy = self._map(pan, lt, water=max(fill, 0.15 * pond))
+        if pond > 0.05:
+            self._label(pd, (cx, cy + 50), "NOT A POND", INK, pond, 30)
+        self._label(pd, (cx, cy + 14), "KATHMANDU", BG, ease(prog(fill, 0.6, 0.3)), 44, "ms", "Black")
+        self._label(pd, (cx, cy + 56), "LAKE", BG, ease(prog(fill, 0.7, 0.3)), 44, "ms", "Black")
+        q = ease(prog(lt, tw - 0.1, 0.4))
+        if q > 0:  # question marks pop around the rim, arrows point out
+            for k, th in enumerate(np.linspace(0, 2 * np.pi, 6, endpoint=False) + 0.3):
+                qa = ease(prog(lt, tw + k * 0.08, 0.3))
+                x, y = self._vpt(th, 1.62, cx, cy)
+                bob = 6 * np.sin(lt * 4 + k)
+                self._label(pd, (x, y + 14 + bob), "?", ACCENT, qa, 54, "ms", "Black")
+                x0, y0 = self._vpt(th, 0.8, cx, cy)
+                x1, y1 = self._vpt(th, 1.05, cx, cy)
+                pd.line([(x0, y0), (x1, y1)], fill=INK + (int(200 * qa),), width=5)
+        self._panel_out(img, pan, pa)
+        self._steps(img, lt, [(0.5, "Not a pond"), (tv - 0.3, "A lake filled the whole valley"), (tw, "Where did the water go?")])
+
+    # scene 2: the legend, told on the map
+    def anim_legend(self, img, sc, lt, dur):
+        self._head2(img, sc["lines"], lt)
+        tl = self._cue("lotus", 0.2, dur)
+        tm = self._cue("manjushri", 0.35, dur)
+        tn = self._cue("north", 0.45, dur)
+        ts = self._cue("sword", 0.55, dur)
+        tc = max(self._cue("chobhar", 0.65, dur), ts + 0.5)
+        tr = max(self._cue("rushed", 0.72, dur), tc + 0.5)
+        tp = max(self._cue("people", 0.85, dur), tr + 0.8)
+        pa = ease(prog(lt, 0.3, 0.5))
+        if pa <= 0:
+            return
+        pan = self._pan()
+        notch = ease(prog(lt, tc - 0.15, 0.5))
+        drain = ease(prog(lt, tr, 2.0))
+        lotus = ease(prog(lt, tl - 0.1, 0.6))
+        cx, cy = self._map(pan, lt, water=1 - 0.97 * drain, notch=notch, drain=notch * (1 - ease(prog(drain, 0.85, 0.15))),
+                           glow=lotus * (0.6 + 0.4 * np.sin(lt * 3)) * (1 - drain))
+        self._lotus(pan, cx, cy, lotus * (1 - drain * 0.6), lt)
+        pd = ImageDraw.Draw(pan)
+        # Manjushri: a haloed figure who walks in from the north, then the sword cut
+        mp = ease(prog(lt, min(tm, tn) - 0.2, 1.2))
+        if mp > 0:
+            ex, ey = self._vpt(-np.pi / 2, 1.3, cx, cy)
+            fx, fy = cx + 170, ey - 30 + mp * 40
+            fx = fx + (1 - mp) * 0
+            fy = fy - (1 - mp) * 90
+            fa = mp * (1 - ease(prog(lt, tp, 0.5)) * 0.7)
+            g = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            gd = ImageDraw.Draw(g)
+            gd.ellipse([fx - 40, fy - 70, fx + 40, fy + 10], fill=(255, 210, 120, int(120 * fa)))
+            g = g.filter(ImageFilter.GaussianBlur(10))
+            gd = ImageDraw.Draw(g)
+            gd.ellipse([fx - 15, fy - 52, fx + 15, fy - 22], fill=INK + (int(255 * fa),))
+            gd.polygon([(fx - 28, fy + 40), (fx, fy - 22), (fx + 28, fy + 40)], fill=ACCENT + (int(255 * fa),))
+            # sword raised
+            sw = ease(prog(lt, ts - 0.3, 0.3))
+            ang = -1.2 + sw * 0.9
+            gd.line([(fx + 18, fy - 10), (fx + 18 + 60 * np.cos(ang), fy - 10 + 60 * np.sin(ang))], fill=(255, 230, 160, int(255 * fa)), width=6)
+            pan.alpha_composite(g)
+            self._label(pd, (fx, fy - 70), "MANJUSHRI", INK, fa * ease(prog(lt, tm, 0.4)), 26)
+            if tn < tc:
+                ar = ease(prog(lt, tn, 0.4)) * (1 - ease(prog(lt, ts, 0.3)))
+                if ar > 0:
+                    pd.line([(fx - 50, fy - 40), (fx - 50, fy + 30)], fill=INK + (int(200 * ar),), width=4)
+                    pd.polygon([(fx - 60, fy + 24), (fx - 50, fy + 40), (fx - 40, fy + 24)], fill=INK + (int(200 * ar),))
+        # the slash across the south rim
+        sl = prog(lt, ts, 0.35)
+        if 0 < sl and lt < tc + 0.6:
+            a0 = self._vpt(self.NOTCH - 0.35, 1.55, cx, cy)
+            a1 = self._vpt(self.NOTCH + 0.35, 1.0, cx, cy)
+            u = ease(sl)
+            end = (a0[0] + (a1[0] - a0[0]) * u, a0[1] + (a1[1] - a0[1]) * u)
+            fa = 1 - ease(prog(lt, tc + 0.2, 0.4))
+            glow = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            ImageDraw.Draw(glow).line([a0, end], fill=(255, 230, 160, int(255 * fa)), width=16)
+            pan.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6)))
+            pd.line([a0, end], fill=INK + (int(255 * fa),), width=5)
+        nx, ny = self._vpt(self.NOTCH, 1.5, cx, cy)
+        self._label(pd, (nx + 34, ny + 4), "CHOBHAR", ACCENT, ease(prog(lt, tc, 0.4)), 34, "ls", "Black")
+        for k, (hx, hy) in enumerate([(-120, -40), (-60, 30), (10, -20), (80, 40), (140, -30), (-170, 20), (40, 90), (-30, -90), (110, -95)]):
+            self._house(pd, cx + hx * 1.3, cy + hy + 20, 0.9, ease(prog(lt, tp + k * 0.09, 0.35)))
+        self._panel_out(img, pan, pa)
+        self._steps(img, lt, [(0.6, "The Swayambhu Purana"), (tl, "A glowing lotus in the lake"), (tm, "Manjushri comes from the north"),
+                              (ts, "One cut through the hills"), (tr, "The water rushes out"), (tp, "People settle the valley")])
+
+    # scene 4: the water drops in stages, the last 12,000 years ago
+    def anim_stat(self, img, sc, lt, dur):
+        ts = self._cue("stages", 0.25, dur)
+        te = max(self._cue("earthquakes", 0.4, dur), ts + 0.6)
+        tl = max(self._cue("last", 0.6, dur), te + 1.2)
+        tt = max(self._cue("thousand", 0.75, dur), tl + 0.6)
+        tg = max(self._cue("gorge", 0.88, dur), tt + 0.4)
+        t2 = (te + tl) / 2 + 0.2
+        # top: stage counter, then the 12,000 counter
+        d = ImageDraw.Draw(img)
+        for k, (t0, t1, txt) in enumerate([(ts, t2, "STAGE 1"), (t2, tl, "STAGE 2")]):
+            a = ease(prog(lt, t0, 0.3)) * (1 - ease(prog(lt, t1, 0.2)))
+            if a > 0:
+                self.text_c(img, txt, font(LAT, 120, "Black"), INK, 520, a, dy=(1 - a) * 30)
+        a = ease(prog(lt, tl, 0.3))
+        if a > 0:
+            p = ease(prog(lt, tl, max(0.6, tt - tl + 0.2)))
+            self.text_c(img, f"{int(round(12_000 * p)):,}", font(LAT, 150, "Black"), NUMCOL, 500, a, dy=(1 - a) * 30)
+            lab, kf = "YEARS AGO", font(LAT, 34, "Bold")
+            kw = d.textlength(lab, font=kf) + 8 * (len(lab) - 1)
+            lay = Image.new("RGBA", (W, 50), (0, 0, 0, 0))
+            spaced(ImageDraw.Draw(lay), ((W - kw) / 2, 0), lab, kf, MUTED, 8)
+            img.alpha_composite(fade(lay, ease(prog(lt, tl + 0.3, 0.4))), (0, 600))
+        pa = ease(prog(lt, 0.2, 0.5))
+        if pa <= 0:
+            return
+        PW, PH = self.PW, self.PH
+        pan = self._pan()
+        pd = ImageDraw.Draw(pan)
+        # cross-section: north hill on the left, Chobhar gorge on the right
+        ground = [(0, 120), (80, 110), (160, 200), (240, 360), (300, 450), (600, 455), (660, 430), (700, 300), (740, 200)]
+        gorge_open = [(740, 200), (760, 260), (790, 470), (820, 480), (840, 260), (860, 190), (880, 180)]
+        full_y, floor_y = 210, 450
+        drops = [ease(prog(lt, ts, 0.8)), ease(prog(lt, t2, 0.8)), ease(prog(lt, tl, 1.2))]
+        levels = [full_y, 290, 370, floor_y + 10]
+        level = levels[0] + sum((levels[k + 1] - levels[k]) * drops[k] for k in range(3))
+        # old shorelines stay as dashed marks
+        for k in range(3):
+            if drops[k] > 0.3:
+                y = levels[k]
+                for x in range(150, 700, 34):
+                    pd.line([(x, y), (x + 18, y)], fill=MUTED + (int(220 * min(1, (drops[k] - 0.3) * 3)),), width=3)
+        if level < floor_y + 6:
+            wl = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+            wd = ImageDraw.Draw(wl)
+            pts = [(x, level + 4 * np.sin(x / 36 + lt * 3)) for x in range(0, 800, 6)]
+            wd.polygon(pts + [(800, PH), (0, PH)], fill=SECOND + (200,))
+            wd.line(pts, fill=INK + (230,), width=4)
+            pan.alpha_composite(wl)
+        poly = ground + gorge_open[1:]
+        pd.polygon(poly + [(PW, PH), (0, PH)], fill=(24, 74, 54))
+        for k, off in enumerate((50, 100, 150)):
+            pd.line([(x, y + off) for x, y in poly], fill=(31, 88, 65) if k % 2 == 0 else (19, 60, 44), width=6)
+        pd.line(poly, fill=MUTED, width=4)
+        # outflow through the gorge while a drop is happening
+        flow = max((1 - abs(2 * dk - 1)) if 0 < dk < 1 else 0 for dk in drops)
+        if flow > 0.05:
+            for k in range(5):
+                u = (lt * 1.5 + k / 5) % 1
+                y = 250 + u * 210
+                pd.line([(805, y), (805, y + 30)], fill=SECOND + (int(255 * flow * (1 - u * 0.5)),), width=12)
+        # earthquakes: a seismograph trace and a shake
+        qa = ease(prog(lt, te - 0.1, 0.2)) * (1 - ease(prog(lt, te + 1.4, 0.4)))
+        shake = 0
+        if qa > 0:
+            tr = [(x, 80 + 26 * np.sin(x * 0.45 + lt * 30) * np.exp(-((x - 440) / 160) ** 2) * qa) for x in range(140, 740, 4)]
+            pd.line(tr, fill=ACCENT + (int(255 * qa),), width=4)
+            self._label(pd, (440, 132), "EARTHQUAKE", ACCENT, qa, 28)
+            shake = 8 * qa * np.sin(lt * 70)
+        ga = ease(prog(lt, tg - 0.1, 0.4))
+        if ga > 0:  # Chobhar gorge pin
+            pd.line([(805, 170), (805, 240)], fill=ACCENT + (int(255 * ga),), width=5)
+            pd.ellipse([793, 150, 817, 174], fill=ACCENT + (int(255 * ga),))
+            self._label(pd, (840, 128), "CHOBHAR GORGE", ACCENT, ga, 30, "rs", "Black")
+        self._label(pd, (36, 56), "N", MUTED, 1, 30, "ls")
+        self._label(pd, (PW - 36, 56), "S", MUTED, 1 - ga, 30, "rs")
+        self._label(pd, (PW / 2, 56), "WATER LEVEL", MUTED, 1 - qa, 24)
+        self._panel_out(img, pan, pa, 670, dx=shake, dy=shake * 0.5)
+        self._steps(img, lt, [(0.3, "Not in one day"), (ts, "The water drops in stages"), (te, "Maybe after big earthquakes"),
+                              (tl, "The last water drains"), (tg, "Through the gorge at Chobhar")])
+
+    # scene 5: the lake bed turns into black, fertile kalimati
+    def anim_soil(self, img, sc, lt, dur):
+        self._head2(img, sc["lines"], lt)
+        tk = self._cue("kalimati", 0.35, dur)
+        tf = max(self._cue("fertile", 0.55, dur), tk + 1.0)
+        tv = max(self._cue("live", 0.85, dur), tf + 1.0)
+        pa = ease(prog(lt, 0.3, 0.5))
+        if pa <= 0:
+            return
+        PW, PH = self.PW, self.PH
+        pan = self._pan()
+        pd = ImageDraw.Draw(pan)
+        bed = 420
+        clay = ease(prog(lt, 0.4, max(0.8, tk - 0.4)))
+        top = bed - 60 * clay
+        drain = ease(prog(lt, tf - 0.3, 0.9))
+        level = 140 + drain * (top - 140 + 10)
+        if drain < 1:
+            wl = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+            wd = ImageDraw.Draw(wl)
+            pts = [(x, level + 4 * np.sin(x / 36 + lt * 3)) for x in range(0, PW + 6, 6)]
+            wd.polygon(pts + [(PW, PH), (0, PH)], fill=SECOND + (int(190 * (1 - drain * 0.5)),))
+            wd.line(pts, fill=INK + (int(230 * (1 - drain)),), width=4)
+            if drain < 0.5:  # mud particles sinking
+                for k in range(40):
+                    u = (lt * 0.35 + k * 0.618) % 1
+                    x = (k * 97) % (PW - 40) + 20 + 6 * np.sin(lt * 2 + k)
+                    y = level + 10 + u * (top - level - 10)
+                    wd.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(30, 26, 22, int(220 * (1 - drain * 2))))
+            pan.alpha_composite(wl)
+        pd.rectangle([0, bed, PW, PH], fill=(24, 74, 54))
+        for k, off in enumerate((50, 100)):
+            pd.line([(0, bed + off), (PW, bed + off)], fill=(31, 88, 65) if k % 2 == 0 else (19, 60, 44), width=6)
+        if clay > 0:  # the black clay layer, slightly lumpy
+            pts = [(x, top + 3 * np.sin(x / 23)) for x in range(0, PW + 10, 10)]
+            pd.polygon(pts + [(PW, bed + 2), (0, bed + 2)], fill=(28, 24, 21))
+            for x in range(20, PW, 46):
+                pd.ellipse([x, (top + bed) / 2 - 2, x + 5, (top + bed) / 2 + 3], fill=(60, 52, 44))
+        ka = ease(prog(lt, tk - 0.1, 0.4))
+        if ka > 0:  # label pointing at the layer
+            pd.line([(120, top - 60), (120, top + 18)], fill=ACCENT + (int(255 * ka),), width=4)
+            self._label(pd, (60, top - 72), "KALIMATI", ACCENT, ka, 38, "ls", "Black")
+            self._label(pd, (60, bed + 38), "black lake clay", INK, ka, 26, "ls", "SemiBold")
+        # rice sprouts on the fresh soil
+        for k in range(22):
+            x = 30 + k * 40
+            if 520 < x < 860 and lt > tv:
+                continue
+            g = ease(prog(lt, tf + k * 0.04, 0.6))
+            if g > 0:
+                h = 46 * g * (0.8 + 0.2 * np.sin(k * 2.1))
+                sway = 4 * np.sin(lt * 2 + k)
+                for dx in (-7, 0, 7):
+                    pd.line([(x, top), (x + dx * 1.3 + sway, top - h + abs(dx))], fill=(140, 210, 110, 255), width=4)
+        for k, x in enumerate((560, 640, 720, 800)):
+            self._house(pd, x, top, 1.6, ease(prog(lt, tv + k * 0.1, 0.4)))
+        self._label(pd, (PW / 2, 56), "THE OLD LAKE BED", MUTED, 1 - drain, 24)
+        self._label(pd, (PW / 2, 56), "FERTILE VALLEY FLOOR", MUTED, drain, 24)
+        # the real thing: a photo card of kalimati soil
+        cp = ease(prog(lt, tk, 0.5)) * (1 - ease(prog(lt, tf + 0.6, 0.4)))
+        if cp > 0 and (self.photos / "kalimati.jpg").exists():
+            if "kalimati-card" not in self.cache:
+                im = Image.open(self.photos / "kalimati.jpg").convert("RGB")
+                s = min(im.size)
+                im = im.crop(((im.width - s) // 2, (im.height - s) // 2, (im.width + s) // 2, (im.height + s) // 2)).resize((300, 300), Image.LANCZOS)
+                card = Image.new("RGBA", (316, 370), (0, 0, 0, 0))
+                cd = ImageDraw.Draw(card)
+                cd.rounded_rectangle([0, 0, 315, 369], 26, fill=INK + (255,))
+                m = Image.new("L", (300, 300), 0)
+                ImageDraw.Draw(m).rounded_rectangle([0, 0, 299, 299], 20, fill=255)
+                card.paste(im, (8, 8), m)
+                cd.text((158, 340), "Kalimati soil", font=font(LAT, 30, "Bold"), fill=BG, anchor="mm")
+                self.cache["kalimati-card"] = card
+            card = self.cache["kalimati-card"]
+            s = 0.8 + 0.2 * cp
+            c = card.resize((int(card.width * s), int(card.height * s)), Image.LANCZOS)
+            pan.alpha_composite(fade(c, cp), (PW - c.width - 40, 70))
+        self._panel_out(img, pan, pa)
+        self._steps(img, lt, [(0.5, "The lake's gift"), (tk, "Kalimati: black lake clay"), (tf, "Very fertile soil"), (tv, "People came to farm and live")])
+
+    # scene 6: legend and science meet at the same gorge, then the usual outro
+    def anim_outro(self, img, sc, lt, dur):
+        tn = self._cue("next", 0.5, dur)
+        out = ease(prog(lt, tn - 0.3, 0.4))
+        if out < 1:
+            a = 1 - out
+            for j, (ln, yy) in enumerate([("The legend and the science", 520), ("point to the same gorge", 600)]):
+                p = ease(prog(lt, 0.1 + j * 0.2, 0.5))
+                self.text_c(img, ln, self.fit(ln, 58, "ExtraBold"), INK if j == 0 else ACCENT, yy, p * a, dy=(1 - p) * 30)
+            pan = self._pan()
+            pd = ImageDraw.Draw(pan)
+            cx, cy = self._map(pan, lt, water=0, notch=1.0, cy=280)
+            for k, (hx, hy) in enumerate([(-120, -40), (-60, 30), (10, -20), (80, 40), (140, -30), (-170, 20), (-30, -90), (110, -95)]):
+                self._house(pd, cx + hx * 1.3, cy + hy + 20, 0.9, 1)
+            nx, ny = self._vpt(self.NOTCH, 1.25, cx, cy)
+            for k, (sx, lab, col) in enumerate([(110, "LEGEND", SECOND), (PW_ := self.PW - 110, "SCIENCE", NUMCOL)]):
+                u = ease(prog(lt, 0.5 + k * 0.4, 0.8))
+                if u <= 0:
+                    continue
+                sy = 560
+                pts = []
+                for i in range(int(30 * u) + 1):
+                    v = i / 30
+                    mx, my = (sx + nx) / 2, sy + 40
+                    x = (1 - v) ** 2 * sx + 2 * (1 - v) * v * mx + v * v * nx
+                    y = (1 - v) ** 2 * sy + 2 * (1 - v) * v * my + v * v * (ny + 30)
+                    pts.append((x, y))
+                if len(pts) > 1:
+                    pd.line(pts, fill=col + (255,), width=6)
+                self._label(pd, (sx, sy + 10), lab, col, ease(prog(lt, 0.5 + k * 0.4, 0.3)), 30, "ms", "Black")
+            ga = ease(prog(lt, 1.5, 0.4))
+            if ga > 0:
+                r = 16 + 6 * np.sin(lt * 5)
+                pd.ellipse([nx - r, ny - r, nx + r, ny + r], fill=ACCENT + (int(255 * ga),))
+                self._label(pd, (nx, ny - 30), "CHOBHAR GORGE", INK, ga, 32, "ms", "Black")
+            self._panel_out(img, pan, ease(prog(lt, 0.2, 0.5)) * a, 670)
+        if lt > tn - 0.3:
+            self.outro(img, sc, lt - (tn - 0.3), dur - tn)
+
     def chart(self, img, sc, lt, dur):
         card = self.chart_card(sc)
         p = ease(prog(lt, 0.0, 0.6))
@@ -425,9 +1090,13 @@ class Explainer:
         r = rings_layer(RINGS, ACCENT, scale=0.7 + 0.5 * p, spin=lt * 12, width=4)
         img.alpha_composite(fade(r, p * 0.9), (0, 330))
         q = ease(prog(lt, 0.3, 0.6))
-        self.text_c(img, "स्पर्श", font(DEV, 170, "ExtraBold"), INK, 870, q, dy=(1 - q) * 40)
+        if THEME == "sparsha":  # wordmark: word rises, bar draws out, dot lands
+            lay, _ = wordmark(200, frac=ease(prog(lt, 0.55, 0.5)), dot=ease(prog(lt, 1.0, 0.25)))
+            img.alpha_composite(fade(lay, q), ((W - lay.width) // 2, int(720 + (1 - q) * 40)))
+        else:
+            self.text_c(img, "स्पर्श", font(DEV, 170, "ExtraBold"), INK, 870, q, dy=(1 - q) * 40)
         q = ease(prog(lt, 0.6, 0.5))
-        self.text_c(img, "Nepal, explained.", font(LAT, 48, "SemiBold"), (200, 206, 224), 1030, q)
+        self.text_c(img, "Nepal, explained.", font(LAT, 48, "SemiBold"), SECOND, 1030, q)
         q = ease(prog(lt, 0.9, 0.5))
         lab = f"Follow {config.HANDLE}"
         f = font(LAT, 46, "Bold")
@@ -466,8 +1135,13 @@ class Explainer:
 
     def top_bar(self, img, t):
         d = ImageDraw.Draw(img)
-        tw = d.textlength(config.BRAND.upper(), font=self.brand) + 9 * (len(config.BRAND) - 1)
-        spaced(d, ((W - tw) / 2, 268), config.BRAND.upper(), self.brand, INK, 9)
+        if THEME == "sparsha":
+            if not hasattr(self, "_wm"):
+                self._wm = wordmark(62)[0]
+            img.alpha_composite(self._wm, ((W - self._wm.width) // 2, 232))
+        else:
+            tw = d.textlength(config.BRAND.upper(), font=self.brand) + 9 * (len(config.BRAND) - 1)
+            spaced(d, ((W - tw) / 2, 268), config.BRAND.upper(), self.brand, INK, 9)
         ser = self.s.get("series")
         if ser:  # episode tag under the brand, whole reel
             lab = f"EP {ser['ep']}" if ser.get("ep") else ser.get("tag", "SERIES")
@@ -475,8 +1149,16 @@ class Explainer:
             w = int(d.textlength(lab, font=f) + 5 * (len(lab) - 1) + 56)
             lay = Image.new("RGBA", (w, 60), (0, 0, 0, 0))
             ld = ImageDraw.Draw(lay)
-            ld.rounded_rectangle([0, 0, w - 1, 59], 30, fill=ACCENT)
-            spaced(ld, (28, 9), lab, f, INK, 5)
+            if THEME == "sparsha":  # forest pill, vermilion dot, bone text
+                lay = Image.new("RGBA", (w + 24, 60), (0, 0, 0, 0))
+                ld = ImageDraw.Draw(lay)
+                ld.rounded_rectangle([0, 0, w + 23, 59], 30, fill=FOREST2)
+                ld.ellipse([24, 23, 38, 37], fill=ACCENT)
+                spaced(ld, (52, 9), lab, f, INK, 5)
+                w += 24
+            else:
+                ld.rounded_rectangle([0, 0, w - 1, 59], 30, fill=ACCENT)
+                spaced(ld, (28, 9), lab, f, INK, 5)
             img.alpha_composite(lay, ((W - w) // 2, 322))
 
     def caption(self, img, t):
@@ -514,7 +1196,7 @@ class Explainer:
                     elif st["mode"] == "reveal":
                         alpha = 255 if j <= now else 90
                         if NUM.search(w.lower()):
-                            col = (255, 214, 10)
+                            col = NUMCOL
                     elif st["mode"] == "rise":
                         q = ease(clamp((t - starts[j]) / 0.14))
                         if j > now:
@@ -525,7 +1207,7 @@ class Explainer:
                     if alpha:
                         sd.text((x + 4, cy + dy + 6), w, font=f, fill=int(alpha * 0.85), anchor="lm")
                         ld.text((x, cy + dy), w, font=f, fill=col + (alpha,), anchor="lm",
-                                stroke_width=st["stroke"], stroke_fill=(8, 10, 20, alpha))
+                                stroke_width=st["stroke"], stroke_fill=((7, 23, 15) if THEME else (8, 10, 20)) + (alpha,))
                     x += ww + sp
             shadow = shadow.filter(ImageFilter.GaussianBlur(10 if st["stroke"] else 14))
             out = Image.new("RGBA", lay.size, (0, 0, 0, 0))
@@ -545,34 +1227,32 @@ class Explainer:
         sc = self.s["scenes"][idx]
         lt = t - a
         photo, pl, ps, pd, prev, prev_d = self.pick_photo(sc, idx, lt, b - a)
-        if photo:
-            self.photo_bg(img, photo, idx * 7 + pl, lt - ps, pd, idx == 0)
-            if prev and lt - ps < 0.5:  # crossfade from the last photo
-                old = self.base.convert("RGBA")
-                self.photo_bg(old, prev, idx * 7 + pl - 1, prev_d, prev_d, idx == 0)
-                img.alpha_composite(fade(old, 1 - ease((lt - ps) / 0.5)))
-        else:
-            img.alpha_composite(self.glow)
-        # faint drifting rings behind content
-        img.alpha_composite(fade(rings_layer(RINGS, BG, scale=1.25, spin=t * 3, width=2),
-                                 0.15 if photo else 0.35), (0, 560))
+        # the animation is the picture: plain glowing page behind it
+        img.alpha_composite(self.glow)
+        img.alpha_composite(fade(rings_layer(RINGS, BG, scale=1.25, spin=t * 3, width=2), 0.35), (0, 560))
         # scene on its own layer, punched in at each cut
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        getattr(self, sc["kind"])(lay, sc, lt, b - a)
+        self._idx = idx
+        getattr(self, "anim_" + sc["anim"] if sc.get("anim") else sc["kind"])(lay, sc, lt, b - a)
         if idx and lt < 0.35:
             z = 1.06 - 0.06 * ease(lt / 0.35)
             zw, zh = int(W * z), int(H * z)
             lay = lay.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
         img.alpha_composite(lay)
         if photo:
-            self.photo_credit(img, photo, ease(prog(lt - ps, 0.4, 0.5)))
+            u, show = lt - ps, min(pd, self.SHOW)
+            ca = ease(prog(u, 0.0, 0.5)) * (1 - ease(prog(u, show - 0.4, 0.4)))
+            if photo != "kalimati.jpg":  # the soil scene draws its own kalimati card
+                self.draw_card(img, photo, ca, 1010 if sc["kind"] == "title" else 688)  # title: under the headline
+            self.photo_credit(img, photo, ca)
         self.top_bar(img, t)
         if sc["kind"] != "outro":
             self.caption(img, t)
         out = img.convert("RGB")
         # flash-wipe at each cut
         if idx and lt < 0.25:
-            out = Image.blend(out, Image.new("RGB", (W, H), ACCENT), 0.45 * (1 - lt / 0.25))
+            fl, amt = (FOREST2, 0.45) if THEME == "sparsha" else (ACCENT, 0.45)
+            out = Image.blend(out, Image.new("RGB", (W, H), fl), amt * (1 - lt / 0.25))
         out = Image.blend(out, self.grain[i % 4], 0.035)
         if t > self.end - 0.25:
             out = Image.blend(out, Image.new("RGB", (W, H), (0, 0, 0)), 0.6 * clamp((t - (self.end - 0.25)) / 0.25))
@@ -581,6 +1261,8 @@ class Explainer:
 
 def make(script_path, preview=True):
     script = json.loads(Path(script_path).read_text())
+    if script.get("theme"):
+        apply_theme(script["theme"])
     slug = script["slug"]
     out_dir = config.ROOT / "drafts" / slug
     voice_dir = out_dir / "voice"

@@ -36,17 +36,20 @@ anyone else's data.
 
 ## Demo video script (1-2 min screen recording)
 
-TikTok wants to see the whole flow, including their login screen and the post settings.
+Uses the local demo page `bot/tiktok_demo.py` (draft / inbox flow, sandbox app).
 
-1. Show the reel file and its caption text (the finished video).
-2. Run the tool. The TikTok login page opens; log in and allow the scopes.
-3. Show the post screen the tool presents: account name, caption, privacy choice
-   (Public / Friends / Only me), and allow comments / duet / stitch toggles. TikTok requires
-   these choices to be shown to the user, not hidden.
-4. Press Post. Show the video appearing on the TikTok profile.
+Before recording, in the **Sandbox** tab: add Login Kit + Content Posting API, the same
+redirect URI, and your TikTok account as a **target user**. Copy the sandbox Client key/secret.
 
-Note: step 3 needs a small web page that Claude would build once you decide to apply.
-Ask for it before you record.
+1. Run `.venv-tts/bin/python -m bot.tiktok_demo migration`, type the sandbox key and secret (hidden).
+2. Start recording (Cmd+Shift+5, record whole screen). The page shows the reel and caption.
+3. Click **Connect TikTok**: log in on TikTok's page, show the scopes, press Allow.
+4. Copy the code from the callback page, paste it in the demo page, press Continue.
+5. Post screen: account name, caption, note about privacy/comments/duet/stitch. Press
+   **Send to TikTok drafts** and wait for "Sent".
+6. On your phone (mirror it, or record it too): open the TikTok inbox notification, paste the
+   caption, show the privacy and comment/duet/stitch settings, tap Post.
+7. Stop recording. Ctrl+C the script.
 
 ## What happens next
 

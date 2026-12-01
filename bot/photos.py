@@ -1,6 +1,6 @@
 """Find free photos on Wikimedia Commons for a reel, look at them, then keep the good ones.
 
-    # search: downloads candidates to <out>/<tag>-<n>.jpg and a contact sheet <out>/<tag>.png
+    # search: downloads candidates to <out>/<tag>-<n>.jpg and a contact sheet <out>/<tag>.jpg
     .venv-tts/bin/python -m bot.photos search <out> <tag> "query" [n]
     # keep: copy a candidate into the reel's photos folder and record its credit
     .venv-tts/bin/python -m bot.photos keep <out>/<tag>-<n>.jpg drafts/<slug>/photos/<name>.jpg ["what line"]
@@ -90,11 +90,12 @@ def run_search(out, tag, query, n=8):
         print(f"{f.name}: {r['title'][5:80]} | {r['license']} | {r['artist'][:30]} | {r['size']}")
     meta_p.write_text(json.dumps(meta, indent=1))
     if got:
-        sheet(got, out / f"{tag}.png")
+        sheet(got, out / f"{tag}.jpg")
     return got
 
 
-def sheet(files, path, cell=420):
+def sheet(files, path, cell=260):
+    # kept small: big sheets flood the Claude context when read
     cols = 4
     rows = (len(files) + cols - 1) // cols
     im = Image.new("RGB", (cols * cell, rows * (cell + 30)), (20, 20, 30))
@@ -105,7 +106,7 @@ def sheet(files, path, cell=420):
         x, y = (k % cols) * cell, (k // cols) * (cell + 30)
         im.paste(t, (x + 5, y + 5))
         d.text((x + 8, y + cell + 4), f.name, fill=(255, 255, 0))
-    im.save(path)
+    im.save(path, quality=70)
 
 
 def keep(src, dst, what=None):

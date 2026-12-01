@@ -118,8 +118,8 @@ def _tt(tok, path, body, who):
     return j.get("data", {})
 
 
-def tiktok(video_path, caption):
-    tok = _tt_access()
+def tiktok(video_path, caption, tok=None):
+    tok = tok or _tt_access()
     size = os.path.getsize(video_path)
     # one chunk if the file is under 64 MB (TikTok's rule), else 10 MB chunks with the rest in the last one
     chunk = size if size <= 64_000_000 else 10_000_000

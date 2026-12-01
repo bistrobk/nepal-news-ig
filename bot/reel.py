@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 from . import config, music
-from .render import NPT, RAQM, THEMES, font, nepali_date, spaced, wrap
+from .render import NPT, RAQM, THEMES, font, nepali_date, spaced, wordmark, wrap
 
 W, H, FPS = 1080, 1920, 30
 X0, X1 = 80, 1000          # text column (Reels safe zone is about x 80..1000, y 250..1500)
@@ -108,13 +108,13 @@ def rings_layer(color, accent, scale=1.0, spin=0.0, width=4):
 
 
 def fallback_bg(post, t):
-    """No photo: deep navy field with large drifting rings and a soft crimson glow."""
+    """No photo: forest field with large drifting rings and a soft vermilion glow."""
     bg = Image.new("RGB", (W, H), t["bg"])
     glow = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(glow).ellipse([W * .25, H * .05, W * 1.25, H * .55], fill=90)
+    ImageDraw.Draw(glow).ellipse([W * .25, H * .05, W * 1.25, H * .55], fill=60)
     glow = glow.filter(ImageFilter.GaussianBlur(160))
     bg.paste(Image.new("RGB", (W, H), t["accent"]), (0, 0), glow)
-    lay = rings_layer((255, 255, 255, 34), (*t["accent"], 255), scale=1.25, width=3)
+    lay = rings_layer((*t["second"], 30), (*t["accent"], 255), scale=1.25, width=3)
     bg.paste(lay, (260, 60), lay)
     return bg
 
@@ -126,6 +126,13 @@ def sprite(text, fnt, fill, pad=6):
     img = Image.new("RGBA", (r - l + pad * 2, b - tp + pad * 2), (0, 0, 0, 0))
     ImageDraw.Draw(img).text((pad - l, pad - tp), text, font=fnt, fill=fill)
     return img, (l - pad, tp - pad)
+
+
+def mark_sprite(F, ink, dot):
+    """Sparsha wordmark on a tight transparent layer (same drawing as the cards)."""
+    img = Image.new("RGBA", (int(F * 3.2), int(F * 1.5)), (0, 0, 0, 0))
+    wordmark(ImageDraw.Draw(img), 0, 0, F, ink, dot)
+    return img.crop(img.getbbox())
 
 
 def fade(img, a):
@@ -148,7 +155,7 @@ def key_index(words):
 class Reel:
     def __init__(self, post, photo, theme):
         self.post = post
-        self.t = dict(THEMES["navy"])  # Reels always use the dark look; photos read better on it
+        self.t = dict(THEMES["sparsha"])  # Reels always use the dark forest look; photos read better on it
         self.accent = self.t["accent"]
         self.bg = self.t["bg"]
         random.seed(3)
@@ -167,7 +174,7 @@ class Reel:
         dark = base.filter(ImageFilter.GaussianBlur(28))
         dark = Image.blend(dark, Image.new("RGB", (W, H), self.bg), .72)
         self.blur = dark
-        # gradient that sinks the photo into navy under the headline
+        # gradient that sinks the photo into forest under the headline
         self.shade = vgrad(W, H, 0, 0, [(0, 130), (.14, 25), (.38, 10), (.56, 175), (.68, 240), (1, 255)])
         self.shade_rgb = Image.new("RGB", (W, H), self.bg)
 
@@ -192,7 +199,7 @@ class Reel:
         self.ne_lines = []
         if RAQM and post.get("headline_ne"):
             nf = font(DEV, 46, "SemiBold")
-            self.ne_lines = [sprite(l, nf, (210, 214, 228)) for l in wrap(probe, post["headline_ne"], nf, X1 - X0)[:2]]
+            self.ne_lines = [sprite(l, nf, self.t["second"]) for l in wrap(probe, post["headline_ne"], nf, X1 - X0)[:2]]
             ne_h = 34 + 62 * len(self.ne_lines)
         top = 1360 - ne_h - lh * len(lines)
         self.chip_y = top - 92
@@ -200,7 +207,7 @@ class Reel:
             x = X0
             y = top + li * lh
             for w in line.split():
-                spr, off = sprite(w, hf, (255, 255, 255))
+                spr, off = sprite(w, hf, self.t["ink"])
                 wl = probe.textlength(w, font=hf)
                 if n == ki:
                     core = re.sub(r"[^\w%]+$", "", w) or w
@@ -217,18 +224,19 @@ class Reel:
         cf = font(LAT, 30, "Bold")
         cat = post["category"].upper()
         cw = sum(probe.textlength(c, font=cf) + 5 for c in cat) - 5
-        chip = Image.new("RGBA", (int(cw) + 44, 56), (*self.accent, 255))
-        spaced(ImageDraw.Draw(chip), (22, 9), cat, cf, (255, 255, 255), 5)
+        chip = Image.new("RGBA", (int(cw) + 82, 60), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(chip)
+        cd.rounded_rectangle([0, 0, chip.width - 1, 59], 30, fill=(*self.t["chip"], 235))
+        cd.ellipse([24, 22, 40, 38], fill=self.accent)
+        spaced(cd, (56, 11), cat, cf, self.t["ink"], 5)
         self.chip = chip
         bs = nepali_date() if RAQM else None
         if bs:
-            self.date = sprite(bs, font(DEV, 34, "SemiBold"), (255, 255, 255, 235))
+            self.date = sprite(bs, font(DEV, 34, "SemiBold"), (*self.t["second"], 255))
         else:
             self.date = sprite(datetime.now(NPT).strftime("%-d %b %Y").upper(), font(LAT, 30, "SemiBold"),
-                               (255, 255, 255, 235))
-        wm = Image.new("RGBA", (420, 70), (0, 0, 0, 0))
-        spaced(ImageDraw.Draw(wm), (0, 8), config.BRAND.upper(), font(LAT, 34, "Black"), (255, 255, 255), 9)
-        self.wordmark = wm
+                               (*self.t["second"], 255))
+        self.wordmark = mark_sprite(64, self.t["ink"], self.accent)
 
         # ---- scene 2: points ----
         pts = [p for p in post.get("points_en", []) if p][:3] or [post["headline_en"]]
@@ -236,25 +244,24 @@ class Reel:
         pf = font(LAT, 72, "Bold")
         for i, p in enumerate(pts):
             ls = wrap(probe, p, pf, X1 - X0)[:5]
-            self.points.append([sprite(l, pf, (255, 255, 255)) for l in ls])
+            self.points.append([sprite(l, pf, self.t["ink"]) for l in ls])
         self.nf = font(LAT, 150, "Black")
         self.num = [sprite(f"{i + 1:02d}", self.nf, (*self.accent, 255)) for i in range(len(pts))]
-        self.of = sprite(f"/ {len(pts):02d}", font(LAT, 40, "Bold"), (150, 158, 180))
-        self.kp = sprite("KEY POINTS", font(LAT, 30, "Bold"), (150, 158, 180))
+        self.of = sprite(f"/ {len(pts):02d}", font(LAT, 40, "Bold"), self.t["muted"])
+        self.kp = sprite("KEY POINTS", font(LAT, 30, "Bold"), self.t["muted"])
         self.slot = (S2 - S1) / len(pts)
 
         # ---- scene 3: outro ----
-        self.mark = sprite("स्पर्श" if RAQM else config.BRAND.title(), font(DEV if RAQM else LAT, 170, "ExtraBold"),
-                           (255, 255, 255))
-        self.tag = sprite("News you can feel.", font(LAT, 48, "SemiBold"), (200, 206, 224))
-        self.follow = sprite(f"Follow {config.HANDLE}", font(LAT, 46, "Bold"), (255, 255, 255))
+        self.mark = (mark_sprite(190, self.t["ink"], self.accent), (0, 0))
+        self.tag = sprite("News you can feel.", font(LAT, 48, "SemiBold"), self.t["second"])
+        self.follow = sprite(f"Follow {config.HANDLE}", font(LAT, 46, "Bold"), self.t["ink"])
         story = post.get("story", {})
         credit = f"Source: {story.get('source', '')}"
         if self.has_photo:
             credit += f"   ·   Photo: {story.get('source', '')}"
-        self.credit = sprite(credit, font(LAT, 30, "Medium"), (150, 158, 180))
+        self.credit = sprite(credit, font(LAT, 30, "Medium"), self.t["muted"])
         self.small_credit = sprite(f"PHOTO: {story.get('source', '').upper()}", font(LAT, 22, "SemiBold"),
-                                   (255, 255, 255, 170)) if self.has_photo else None
+                                   (*self.t["ink"], 170)) if self.has_photo else None
 
     # ---- pieces ----
     def progress(self, img, t):
@@ -266,10 +273,10 @@ class Reel:
         w = (X1 - X0 - gap * 2) / 3
         for i, (a, b) in enumerate(segs):
             x = X0 + i * (w + gap)
-            d.rounded_rectangle([x, y, x + w, y + 6], 3, fill=(255, 255, 255, 64))
+            d.rounded_rectangle([x, y, x + w, y + 6], 3, fill=(*self.t["ink"], 64))
             p = clamp((t - a) / (b - a))
             if p > 0:
-                d.rounded_rectangle([x, y, x + max(6, w * p), y + 6], 3, fill=(255, 255, 255, 255))
+                d.rounded_rectangle([x, y, x + max(6, w * p), y + 6], 3, fill=(*self.t["ink"], 255))
         if img.mode == "RGBA":
             img.alpha_composite(layer)
         else:
