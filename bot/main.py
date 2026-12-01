@@ -50,6 +50,12 @@ def prepare(reel=False, save=True):
         poster(img, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                label=f"No. {len(posted) + 1:03d} · {post['category']}",
                corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1350), palette=theme)
+        if os.environ.get("STORIES", "1") == "1":   # same poster, tall, for the Story
+            story = config.MEDIA / f"{stamp}-story.jpg"
+            poster(story, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
+                   label=f"No. {len(posted) + 1:03d} · {post['category']}",
+                   corner="NEW POST ↓", size=(1080, 1920), palette=theme)
+            post["story_image"] = story.name
     else:
         render.card(post, img, theme, photo if os.environ.get("CARD_PHOTOS", "1") == "1" else None)
     post["theme"] = theme
@@ -120,6 +126,11 @@ def publish():
                                 video_url=f"{config.MEDIA_BASE}/{post['video']}")
     else:
         media_id = ig.post_image(f"{config.MEDIA_BASE}/{post['image']}", cap)
+    if post.get("story_image"):   # a failed Story never blocks the feed post
+        try:
+            print(f"Story {ig.post_story(f'{config.MEDIA_BASE}/{post['story_image']}')}")
+        except Exception as e:
+            print(f"Story failed: {e}")
     posted = fetch.load_posted()
     posted.append({
         "time": datetime.now(NPT).isoformat(timespec="minutes"),

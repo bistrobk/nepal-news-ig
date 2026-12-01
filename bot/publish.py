@@ -43,6 +43,14 @@ def post_image(image_url, caption):
     return _publish(j["id"])
 
 
+def post_story(image_url):
+    """Image Story (1080x1920). Stories take no caption."""
+    j = _check(requests.post(f"{config.IG_API}/{config.IG_USER_ID}/media",
+                             data=_params(image_url=image_url, media_type="STORIES"), timeout=60))
+    _wait(j["id"], tries=20, delay=3)
+    return _publish(j["id"])
+
+
 def post_reel(video_path, caption, video_url=None):
     """Resumable upload of the local file; falls back to a public video_url."""
     try:
