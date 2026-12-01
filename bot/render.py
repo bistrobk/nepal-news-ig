@@ -349,24 +349,20 @@ def digest_card(items, path, sources, theme="sparsha"):
 
 
 def reel(card_path, out_path, seconds=10, mood=None, tall=False):
-    """Slow zoom on a still, as a 1080x1920 Reel. A 4:5 card sits on a blurred fill;
-    `tall` stills (already 1080x1920) zoom full-frame. With `mood`, a made-to-measure
+    """A still, held (no zoom), as a 1080x1920 Reel. A 4:5 card sits on a blurred fill;
+    `tall` stills (already 1080x1920) fill the frame. With `mood`, a made-to-measure
     music track (bot.music) plays under it, so every post can go out as a Reel with sound."""
     import tempfile
     from pathlib import Path
     import imageio_ffmpeg
     ff = imageio_ffmpeg.get_ffmpeg_exe()
-    frames = seconds * 30
     if tall:
-        vf = (f"[0:v]scale=1080:1920,zoompan=z='min(zoom+0.0004,1.05)':d={frames}:"
-              "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,"
-              "scale=out_range=tv,format=yuv420p[v]")
+        vf = "[0:v]scale=1080:1920,fps=30,scale=out_range=tv,format=yuv420p[v]"
     else:
         vf = (
             "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,"
             "eq=brightness=-0.15[bg];"
-            f"[0:v]scale=1080:-2,zoompan=z='min(zoom+0.0006,1.08)':d={frames}:"
-            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1350:fps=30[fg];"
+            "[0:v]scale=1080:1350,fps=30[fg];"
             "[bg][fg]overlay=(W-w)/2:(H-h)/2,scale=out_range=tv,format=yuv420p[v]"
         )
     with tempfile.TemporaryDirectory() as tmp:
@@ -390,7 +386,7 @@ def reel(card_path, out_path, seconds=10, mood=None, tall=False):
 
 
 def slideshow(slides, out_path, seconds=None, mood="serious", each=2.4, fade=0.35):
-    """Several 1080x1920 stills as one Reel: slow zoom on each, quick cross-fades, and a
+    """Several 1080x1920 stills as one Reel: each held still (no zoom), quick cross-fades, and a
     music track (bot.music), no sound effects. Returns the path."""
     import tempfile
     from pathlib import Path
@@ -401,13 +397,10 @@ def slideshow(slides, out_path, seconds=None, mood="serious", each=2.4, fade=0.3
     if seconds:
         each = (seconds + fade * (n - 1)) / n
     seconds = round(each * n - fade * (n - 1), 2)
-    frames = int(each * 30) + 2
     inputs, chains = [], []
     for i, s in enumerate(slides):
         inputs += ["-loop", "1", "-t", f"{each:.3f}", "-i", str(s)]
-        z = "min(zoom+0.0007,1.06)" if i % 2 == 0 else "if(eq(on,0),1.06,max(zoom-0.0007,1))"
-        chains.append(f"[{i}:v]scale=1080:1920,zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
-                      f"y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,trim=duration={each:.3f},setpts=PTS-STARTPTS[s{i}]")
+        chains.append(f"[{i}:v]scale=1080:1920,fps=30,trim=duration={each:.3f},setpts=PTS-STARTPTS[s{i}]")
     last, cuts = "s0", []
     for i in range(1, n):
         off = round(i * (each - fade), 3)
