@@ -21,11 +21,11 @@ The idea: the bot does the work. Every Monday it writes `state/report.md`, a sco
 ### Stage 1: December, goal 100 followers
 - Done: every caption opens with search keywords, has a "send this to..." line that fits the story, and ends with a follow line.
 - Done: every news Reel also goes to Facebook and YouTube Shorts.
-- Next: post fewer news items a day (16 now) and only the strongest stories, so the page looks like an editor chose them and not a feed.
-- Next: from 28 Dec, the "History of Nepal" explainers post on their own (Tue and Fri, 19:00 NPT).
+- Done (1 Dec): about 8 posts a day instead of 16. Reels at 8, 18 and 21; cards at 7, 10, 13 and 16; the evening digest at 20:30.
+- Done (1 Dec): the "History of Nepal" explainers post on their own, Tue and Fri at 19:00 NPT, with no review. Ep2 posts Fri 4 Dec.
+- Done (1 Dec): a "Week in Nepal" carousel every Sunday at about 10:00 NPT. It has the top 5 stories of the week, one slide each, and a follow slide. This is the strongest format for saves and sends.
 
 ### Stage 2: January, goal 500 followers
-- A "Week in Nepal" carousel every Sunday (the top 5 stories of the week). This is the strongest format for saves and sends.
 - Trial Reels: show each explainer to non-followers first.
 - Use the scorecard to drop the categories that get no shares, and post more of the ones that do.
 - Collabs: co-post explainers with 2 or 3 Nepali pages (diaspora, travel, student pages). This needs the owner to send one DM to each page.
@@ -50,7 +50,8 @@ The idea: the bot does the work. Every Monday it writes `state/report.md`, a sco
 1. **Once, about 5 minutes:** add the `instagram_manage_insights` permission to the Meta system-user token, make a new token, and replace the `IG_ACCESS_TOKEN` secret in GitHub. Without this the scorecard is blind.
 2. **Once:** submit the YouTube audit form (`docs/YT_AUDIT_FORM.md`) and run the TikTok auth (`docs/TIKTOK_APP.md`).
 3. **Weekly, 5 minutes:** read `state/report.md` on Monday.
-4. **Optional:** DM 2 or 3 pages about Collabs.
+4. **Every 2 weeks, about 1 hour:** write and render the next explainer scripts on the Mac (ep3 is due Tue 8 Dec). A render runs only on the Mac because it needs the owner's cloned voice.
+5. **Optional:** DM 2 or 3 pages about Collabs.
 
 ## Rules that stay
 - No AI footage of real events. Real photos are used with credits.

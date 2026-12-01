@@ -2,7 +2,7 @@
 
 GitHub runs scheduled jobs late (often hours) and drops some, so the cron line
 that fired says nothing reliable about the time. The workflow wakes every 20
-minutes and this script picks: skip, card, reel or digest.
+minutes and this script picks: skip, card, reel, digest or carousel.
 
 python -m bot.when    prints the action, and writes action=... to $GITHUB_OUTPUT
 
@@ -17,6 +17,9 @@ from . import config
 FIRST_HOUR = 6          # first post at 06:00 Nepal time
 LAST_HOUR = 21          # last post in the 21:00 hour; nothing from 22:00
 REEL_HOURS = {8, 18, 21}
+CARD_HOURS = {7, 10, 13, 16}   # ~4 cards + 3 reels + digest = ~8 posts a day
+CAROUSEL_DAY = 6               # Sunday: 'Week in Nepal' carousel
+CAROUSEL_HOURS = {10, 11, 12}  # first free run in this window (GitHub runs late)
 DIGEST_FROM = (20, 30)  # 'Today in Nepal' from 20:30 until LAST_HOUR ends
 MIN_GAP_MIN = 35        # never two posts closer than this (late runs bunch up)
 
@@ -36,8 +39,13 @@ def decide(now=None, posted=None):
     if (now.hour, now.minute) >= DIGEST_FROM and not any(k == "digest" for _, k in today):
         if sum(k != "digest" for _, k in today) >= 3:
             return "digest", "evening summary not posted yet"
+    if now.weekday() == CAROUSEL_DAY and now.hour in CAROUSEL_HOURS \
+            and not any(k == "carousel" for _, k in today):
+        return "carousel", "Sunday 'Week in Nepal' not posted yet"
     if any(t.hour == now.hour and k != "digest" for t, k in today):
         return "skip", f"already posted in the {now.hour}:00 hour"
+    if now.hour not in REEL_HOURS | CARD_HOURS:
+        return "skip", f"{now.hour}:00 is not a posting hour"
     return ("reel" if now.hour in REEL_HOURS else "card"), f"{now:%H:%M} slot is free"
 
 

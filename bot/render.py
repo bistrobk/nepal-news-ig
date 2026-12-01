@@ -348,6 +348,90 @@ def digest_card(items, path, sources, theme="sparsha"):
     return path
 
 
+def week_slides(items, paths, dates, theme="sparsha"):
+    """Sunday 'Week in Nepal' carousel: cover with the 5 stories, one slide per story,
+    and a closing follow slide. items: (category, line_en, line_ne, source). paths: len(items)+2."""
+    t = THEMES.get(theme, THEMES["sparsha"])
+    nf = font("NotoSans.ttf", 40, "ExtraBold")
+    lf = font("NotoSans.ttf", 30, "SemiBold")
+    nef = font("NotoSansDevanagari.ttf", 26, "Medium")
+    cf = font("NotoSans.ttf", 19)
+
+    # cover
+    img = backdrop(t)
+    d = header(img, "Weekly summary", t)
+    d.text((PAD, 288), "Week in Nepal", font=font("NotoSans.ttf", 84, "ExtraBold"), fill=t["ink"])
+    y = 392
+    if RAQM:
+        d.text((PAD, y), "यो हप्ताको नेपाल", font=font("NotoSansDevanagari.ttf", 50, "Bold"), fill=t["second"])
+        y += 76
+    d.text((PAD, y), dates, font=font("NotoSans.ttf", 28, "SemiBold"), fill=t["muted"])
+    y += 48
+    d.rectangle([PAD, y + 8, PAD + 96, y + 16], fill=t["accent"])
+    y += 52
+    for n, item in enumerate(items, 1):
+        lines = wrap(d, item[1], lf, W - 2 * PAD - 84)[:2]
+        if n > 1:
+            d.line([PAD + 84, y - 12, W - PAD, y - 12], fill=t["rule"], width=1)
+        d.text((PAD, y + 4), f"{n:02d}", font=nf, fill=t["accent"])
+        spaced(d, (PAD + 84, y), item[0].upper(), cf, t["muted"], 3)
+        yy = y + 28
+        for ln in lines:
+            d.text((PAD + 84, yy), ln, font=lf, fill=t["ink"])
+            yy += 38
+        y = yy + 26
+    footer(d, "Swipe for each story", t)
+    img.save(paths[0], "JPEG", quality=92)
+
+    # one slide per story
+    for n, item in enumerate(items, 1):
+        cat, en = item[0], item[1]
+        ne = item[2] if len(item) > 2 and RAQM else ""
+        src = item[3] if len(item) > 3 else ""
+        img = backdrop(t)
+        d = header(img, cat, t)
+        d.text((PAD, 280), f"{n:02d}", font=font("NotoSans.ttf", 150, "ExtraBold"), fill=t["accent"])
+        y = 480
+        bf = font("NotoSans.ttf", 76, "ExtraBold")
+        for ln in wrap(d, en, bf, W - 2 * PAD)[:5]:
+            d.text((PAD, y), ln, font=bf, fill=t["ink"])
+            y += 92
+        if ne:
+            y += 24
+            d.rectangle([PAD, y, PAD + 96, y + 8], fill=t["accent"])
+            y += 40
+            nbf = font("NotoSansDevanagari.ttf", 46, "Bold")
+            for ln in wrap(d, ne, nbf, W - 2 * PAD)[:3]:
+                d.text((PAD, y), ln, font=nbf, fill=t["second"])
+                y += 70
+        footer(d, f"Source: {src}" if src else f"{n} of {len(items)}", t)
+        img.save(paths[n], "JPEG", quality=92)
+
+    # follow slide
+    img = backdrop(t)
+    d = header(img, "Follow", t)
+    bf = font("NotoSans.ttf", 76, "ExtraBold")
+    y = 340
+    for ln in ["Nepal's news,", "in 2 minutes", "a day."]:
+        d.text((PAD, y), ln, font=bf, fill=t["ink"])
+        y += 92
+    y += 30
+    d.rectangle([PAD, y, PAD + 96, y + 8], fill=t["accent"])
+    y += 50
+    d.text((PAD, y), "Follow @sparsha_np", font=font("NotoSans.ttf", 52, "ExtraBold"), fill=t["accent"])
+    y += 90
+    sf = font("NotoSans.ttf", 34, "SemiBold")
+    for ln in wrap(d, "Save this post. Send it to someone who missed this week's news.", sf, W - 2 * PAD):
+        d.text((PAD, y), ln, font=sf, fill=t["muted"])
+        y += 48
+    if RAQM:
+        y += 20
+        d.text((PAD, y), "हरेक दिन नेपालका मुख्य खबर", font=font("NotoSansDevanagari.ttf", 40, "Bold"), fill=t["second"])
+    footer(d, "Every Sunday: Week in Nepal", t)
+    img.save(paths[-1], "JPEG", quality=92)
+    return paths
+
+
 def reel(card_path, out_path, seconds=10, mood=None, tall=False):
     """A still, held (no zoom), as a 1080x1920 Reel. A 4:5 card sits on a blurred fill;
     `tall` stills (already 1080x1920) fill the frame. With `mood`, a made-to-measure

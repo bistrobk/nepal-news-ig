@@ -2,6 +2,7 @@
 
 python -m bot.main prepare [--reel]   pick a story, draw media, write state/pending.json
 python -m bot.main digest             today's summary card (evening), write state/pending.json
+python -m bot.main weekly             Sunday 'Week in Nepal' carousel, write state/pending.json
 python -m bot.main publish            post what prepare made, record it in state/posted.json
 python -m bot.main dry-run [--reel]   prepare only, nothing is saved to state
 python -m bot.main cleanup            delete media files older than KEEP_MEDIA_DAYS
@@ -11,7 +12,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from . import config, fetch, render
 from .poster import PALETTES
@@ -109,6 +110,44 @@ def digest(save=True):
     return post
 
 
+def weekly(save=True):
+    """Sunday 'Week in Nepal' carousel: the week's top 5 stories from what we posted."""
+    from .summarize import write_digest, WEEKLY_SYSTEM
+    now = datetime.now(NPT)
+    posted = fetch.load_posted()
+    if any(p.get("type") == "carousel" and datetime.fromisoformat(p["time"]).astimezone(NPT).date() == now.date()
+           for p in posted):
+        print("Week in Nepal already posted today")
+        return None
+    since = now - timedelta(days=7)
+    entries = [p for p in posted if p.get("type") not in ("digest", "explainer", "carousel")
+               and datetime.fromisoformat(p["time"]).astimezone(NPT) >= since]
+    if len(entries) < 5:
+        print(f"Only {len(entries)} posts this week, no carousel")
+        return None
+    out = write_digest(entries, system=WEEKLY_SYSTEM, intro="This week's posts", limit=5)
+    if not out or len(out["items"]) < 3:
+        print("No weekly summary this run")
+        return None
+    items = [(*it, entries[i]["source"]) for it, i in zip(out["items"], out["picks"])]
+    config.MEDIA.mkdir(exist_ok=True)
+    stamp = now.strftime("%Y%m%d-%H%M")
+    paths = [config.MEDIA / f"{stamp}-w{n}.jpg" for n in range(len(items) + 2)]
+    dates = f"{since + timedelta(days=1):%d %b} - {now:%d %b %Y}"
+    render.week_slides(items, paths, dates)
+    post = {"type": "carousel", "category": "Week", "headline_en": "Week in Nepal",
+            "caption": out["caption"], "hashtags": out["hashtags"], "items": out["items"],
+            "story": {"source": config.BRAND, "link": ""}, "theme": "sparsha",
+            "slides": [p.name for p in paths], "image": paths[0].name}
+    print(f"Prepared Week in Nepal with {len(items)} stories")
+    if save:
+        config.STATE.mkdir(exist_ok=True)
+        config.PENDING_FILE.write_text(json.dumps(post, ensure_ascii=False, indent=1))
+    else:
+        print(caption_text(post))
+    return post
+
+
 def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
     """Turn a still post into a short Reel with music (mood from the headline). For poster
     posts `tall` is a 1080x1920 copy of the poster that fills the frame; the 4:5 card stays
@@ -145,7 +184,9 @@ def publish():
         return
     post = json.loads(config.PENDING_FILE.read_text())
     cap = caption_text(post)
-    if post.get("video"):
+    if post.get("slides"):
+        media_id = ig.post_carousel([f"{config.MEDIA_BASE}/{s}" for s in post["slides"]], cap)
+    elif post.get("video"):
         media_id = ig.post_reel(config.MEDIA / post["video"], cap,
                                 video_url=f"{config.MEDIA_BASE}/{post['video']}",
                                 cover_url=post.get("cover") and f"{config.MEDIA_BASE}/{post['cover']}")
@@ -299,6 +340,8 @@ if __name__ == "__main__":
         prepare(reel, save=False)
     elif cmd == "digest":
         digest(save="--dry" not in sys.argv)
+    elif cmd == "weekly":
+        weekly(save="--dry" not in sys.argv)
     elif cmd == "publish":
         publish()
     elif cmd == "cleanup":

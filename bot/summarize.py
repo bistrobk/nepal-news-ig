@@ -110,14 +110,28 @@ DIGEST_SCHEMA = {
 }
 
 
-def write_digest(entries):
-    """entries: today's posted.json items. Returns lines, categories, caption, hashtags."""
+WEEKLY_SYSTEM = """You write the Sunday "Week in Nepal" carousel for a neutral bilingual Nepali news
+Instagram account. You get the headlines the account posted in the last 7 days.
+- Pick the 5 most important stories of the week, each about a different event, most important first.
+  Prefer stories with lasting impact (policy, economy, big events) over small daily items. Use only these headlines.
+- lines_en: each one a short plain line, max 10 words. No opinion, no new facts.
+- lines_ne: the same lines in Nepali (Devanagari), same order, max 10 words each.
+- caption: first line is search keywords ("Nepal news this week: ..."), then the 5 stories as a short English
+  list, then a short Nepali (Devanagari) list, then one question to invite comments, then
+  "Save this and send it to someone who missed the week's news." No hashtags in caption.
+- hashtags: 4 tags, no '#', e.g. NepalNews, WeekInNepal.
+"""
+
+
+def write_digest(entries, system=DIGEST_SYSTEM, intro="Today's posts", limit=6):
+    """entries: posted.json items. Returns items (category, line_en, line_ne), picks (indexes),
+    caption, hashtags."""
     listing = "\n".join(f"[{i}] ({e['category']}) {e['headline_en']}" for i, e in enumerate(entries))
     resp = anthropic.Anthropic().messages.create(
         model=config.MODEL,
         max_tokens=3000,
-        system=DIGEST_SYSTEM,
-        messages=[{"role": "user", "content": f"Today's posts:\n{listing}"}],
+        system=system,
+        messages=[{"role": "user", "content": f"{intro}:\n{listing}"}],
         output_config={"effort": "low",
                        "format": {"type": "json_schema", "schema": DIGEST_SCHEMA}},
     )
@@ -125,8 +139,8 @@ def write_digest(entries):
         return None
     out = json.loads(next(b.text for b in resp.content if b.type == "text"))
     ne = out["lines_ne"] + [""] * len(out["lines_en"])
-    items = [(entries[i]["category"], en, ne[k])
-             for k, (i, en) in enumerate(zip(out["picks"], out["lines_en"]))
-             if 0 <= i < len(entries)][:6]
-    return {"items": items, "caption": out["caption"],
+    keep = [(k, i, en) for k, (i, en) in enumerate(zip(out["picks"], out["lines_en"]))
+            if 0 <= i < len(entries)][:limit]
+    items = [(entries[i]["category"], en, ne[k]) for k, i, en in keep]
+    return {"items": items, "picks": [i for _, i, _ in keep], "caption": out["caption"],
             "hashtags": [h.lstrip("#").replace(" ", "") for h in out["hashtags"]][:5]}

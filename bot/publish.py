@@ -36,6 +36,21 @@ def _publish(container_id):
     return j["id"]
 
 
+def post_carousel(image_urls, caption):
+    """Carousel of up to 10 images: one child container each, then the parent."""
+    kids = []
+    for u in image_urls[:10]:
+        j = _check(requests.post(f"{config.IG_API}/{config.IG_USER_ID}/media",
+                                 data=_params(image_url=u, is_carousel_item="true"), timeout=60))
+        _wait(j["id"], tries=20, delay=3)
+        kids.append(j["id"])
+    j = _check(requests.post(f"{config.IG_API}/{config.IG_USER_ID}/media",
+                             data=_params(media_type="CAROUSEL", children=",".join(kids),
+                                          caption=caption), timeout=60))
+    _wait(j["id"], tries=30, delay=4)
+    return _publish(j["id"])
+
+
 def post_image(image_url, caption):
     j = _check(requests.post(f"{config.IG_API}/{config.IG_USER_ID}/media",
                              data=_params(image_url=image_url, caption=caption), timeout=60))

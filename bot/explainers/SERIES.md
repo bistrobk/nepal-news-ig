@@ -5,7 +5,7 @@ Agreed 2026-11-29.
 - 52 episodes, one event each, in timeline order. 2 a week, Tuesday and Friday, 7 pm Nepal time. Runs about Dec 2026 to May 2027.
 - Each reel is 45–75 s: hook (0–3 s), the question, the story (one main person, the stakes, the turning point), a one-line answer, then a teaser for the next episode.
 - Real photos only (Wikimedia Commons, with credits), plus maps, text and charts. No AI images of real events. Facts only from sources, named on screen.
-- **Weekly review:** every Sunday, both reels for the coming week (script + render + caption) are ready for approval. Nothing posts without an OK.
+- **No review (from 1 Dec 2026):** an explainer posts on its own at 19:00 NPT on Tue and Fri once its video is in `media/explainer-<slug>.mp4` and its caption is in `explainers/<slug>.txt`. It posts the first unposted one. The render still runs on the Mac (own voice).
 - **Learning loop (bandit):** the topic order is fixed, so only *how* a reel is told is tested.
   - Arms: hook type (shocking fact / question / mid-scene), length (45 / 60 / 75 s), opening line of the story.
   - Episodes 1–8 spread the combinations on purpose. After that, about 80% use the best arm, 20% keep testing.
