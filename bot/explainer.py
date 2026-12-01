@@ -1202,6 +1202,313 @@ class Explainer:
         if lt > tn - 0.3:
             self.outro(img, sc, lt - (tn - 0.3), dur - tn)
 
+    # ---- ep2 Lumbini: pure motion graphics ----
+    def _halo(self, pan, cx, cy, r, a, col=(255, 210, 120), blur=14):
+        if a <= 0:
+            return
+        g = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+        ImageDraw.Draw(g).ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (int(150 * a),))
+        pan.alpha_composite(g.filter(ImageFilter.GaussianBlur(blur)))
+
+    def _tree(self, pan, x, base, s, p, lt, col=(140, 210, 110)):
+        """A sal tree that grows: trunk first, then the crown swells and sways."""
+        if p <= 0:
+            return
+        lay = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        tp = ease(clamp(p / 0.45))
+        th = 120 * s * tp
+        d.polygon([(x - 10 * s, base), (x - 5 * s, base - th), (x + 5 * s, base - th), (x + 10 * s, base)], fill=(110, 78, 50, 255))
+        cp = ease(clamp((p - 0.3) / 0.7))
+        if cp > 0:
+            sw = 3 * s * np.sin(lt * 1.6 + x)
+            dark = tuple(int(c * 0.7) for c in col)
+            for dx, dy, r, c in ((0, -150, 62, dark), (-50, -122, 46, dark), (50, -122, 46, dark),
+                                 (-26, -178, 44, col), (28, -176, 42, col), (0, -132, 40, col)):
+                rr = r * s * cp
+                cx, cy = x + (dx * s + sw) * cp, base + dy * s * (0.6 + 0.4 * cp)
+                d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=c + (255,))
+        pan.alpha_composite(lay)
+
+    def _figure(self, pan, fx, fy, fa, s=1.0, halo=True, body=ACCENT):
+        if fa <= 0:
+            return
+        if halo:
+            self._halo(pan, fx, fy - 30 * s, 46 * s, fa, blur=10)
+        f = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+        fd = ImageDraw.Draw(f)
+        fd.polygon([(fx - 28 * s, fy + 40 * s), (fx, fy - 22 * s), (fx + 28 * s, fy + 40 * s)], fill=body + (255,))
+        fd.ellipse([fx - 15 * s, fy - 52 * s, fx + 15 * s, fy - 22 * s], fill=INK + (255,))
+        pan.alpha_composite(fade(f, fa))
+
+    def anim_lumbini_title(self, img, sc, lt, dur):
+        self.title(img, sc, lt, dur)
+        pa = ease(prog(lt, 0.6, 0.5))
+        if pa <= 0:
+            return
+        PH = 290
+        pan = self._pan(PH)
+        pd = ImageDraw.Draw(pan)
+        base = 236
+        for k in range(14):  # faint stars
+            sx, sy = 40 + (k * 211) % 800, 20 + (k * 67) % 150
+            tw = 0.5 + 0.5 * np.sin(lt * 2 + k)
+            pd.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=(255, 230, 160, int(160 * tw * pa)))
+        pd.rectangle([0, base, self.PW, PH], fill=(24, 74, 54))
+        gp = ease(prog(lt, 1.6, 1.0))
+        self._halo(pan, 440, 150, 110, gp * (0.8 + 0.2 * np.sin(lt * 2)), blur=24)
+        self._tree(pan, 440, base, 1.0, prog(lt, 0.9, 1.8), lt)
+        for k, x in enumerate((150, 250, 640, 740)):
+            self._tree(pan, x, base, 0.55, prog(lt, 1.4 + k * 0.15, 1.2), lt, (31, 88, 65))
+        lp = ease(prog(lt, 2.4, 0.8))
+        if lp > 0:
+            self._lotus(pan, 440, base + 10, lp, lt)
+        self._label(pd, (36, 50), "LUMBINI · THE TERAI", MUTED, ease(prog(lt, 1.2, 0.5)), 26, "ls")
+        self._panel_out(img, pan, pa, 1110)
+
+    def anim_garden(self, img, sc, lt, dur):
+        self._head2(img, sc["lines"], lt)
+        tm = self._cue("maya", 0.15, dur)
+        tl = self._cue("lumbini", 0.4, dur)
+        tt = self._cue("tree", 0.55, dur)
+        ts = self._cue("son", 0.7, dur)
+        tb = self._cue("buddha", 0.88, dur)
+        pa = ease(prog(lt, 0.3, 0.5))
+        if pa > 0:
+            pan = self._pan()
+            pd = ImageDraw.Draw(pan)
+            base = 500
+            pd.rectangle([0, base, self.PW, self.PH], fill=(24, 74, 54))
+            # the garden fills in on "Lumbini"
+            for k, x in enumerate((90, 170, 740, 820)):
+                self._tree(pan, x, base, 0.7, prog(lt, tl - 0.2 + k * 0.12, 1.0), lt, (31, 88, 65))
+            for k in range(12):
+                fp = ease(prog(lt, tl + k * 0.06, 0.4))
+                if fp <= 0:
+                    continue
+                fx = 60 + k * 70
+                fy = base + 30 + (k % 3) * 18
+                r = 7 * fp
+                pd.ellipse([fx - r, fy - r, fx + r, fy + r], fill=(255, 196, 80) if k % 2 else (240, 140, 170))
+            # the tree grows on "tree"
+            self._tree(pan, 560, base, 1.45, prog(lt, tt - 0.5, 1.4), lt)
+            # Maya, haloed, walks in and reaches up
+            wp = ease(prog(lt, tm - 0.2, 1.6))
+            fx = 250 + 230 * wp
+            fa = ease(prog(lt, tm - 0.3, 0.5))
+            self._figure(pan, fx, base - 60, fa, 1.5)
+            rp = ease(prog(lt, tt, 0.6))
+            if rp > 0 and fa > 0:
+                ad = ImageDraw.Draw(pan)
+                hx, hy = fx + 8, base - 80
+                ad.line([(hx, hy), (hx + 40 * rp, hy - 70 * rp)], fill=INK + (int(255 * fa),), width=8)
+            # a lotus opens on "son", a golden light on "Buddha"
+            lp = ease(prog(lt, ts - 0.1, 0.8))
+            if lp > 0:
+                self._lotus(pan, 330, base + 40, lp, lt)
+            bp = ease(prog(lt, tb - 0.2, 0.9))
+            if bp > 0:
+                for k in range(10):
+                    ang = k * np.pi / 5 + lt * 0.4
+                    rl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+                    ImageDraw.Draw(rl).line([(330, base + 40), (330 + 200 * bp * np.cos(ang), base + 40 + 200 * bp * np.sin(ang))],
+                                            fill=(255, 230, 160, int(110 * bp)), width=10)
+                    pan.alpha_composite(rl.filter(ImageFilter.GaussianBlur(6)))
+            self._panel_out(img, pan, pa)
+        self._steps(img, lt, [(0.3, "Queen Maya"), (tl, "Lumbini garden"), (tt, "Held a tree"), (ts, "Siddhartha → the Buddha")])
+
+    def anim_forgotten(self, img, sc, lt, dur):
+        self._head2(img, sc["lines"], lt)
+        tp = self._cue("pilgrims", 0.1, dur)
+        tl = self._cue("lost", 0.5, dur)
+        tt = self._cue("terai", 0.75, dur)
+        pa = ease(prog(lt, 0.3, 0.5))
+        if pa > 0:
+            pan = self._pan()
+            pd = ImageDraw.Draw(pan)
+            base = 500
+            pd.rectangle([0, base, self.PW, self.PH], fill=(24, 74, 54))
+            fog = 1 - ease(prog(lt, tl, 1.4))  # the shrine fades as the site is forgotten
+            sl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            self._stupa(ImageDraw.Draw(sl), 620, base, 1.7, INK + (255,), ACCENT + (255,))
+            pan.alpha_composite(fade(sl, 0.25 + 0.75 * fog))
+            # pilgrims walk in, one after another, then thin out
+            for k in range(5):
+                u = prog(lt, tp - 0.3 + k * 0.45, 3.2)
+                if u <= 0:
+                    continue
+                a = min(1, u * 5) * (1 - ease(prog(lt, tl - 0.3 + k * 0.1, 0.6)))
+                x = 40 + 440 * u
+                bob = 4 * abs(np.sin(lt * 6 + k))
+                self._figure(pan, x, base - 34 - bob, a, 0.75, halo=False, body=(255, 196, 80))
+            # forest swallows it
+            for k, (x, s) in enumerate(((560, 1.2), (690, 1.05), (480, 0.95), (760, 1.15), (620, 1.35),
+                                        (380, 0.85), (830, 0.9), (300, 0.8), (520, 1.25), (700, 1.3))):
+                self._tree(pan, x, base + 6 + (k % 3) * 8, s, prog(lt, tl + 0.2 + k * 0.18, 1.3), lt,
+                           (31, 88, 65) if k % 2 else (40, 110, 75))
+            la = ease(prog(lt, tt, 0.5))
+            self._label(pd, (36, 60), "TERAI FOREST", (140, 210, 110), la, 34, "ls")
+            self._label(pd, (36, 100), "c. 1400s – 1890s", MUTED, la, 26, "ls")
+            self._panel_out(img, pan, pa)
+        self._steps(img, lt, [(0.3, "Pilgrims came"), (tl, "Then: lost"), (tt, "Under the jungle")])
+
+    def anim_pillar(self, img, sc, lt, dur):
+        self.stat(img, sc, lt, dur)
+        tc = self._cue("carved", 0.4, dur)
+        tw = self._cue("who", 0.75, dur)
+        pa = ease(prog(lt, 0.9, 0.5))
+        if pa <= 0:
+            return
+        PH = 290
+        pan = self._pan(PH)
+        pd = ImageDraw.Draw(pan)
+        g = 120
+        pd.rectangle([0, g, self.PW, PH], fill=(24, 74, 54))
+        for k in range(40):  # soil grit
+            sx, sy = (k * 137) % 880, g + 14 + (k * 53) % (PH - g - 20)
+            pd.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], fill=(15, 52, 38))
+        # dig pit opens, the pillar rises out of it
+        dp = ease(prog(lt, 1.1, 0.8))
+        px = 200
+        pd.rectangle([px - 70 * dp, g, px + 70 * dp, PH], fill=(15, 52, 38))
+        rp = ease(prog(lt, 1.4, 1.4))
+        top = PH - 30 - 250 * rp
+        if rp > 0:
+            pl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            pld = ImageDraw.Draw(pl)
+            pld.rectangle([px - 22, top, px + 22, PH], fill=(214, 200, 170, 255))
+            pld.rectangle([px - 22, top, px - 10, PH], fill=(240, 230, 205, 255))
+            pld.ellipse([px - 26, top - 10, px + 26, top + 10], fill=(240, 230, 205, 255))
+            for j in range(4):  # carved lines
+                ly = top + 50 + j * 16
+                if ly < PH - 10:
+                    pld.line([(px - 12, ly), (px + 14, ly)], fill=(120, 100, 70, 255), width=3)
+            pan.alpha_composite(pl)
+        # the words, typed out on "carved"
+        txt = "“HERE THE BUDDHA WAS BORN”"
+        n = int(len(txt) * clamp((lt - tc) / 1.4))
+        if n > 0:
+            self._label(pd, (300, 120), txt[:n], (255, 230, 160), 1.0, 32, "ls")
+            self._label(pd, (300, 165), "Brahmi script, c. 250 BC", MUTED, ease(prog(lt, tc + 1.4, 0.5)), 26, "ls")
+        qa = ease(prog(lt, tw, 0.5))
+        if qa > 0:
+            self._label(pd, (300, 240), "WHO PUT IT HERE?  →  NEXT EPISODE", ACCENT, qa, 28, "ls")
+        self._panel_out(img, pan, pa, 1150)
+
+    def anim_shrine(self, img, sc, lt, dur):
+        self.stat(img, sc, lt, dur)
+        td = self._cue("dug", 0.15, dur)
+        tp = self._cue("post", 0.35, dur)
+        tt = self._cue("tree", 0.5, dur)
+        tdt = self._cue("dated", 0.65, dur)
+        tsch = self._cue("scholars", 0.85, dur)
+        pa = ease(prog(lt, 0.9, 0.5))
+        if pa <= 0:
+            return
+        PH = 290
+        pan = self._pan(PH)
+        pd = ImageDraw.Draw(pan)
+        g = 70
+        pd.rectangle([0, g, self.PW, PH], fill=(24, 74, 54))
+        cx, cy = 440, 185
+        # temple outline above ground (dashed white)
+        ta = ease(prog(lt, 1.0, 0.5))
+        for x0 in range(220, 660, 24):
+            pd.line([(x0, g - 4), (x0 + 12, g - 4)], fill=INK + (int(200 * ta),), width=4)
+        self._label(pd, (440, g - 18), "MAYA DEVI TEMPLE", MUTED, ta, 24, "ms")
+        # the dig opens on "dug"
+        dp = ease(prog(lt, td, 0.9))
+        if dp > 0:
+            pd.rounded_rectangle([cx - 200 * dp, g + 10, cx + 200 * dp, PH - 14], 18, fill=(15, 52, 38))
+        # ring of post holes on "post"
+        for k in range(12):
+            hp = ease(prog(lt, tp + k * 0.07, 0.3))
+            if hp <= 0:
+                continue
+            ang = k * np.pi / 6
+            hx, hy = cx + 150 * np.cos(ang), cy + 75 * np.sin(ang)
+            r = 11 * hp
+            gl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            ImageDraw.Draw(gl).ellipse([hx - r - 6, hy - r - 6, hx + r + 6, hy + r + 6], fill=(255, 196, 80, 140))
+            pan.alpha_composite(gl.filter(ImageFilter.GaussianBlur(5)))
+            pd.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(255, 196, 80))
+        # a ghost tree in the open centre on "tree"
+        gp = ease(prog(lt, tt, 0.9))
+        if gp > 0:
+            gt = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            self._tree(gt, cx, cy + 40, 0.75, 1.0, lt, (180, 230, 160))
+            pan.alpha_composite(fade(gt, 0.55 * gp))
+            self._label(pd, (cx, cy + 66), "open space", MUTED, gp, 22, "ms")
+        da = ease(prog(lt, tdt, 0.5))
+        self._label(pd, (30, 120), "~550 BC", (255, 230, 160), da, 40, "ls")
+        sa = ease(prog(lt, tsch, 0.5))
+        if sa > 0:
+            sl = Image.new("RGBA", (220, 60), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(sl)
+            sd.rounded_rectangle([0, 0, 219, 59], 30, outline=ACCENT + (255,), width=4)
+            sd.text((110, 30), "DEBATED", font=font(LAT, 30, "Bold"), fill=ACCENT, anchor="mm")
+            sl = sl.rotate(-8 * (1 - sa) - 6, expand=True, resample=Image.BICUBIC)
+            pan.alpha_composite(fade(sl, sa), (640, 100))
+        self._panel_out(img, pan, pa, 1170)
+
+    NEPAL = [(60, 205), (110, 160), (170, 130), (240, 150), (300, 185), (370, 210), (450, 228), (530, 250),
+             (610, 268), (690, 280), (770, 286), (825, 300), (835, 350), (815, 420), (740, 412), (660, 404),
+             (580, 392), (500, 378), (420, 362), (350, 345), (280, 325), (200, 300), (130, 275), (75, 245)]
+
+    def anim_today(self, img, sc, lt, dur):
+        self._head2(img, sc["lines"], lt)
+        tl = self._cue("lumbini", 0.4, dur)
+        tu = self._cue("unesco", 0.75, dur)
+        pa = ease(prog(lt, 0.3, 0.5))
+        if pa > 0:
+            pan = self._pan()
+            pd = ImageDraw.Draw(pan)
+            pts = self.NEPAL + [self.NEPAL[0]]
+            dp = ease(prog(lt, 0.5, 1.6))  # outline draws on
+            n = max(2, int(len(pts) * dp))
+            fa = ease(prog(lt, 1.6, 0.8))
+            if fa > 0:
+                fl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+                ImageDraw.Draw(fl).polygon(self.NEPAL, fill=(31, 88, 65, int(230 * fa)))
+                pan.alpha_composite(fl)
+            gl = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            ImageDraw.Draw(gl).line(pts[:n], fill=ACCENT + (200,), width=14, joint="curve")
+            pan.alpha_composite(gl.filter(ImageFilter.GaussianBlur(6)))
+            pd.line(pts[:n], fill=INK + (255,), width=4, joint="curve")
+            self._label(pd, (560, 340), "NEPAL", INK, fa, 40, "ms")
+            self._label(pd, (300, 470), "INDIA", MUTED, fa, 30, "ms")
+            self._label(pd, (600, 150), "HIMALAYA", MUTED, fa, 24, "ms")
+            # the Lumbini pin
+            lx, ly = 385, 338
+            pp = ease(prog(lt, tl - 0.1, 0.5))
+            if pp > 0:
+                for k in range(2):
+                    u = (lt * 0.8 + k * 0.5) % 1
+                    r = 14 + 46 * u
+                    pd.ellipse([lx - r, ly - r * 0.6, lx + r, ly + r * 0.6], outline=(255, 196, 80, int(220 * (1 - u) * pp)), width=4)
+                self._halo(pan, lx, ly, 30, pp, blur=10)
+                pd = ImageDraw.Draw(pan)
+                drop = (1 - pp) * 40
+                pd.polygon([(lx, ly - drop), (lx - 18, ly - 40 - drop), (lx + 18, ly - 40 - drop)], fill=ACCENT)
+                pd.ellipse([lx - 22, ly - 70 - drop, lx + 22, ly - 26 - drop], fill=ACCENT)
+                pd.ellipse([lx - 9, ly - 57 - drop, lx + 9, ly - 39 - drop], fill=INK)
+                self._label(pd, (lx - 40, ly + 50), "LUMBINI", (255, 230, 160), pp, 32, "ms")
+                # small pillar icon
+                ia = ease(prog(lt, tl + 0.5, 0.5))
+                pd.rectangle([lx - 120, ly - 70, lx - 108, ly + 10], fill=(214, 200, 170, int(255 * ia)))
+                pd.ellipse([lx - 124, ly - 76, lx - 104, ly - 64], fill=(240, 230, 205, int(255 * ia)))
+            ua = ease(prog(lt, tu, 0.5))
+            if ua > 0:
+                sl = Image.new("RGBA", (300, 64), (0, 0, 0, 0))
+                sd = ImageDraw.Draw(sl)
+                sd.rounded_rectangle([0, 0, 299, 63], 32, fill=(255, 196, 80, 255))
+                sd.text((150, 32), "UNESCO · 1997", font=font(LAT, 32, "Bold"), fill=(15, 52, 38), anchor="mm")
+                s = 0.7 + 0.3 * ua
+                sl = sl.resize((int(300 * s), int(64 * s)), Image.LANCZOS)
+                pan.alpha_composite(fade(sl, ua), (int(520 - sl.width / 2 + 60), int(470 - sl.height / 2)))
+            self._panel_out(img, pan, pa)
+        self._steps(img, lt, [(0.3, "Stone and soil"), (tl, "Lumbini, Nepal"), (tu, "World Heritage Site")])
+
     def chart(self, img, sc, lt, dur):
         card = self.chart_card(sc)
         p = ease(prog(lt, 0.0, 0.6))
