@@ -147,17 +147,18 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
         bsize = 420 if tall else 300
         while bsize > 120 and stat_width(d, big, bsize) > hw:
             bsize -= 10
-        sizes, weight, maxl = ((96, 88, 80, 72, 64, 58) if tall else (78, 72, 66, 60, 54, 48)), "Bold", 4
+        sizes, weight, maxl = ((96, 88, 80, 72, 64, 58, 52, 46) if tall else (78, 72, 66, 60, 54, 48, 44, 40)), "Bold", 4
     else:   # title mode: the headline is the hero
         bsize = 0
-        sizes, weight, maxl = ((150, 136, 122, 110, 98, 88) if tall else (124, 112, 100, 90, 80, 72)), "ExtraBold", 5
+        sizes, weight, maxl = ((150, 136, 122, 110, 98, 88, 80, 72, 64, 58) if tall
+                                else (124, 112, 100, 90, 80, 72, 64, 58, 52)), "ExtraBold", 5
 
     for es in sizes:
         ef = font("NotoSans.ttf", es, weight)
         en = wrap(d, line_en, ef, hw)
         if len(en) <= maxl:
             break
-    en = en[:maxl]
+    # never cut the text: at the smallest size every line is kept (a cut sentence reads as a bug)
     lh = int(es * (1.12 if big else 1.06))
     nf = font("NotoSansDevanagari.ttf", 56 if tall else 48, "SemiBold")
     ne = wrap(d, line_ne, nf, hw)[:2] if (line_ne and RAQM) else []

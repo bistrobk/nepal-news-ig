@@ -2040,6 +2040,10 @@ def make(script_path, preview=True):
         cls = Explainer
         if script.get("look") == "motion":  # opt-in motion-graphics look; other looks are untouched
             from bot.motion import MotionExplainer as cls
+        elif script.get("look") == "ashoka":  # paper-map look (ep3)
+            from bot.ashoka import AshokaExplainer as cls
+        elif script.get("look") == "kirat":  # paper-map look, ep4
+            from bot.kirat import KiratExplainer as cls
         r = cls(script, scenes, caps, end, spoken)
         mood = script.get("mood", "calm")
         cuts = [t for t, _ in getattr(r, "shots", [])[1:]] or [a for a, _ in scenes[1:]]

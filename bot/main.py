@@ -13,6 +13,7 @@ import os
 import sys
 import time
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from . import config, fetch, render
 from .poster import PALETTES
@@ -54,11 +55,20 @@ def prepare(reel=False, save=True):
         poster(img, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                label=f"No. {len(posted) + 1:03d} · {post['category']}",
                corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1350), palette=theme)
-        if os.environ.get("STORIES", "1") == "1":   # same poster, tall, for the Story
+        if os.environ.get("STORIES", "1") == "1":   # Story: news photo + "New reel: tap the profile"
             story = config.MEDIA / f"{stamp}-story.jpg"
-            poster(story, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
-                   label=f"No. {len(posted) + 1:03d} · {post['category']}",
-                   corner="NEW POST ↓", size=(1080, 1920), palette=theme)
+            done = False
+            if photo and photo.exists():
+                try:
+                    from .slides import story as story_slide
+                    story_slide(story, str(photo), post["headline_en"], post["category"], theme)
+                    done = True
+                except Exception as e:
+                    print(f"Photo Story failed, poster used: {e}")
+            if not done:   # no photo: the tall poster (no arrow glyph, the mono font has none)
+                poster(story, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
+                       label=f"No. {len(posted) + 1:03d} · {post['category']}",
+                       corner="NEW REEL", size=(1080, 1920), palette=theme)
             post["story_image"] = story.name
     else:
         render.card(post, img, theme, photo if os.environ.get("CARD_PHOTOS", "1") == "1" else None)
@@ -164,7 +174,12 @@ def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
         from . import slides
         pics = slides.make(post, stamp, photo, tall)
         if len(pics) >= 2:   # headline + detail pictures in one Reel, ~2.4 s each
-            render.slideshow(pics, vid, mood=mood, each=2.4 if len(pics) > 3 else 3.0)
+            try:
+                render.slideshow(pics, vid, mood=mood, each=2.4 if len(pics) > 3 else 3.0)
+            finally:   # the -bg/-fg layers only feed the animation; don't commit them
+                for p in pics:
+                    for extra in (p[:-4] + "-bg.jpg", p[:-4] + "-fg.png"):
+                        Path(extra).unlink(missing_ok=True)
         elif tall:
             render.reel(tall, vid, seconds, mood=mood, tall=True)
         else:

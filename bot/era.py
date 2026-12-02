@@ -28,6 +28,10 @@ PROFILES = {
                    drum="madal", strike="bowl1.wav", layer="ghanta.wav", flute=True),
 }
 PROFILES["ashoka"] = PROFILES["buddha"]
+# ep4, the Kirat kings: slower, a tone lower (C), i - bVII - bVI - bVII, the other bowl
+PROFILES["kirat"] = dict(bpm=92, root=D4 * 2 ** (-2 / 12), chords=[[0, 3, 7, 10], [-2, 2, 5, 9], [-4, 0, 3, 7],
+                                                                [-2, 2, 5, 10]],
+                         drum="madal", strike="bowl2.wav", layer="ghanta.wav", flute=True)
 
 
 def _rng(seed):

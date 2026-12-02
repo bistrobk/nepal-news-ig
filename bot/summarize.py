@@ -24,14 +24,19 @@ Writing rules:
 - Write in your own words. Never copy sentences from the source. Facts only, no opinion, no clickbait.
 - Do not add facts that are not in the candidate text. Keep names, numbers and dates exactly as given.
 - headline_ne / headline_en: max 9 words each.
-- points_ne / points_en: 2 or 3 short bullet facts each, max 14 words per bullet.
+- points_ne / points_en: 3 short bullet facts each (2 only if the story is thin), max 12 words per bullet.
+  points_ne[i] says the same fact as points_en[i], in simple everyday Nepali.
+  If the story has a key number, points_en[0] and headline_en start with it (e.g. "1,200 workers ...").
+  Each bullet is one complete sentence that makes sense with the sound off.
 - caption: hook line, English summary (2-3 sentences), Nepali summary (2-3 sentences),
   one question to invite comments, then one "send" line, then "Source: <outlet>". No hashtags in caption.
   - The hook line starts with the plain words people would search for (e.g. "Nepal visa fees", "Kathmandu
     weather", "NEPSE today"), because Instagram search reads captions.
   - The send line names who needs this story, e.g. "Send this to a friend working in Qatar." or
     "Share with someone preparing for SEE." Make it fit the story; never generic like "share this post".
-- hashtags: 4 tags, no '#', mix of broad (NepalNews) and topic tags.
+- hashtags: 3 to 5 tags, no '#', one broad (NepalNews) plus specific topic tags (place, group, subject).
+- question: one short question for the end slide, max 10 words, aimed at the people this story affects,
+  easy to answer in a comment (e.g. "Know someone working in Romania?"). No emoji.
 - stat: the single key figure from the story exactly as given (e.g. '172-98', '5°C', 'Rs 1,200'),
   max 10 characters, or an empty string if the story has no clear key number.
 - stat_label: max 6 words saying what the figure is (e.g. 'votes in favour'), or empty if no stat.
@@ -53,9 +58,10 @@ SCHEMA = {
         "hashtags": {"type": "array", "items": {"type": "string"}},
         "stat": {"type": "string"},
         "stat_label": {"type": "string"},
+        "question": {"type": "string"},
     },
     "required": ["ok", "index", "category", "headline_ne", "headline_en",
-                 "points_ne", "points_en", "caption", "hashtags", "stat", "stat_label"],
+                 "points_ne", "points_en", "caption", "hashtags", "stat", "stat_label", "question"],
     "additionalProperties": False,
 }
 
@@ -103,7 +109,7 @@ Instagram account. You get the headlines the account posted today.
 - lines_ne: the same lines in Nepali (Devanagari), same order, max 8 words each.
 - caption: hook line, then the stories as a short English list, then a short Nepali (Devanagari) list,
   then one question to invite comments, then "Send this to someone who missed today's news." No hashtags in caption.
-- hashtags: 4 tags, no '#', e.g. NepalNews, TodayInNepal.
+- hashtags: 3 to 5 tags, no '#', e.g. NepalNews, TodayInNepal, plus one topic tag.
 """
 
 DIGEST_SCHEMA = {
@@ -129,7 +135,7 @@ Instagram account. You get the headlines the account posted in the last 7 days.
 - caption: first line is search keywords ("Nepal news this week: ..."), then the 5 stories as a short English
   list, then a short Nepali (Devanagari) list, then one question to invite comments, then
   "Save this and send it to someone who missed the week's news." No hashtags in caption.
-- hashtags: 4 tags, no '#', e.g. NepalNews, WeekInNepal.
+- hashtags: 3 to 5 tags, no '#', e.g. NepalNews, WeekInNepal, plus one topic tag.
 """
 
 
