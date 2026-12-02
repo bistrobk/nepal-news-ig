@@ -1,5 +1,6 @@
 """Ask Claude to pick the best new story and write a bilingual post for it."""
 import json
+from datetime import datetime
 
 import anthropic
 
@@ -12,6 +13,10 @@ Pick ONE story from the candidates:
 - Prefer stories that matter most to many Nepalis: national politics, economy, prices, remittance, jobs abroad,
   foreign employment rules, visas, weather and disasters warnings, health, education, sport, big achievements.
 - Do NOT pick a story that repeats a recently posted one (same event), even from another outlet.
+- Keep the day varied: avoid a category that already has 2 posts today (see "Posted today") unless the
+  story is clearly the biggest news of the day.
+- Skip routine low-value items: daily forex/gold/fuel rate tables, share-market close with no big move,
+  ceremonies, greetings, meetings with no decision, and press releases with no news in them.
 - Skip graphic violence, suicide details, sexual crimes, content about minors as victims, unverified rumours,
   and anything one-sided or defamatory about a private person. If every candidate is like that, set ok=false.
 
@@ -61,7 +66,12 @@ def write_post(stories, posted):
         f"[{i}] {s['source']} ({s['age_h']} h ago)\nTitle: {s['title']}\nText: {s['summary']}"
         for i, s in enumerate(stories)
     )
-    prompt = (f"Recently posted (do not repeat):\n- " + "\n- ".join(recent or ["(none)"])
+    day = datetime.now(config.NPT).date()
+    today = [p.get("category", "?") for p in posted if p.get("type") != "digest"
+             and datetime.fromisoformat(p["time"]).astimezone(config.NPT).date() == day]
+    counts = ", ".join(f"{c} {today.count(c)}" for c in sorted(set(today))) or "(none)"
+    prompt = (f"Posted today by category: {counts}\n\n"
+              f"Recently posted (do not repeat):\n- " + "\n- ".join(recent or ["(none)"])
               + f"\n\nCandidates:\n\n{cands}")
 
     client = anthropic.Anthropic()

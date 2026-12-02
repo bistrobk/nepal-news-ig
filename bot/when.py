@@ -16,7 +16,7 @@ from . import config
 
 FIRST_HOUR = 6          # first post at 06:00 Nepal time
 LAST_HOUR = 21          # last post in the 21:00 hour; nothing from 22:00
-REEL_HOURS = {8, 18, 21}
+REEL_HOURS = {8, 18, 20}     # not 21: the digest takes the last (21:xx) tick
 CARD_HOURS = {7, 10, 13, 16}   # ~4 cards + 3 reels + digest = ~8 posts a day
 CAROUSEL_DAY = 6               # Sunday: 'Week in Nepal' carousel
 CAROUSEL_HOURS = {10, 11, 12}  # first free run in this window (GitHub runs late)
