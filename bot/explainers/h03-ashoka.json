@@ -1,0 +1,76 @@
+{
+  "slug": "h03-ashoka",
+  "theme": "sparsha",
+  "look": "ashoka",
+  "mood": "pulse",
+  "era": "ashoka",
+  "captions": "clean",
+  "source": "Sources: Lumbini pillar inscription (Hultzsch, Inscriptions of Asoka, 1925) · UNESCO · Map: Gati (CC BY 4.0), Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 3,
+    "hook": "mid-scene",
+    "length": 45
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "The emperor's message in stone",
+      "say": "In two forty nine BC, an emperor walked into a garden in Nepal, and left a message in stone.",
+      "anim": "ashoka_title",
+      "lead": 1.0
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Ashoka,",
+        "Maurya emperor."
+      ],
+      "say": "Ashoka ruled the Maurya empire, from Pataliputra, across most of India. After a bloody war in Kalinga, he turned to the Buddha.",
+      "anim": "empire"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Twenty years",
+        "into his reign."
+      ],
+      "say": "Twenty years into his reign, he came to Lumbini himself.",
+      "anim": "journey"
+    },
+    {
+      "kind": "stat",
+      "big": "HIDA BUDHE JATE",
+      "sub": "here the Buddha was born",
+      "say": "He set up a stone pillar, carved in Brahmi. Hida budhe jate sakyamuni. Here the Buddha was born.",
+      "anim": "inscription"
+    },
+    {
+      "kind": "stat",
+      "big": "1/8",
+      "sub": "Lumbini's tax share",
+      "say": "He made the village tax free. It paid only an eighth share.",
+      "anim": "tax"
+    },
+    {
+      "kind": "stat",
+      "big": "1896",
+      "sub": "the pillar is dug up",
+      "say": "In eighteen ninety six, Khadga Shumsher Rana and Alois Fuhrer dug it up.",
+      "anim": "found"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "The oldest written proof:",
+        "Lumbini, Nepal."
+      ],
+      "say": "It is the oldest written record of the Buddha's birthplace. Lumbini, Nepal.",
+      "anim": "answer"
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: the Kirat kings. Follow for more."
+    }
+  ]
+}

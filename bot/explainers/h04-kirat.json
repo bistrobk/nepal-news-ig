@@ -1,0 +1,96 @@
+{
+  "slug": "h04-kirat",
+  "theme": "sparsha",
+  "look": "kirat",
+  "mood": "pulse",
+  "era": "kirat",
+  "captions": "clean",
+  "source": "Sources: Gopalaraja Vamshavali (14th c.; ed. Vajracharya and Malla, 1985) · Map: Gati (CC BY 4.0), Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 4,
+    "hook": "question",
+    "length": 75
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Who were the Kirat kings?",
+      "say": "Who ruled the Kathmandu valley, before any king wrote on stone? The old chronicles give one answer. The Kirat kings.",
+      "anim": "kirat_title",
+      "lead": 1.0
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "The chronicles,",
+        "written much later."
+      ],
+      "say": "Our main source is the Gopalaraja Vamshavali. It was written in the fourteenth century, long after these kings lived.",
+      "anim": "chronicle"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Herder kings first,",
+        "then the Kirats."
+      ],
+      "say": "It says herder kings ruled the valley first, cowherds, then buffalo herders. Then the Kirats took over.",
+      "anim": "valley"
+    },
+    {
+      "kind": "stat",
+      "big": "about 30",
+      "sub": "kings in the lists",
+      "say": "Legend says the first Kirat king was Yalambar. After him, the lists name about thirty kings. But the lists do not agree, and they give no dates.",
+      "anim": "kinglist"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "No Kirat inscription",
+        "has been found."
+      ],
+      "say": "No Kirat inscription has been found. So no one can say exactly when they ruled.",
+      "anim": "noproof"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Kiranti peoples,",
+        "eastern Nepal."
+      ],
+      "say": "But the Kirats are not only a legend. Kiranti peoples live in the eastern hills of Nepal today. Rai, Limbu, Yakkha and Sunuwar.",
+      "anim": "east"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "The Mundhum,",
+        "kept by memory."
+      ],
+      "say": "They keep their own oral scripture, the Mundhum, passed on by memory.",
+      "anim": "mundhum"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Then the Licchavis."
+      ],
+      "say": "In the valley, the Licchavis came next. Under them, kings began to carve dated stones.",
+      "anim": "licchavi"
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "The Kirat kings."
+      ],
+      "say": "So who ruled before them? The Kirat kings, as the chronicles remember them.",
+      "anim": "answer"
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: Manadeva's inscription. Follow for more."
+    }
+  ]
+}
