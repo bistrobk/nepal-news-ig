@@ -361,7 +361,7 @@ class MotionExplainer(Explainer):
             lh, pad = 54, 18
             wmax = max(d.textlength(" ".join(r), font=f) for r in rows)
             hgt = lh * len(rows) + 2 * pad
-            cy = 1610
+            cy = 1490
             q = ease(p01(t, a, 0.1))
             lay = Image.new("RGBA", (W, hgt), (0, 0, 0, 0))
             ld = ImageDraw.Draw(lay)
@@ -380,7 +380,7 @@ class MotionExplainer(Explainer):
 
     def chrome(self, img, t):
         self.shirorekha(img, t)
-        img.alpha_composite(self.wm_small, ((W - self.wm_small.width) // 2, 186))
+        img.alpha_composite(self.wm_small, ((W - self.wm_small.width) // 2, 230))
 
     # ---------- shot list ----------
     def _build_shots(self):
@@ -418,8 +418,12 @@ class MotionExplainer(Explainer):
             T[k] = w(6, word)
         T["end"] = T["it6"] + 0.45
         self.T = T
+        ch1 = lambda img, t, t0: self.s_chapter(img, t, t0, "01", ["Lost and", "found"])
+        ch2 = lambda img, t, t0: self.s_chapter(img, t, t0, "02", ["The dig,", "2013"], hi=("2013",),
+                                                sub="ARCHAEOLOGISTS · 2013", sub_t=T["arch"])
         S = [
             (0.0, self.s_hook),
+            (0.85, self.s_hook2),
             (T["how"], self.s_title),
             (T["two"], self.s_stat2500),
             (T["years"], self.s_wide_map),
@@ -429,29 +433,29 @@ class MotionExplainer(Explainer):
             (T["stopped"], self.s_lumbini),
             (T["tree"], self.s_tree),
             (T["sidd"], self.s_name),
-            (self.scenes[2][0], lambda img, t, t0: self.s_chapter(img, t, t0, "01", ["Lost and", "found"])),
+            (self.scenes[2][0], ch1),
             (T["then2"], self.s_lost),
             (T["under"], self.s_forest),
             (T["in"], self.s_1896),
             (T["stone"], self.s_soil),
             (T["carved"], self.s_inscription),
             (T["who"], self.s_who),
-            (T["then4"], lambda img, t, t0: self.s_chapter(img, t, t0, "02", ["The dig,", "2013"], hi=("2013",),
-                                                          sub="ARCHAEOLOGISTS · 2013", sub_t=T["arch"])),
-            (T["dug4"], self.s_temple),
+            (T["then4"], ch2),
+            (T["arch"], self.s_digmap),
+            (T["temple"], self.s_temple),
             (T["post"], self.s_plan),
             (T["open"], self.s_plan2),
             (T["they2"], self.s_chart),
             (T["some"], self.s_chart2),
             (T["so"], self.s_answer),
             (T["lumbini5"], self.s_nepal),
-            (T["became"], self.s_unesco),
+            (T["became"], self.s_stamp1997),
             (T["nextt"], self.s_next),
             (T["end"], self.s_endcard),
         ]
         self.shots = S
-        self.no_caps = {self.shots[10][1], self.shots[17][1], self.s_endcard}
-        self.big = [self.shots[10][0], self.shots[17][0], T["end"]]  # chapter cards + end card get the big hit
+        self.no_caps = {ch1, ch2, self.s_endcard}
+        self.big = [t0 for t0, fn in S if fn in (ch1, ch2)] + [T["end"]]  # chapter cards + end card get the big hit
 
     # ---------- frame ----------
     def frame(self, i):
@@ -483,6 +487,21 @@ class MotionExplainer(Explainer):
         d = ImageDraw.Draw(img)
         self.decode(img, (90, 1380), "EP 2 · LUMBINI", t, 0.35, self.mono[44], self.BG, track=6)
         self.decode(img, (90, 1440), "HISTORY OF NEPAL", t, 0.55, self.mono[30], self.DARK, track=6)
+
+    def s_hook2(self, img, t, t0):
+        """Second hook beat: colours flip, the ? tilts and grows."""
+        self.bg(img, t, t0, col=self.DARK)
+        s = 1.3 - 0.2 * ease_out_back(p01(t, t0, 5 / FPS))
+        s *= 1 + 0.05 * ease_in_out(p01(t, t0, 1.3))
+        lay = self.cache.get("qmark2")
+        if lay is None:
+            lay = Image.new("RGBA", (900, 1000), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).text((450, 500), "?", font=self.f(760, "Black"), fill=self.ACC, anchor="mm")
+            lay = lay.rotate(-14, resample=Image.BICUBIC)
+            self.cache["qmark2"] = lay
+        self.pop(img, lay, 560, 800, s)
+        self.decode(img, (90, 1380), "EP 2 · LUMBINI", t, 0.35, self.mono[44], self.INK, track=6)
+        self.decode(img, (90, 1440), "HISTORY OF NEPAL", t, 0.55, self.mono[30], self.ACC, track=6)
 
     def s_title(self, img, t, t0):
         self.bg(img, t, t0, 1)
@@ -803,7 +822,7 @@ class MotionExplainer(Explainer):
     def s_temple(self, img, t, t0):
         T = self.T
         self.bg(img, t, t0, 3)
-        cy = 640 + 360 * ease_in_out(p01(t, T["under4"], 0.8))
+        cy = 640 + 360 * ease_in_out(p01(t, t0 + 0.1, 0.7))
         cam = camera(1.0, 540, cy, 540, 860)
         d = ImageDraw.Draw(img)
         gy = cam(0, 860)[1]
@@ -830,7 +849,36 @@ class MotionExplainer(Explainer):
         a, b = cam(280, 1110), cam(800, 1250)
         dotted_line_draw(d, [a, (b[0], a[1]), b, (a[0], b[1]), a], p, self.ACC, width=4, dash=10, gap=8, arrow=0)
         tx, ty = cam(540, 400)
-        self.pill(img, tx, ty, "MAYA DEVI TEMPLE", t, T["maya4"], size=28)
+        self.pill(img, tx, ty, "MAYA DEVI TEMPLE", t, t0 - 9, size=28)
+        self.decode(img, (90, 470), "UNDER THE TEMPLE", t, t0 + 0.1, self.mono[28], self.MUTED, track=6)
+
+    def s_digmap(self, img, t, t0):
+        """Hero map: slam zoom from Nepal into Lumbini (overshoot), temple outline draws, push-in overshoot."""
+        T = self.T
+        L = (83.276, 27.469)
+        cam = self.cam_at(t, [(t0, 60, 84.1, 28.1), (t0 + 0.6, 3100, *L), (t0 + 0.85, 2400, *L),
+                              (T["maya4"], 2400, *L), (T["maya4"] + 0.3, 3300, *L), (T["maya4"] + 0.5, 3000, *L),
+                              (T["temple"], 3050, *L)], oy=860)
+        self.map(img, cam, lit=1.0, hi_col=(70, 150, 118))
+        d = ImageDraw.Draw(img)
+        lx, ly = cam(*U(*L))
+        self.spot(img, lx, ly, 230, ease(p01(t, T["dug4"], 0.3)))
+        d = ImageDraw.Draw(img)
+        for k in range(2):
+            u = p01(t, T["dug4"] + k * 0.25, 0.7)
+            if 0 < u < 1:
+                rr = 16 + 100 * ease(u)
+                d.ellipse([lx - rr, ly - rr, lx + rr, ly + rr], outline=self.ACC, width=4)
+        p = ease_in_out(p01(t, T["under4"], 0.35))
+        if p > 0:
+            w2, h2 = 170, 120
+            box = [(lx - w2, ly - h2), (lx + w2, ly - h2), (lx + w2, ly + h2), (lx - w2, ly + h2), (lx - w2, ly - h2)]
+            dotted_line_draw(d, box, p, self.ACC, width=5, dash=12, gap=9, arrow=0)
+        d.ellipse([lx - 12, ly - 12, lx + 12, ly + 12], fill=self.ACC, outline=self.INK, width=4)
+        if cam.scale < 400:
+            self.pill(img, lx, ly + 60, "LUMBINI", t, t0 - 9, size=28)
+        else:
+            self.pill(img, lx, ly + 185, "MAYA DEVI TEMPLE", t, T["maya4"] + 0.1, size=28)
         self.decode(img, (90, 470), "LUMBINI · 2013", t, t0 + 0.1, self.mono[28], self.MUTED, track=6)
 
     def _holes(self):
@@ -1018,35 +1066,38 @@ class MotionExplainer(Explainer):
             self.pill(img, x + 60, y - 70, "NEPAL", t, T["nepal5"] + 0.3, self.BG, self.INK, size=34)
             self.map_name(img, cam, "INDIA", 81.5, 25.4, t, T["nepal5"] + 0.6, 26)
 
-    def s_unesco(self, img, t, t0):
+    def s_stamp1997(self, img, t, t0):
+        """Same map as s_nepal, camera keeps drifting in; UNESCO pills, then a 1997 stamp slams on."""
         T = self.T
-        self.bg(img, t, t0, 1)
+        cam = self.cam_at(t, [(t0, 58, 84.1, 28.1), (T["nextt"], 74, 83.8, 27.95)], oy=900)
+        self.map(img, cam, lit=1.0, hi_col=(70, 150, 118))
         d = ImageDraw.Draw(img)
-        cx, cy, r = 540, 760, 220
-        ring = [(cx + r * np.cos(a), cy + r * np.sin(a)) for a in np.linspace(-np.pi / 2, 1.5 * np.pi, 120)]
-        dotted_line_draw(d, ring, ease_in_out(p01(t, t0, 0.6)), self.INK, width=6, dash=14, gap=12, arrow=0, offset=(t - t0) * 40)
-        s = ease_out_back(p01(t, t0 + 0.2, 0.3))
-        if s > 0:
-            lay = self.cache.get("badge")
+        lx, ly = self.at(cam, "lumbini")
+        d.ellipse([lx - 14, ly - 14, lx + 14, ly + 14], fill=self.ACC, outline=self.INK, width=4)
+        self.decode(img, (lx, ly + 54), "LUMBINI", t, t0 - 9, self.mono[26], self.INK, track=5, anchor="m")
+        x, y = self.at(cam, "nepal")
+        self.pill(img, x + 60, y - 70, "NEPAL", t, t0 - 9, self.BG, self.INK, size=34)
+        self.pill(img, lx, ly + 130, "UNESCO", t, T["unesco"], self.INK, self.ACC, size=34, seed=5)
+        self.pill(img, lx, ly + 200, "WORLD HERITAGE SITE", t, T["world"], size=28, seed=6)
+        # 1997 stamp: rotated, slams in with overshoot, then a ring pulse
+        u = p01(t, T["nineteen"], 0.3)
+        if u > 0:
+            lay = self.cache.get("stamp1997")
             if lay is None:
-                lay = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
-                self.icon(ImageDraw.Draw(lay), "temple", 150, 150, 110, self.INK)
-                self.cache["badge"] = lay
-            self.pop(img, lay, cx, cy, s)
-        self.typed(img, 540, 1090, ["UNESCO"], t, T["unesco"], self.f(96, "Bold"), cps=26, anchor="m", cursor=False)
-        self.decode(img, (540, 1160), "WORLD HERITAGE SITE", t, T["world"], self.mono[34], self.SEC, track=6, anchor="m", cps=30)
-        f = self.f(220, "ExtraBold")
-        s1997 = typewriter_decode("1997", t - T["nineteen"], cps=5, scramble=4, seed=9, glyphs="0123456789")
-        if s1997:
-            self.text(d, (540, 1420), s1997, f, self.ACC, anchor="m")
-        # keep it alive after the date lands: underline draws, then the badge rings once
-        u = ease_in_out(p01(t, T["nineteen"] + 0.95, 0.5))
-        if u:
-            d.line([(540 - 300 * u, 1470), (540 + 300 * u, 1470)], fill=self.ACC, width=6)
-        u = p01(t, T["nineteen"] + 1.4, 0.8)
-        if 0 < u < 1:
-            rr = r + 10 + 90 * ease(u)
-            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=self.SEC, width=max(1, int(6 * (1 - u))))
+                f = self.f(200, "ExtraBold")
+                lay = Image.new("RGBA", (640, 340), (0, 0, 0, 0))
+                ld = ImageDraw.Draw(lay)
+                ld.rounded_rectangle([20, 20, 620, 320], 26, outline=self.ACC, width=12)
+                ld.text((320, 172), "1997", font=f, fill=self.ACC, anchor="mm")
+                lay = lay.rotate(8, resample=Image.BICUBIC, expand=True)
+                self.cache["stamp1997"] = lay
+            s = 1.6 - 0.6 * ease_out_back(u)
+            sx, sy = 560, 590
+            self.pop(img, lay, sx, sy, s, a=clamp(u * 3))
+            v = p01(t, T["nineteen"] + 0.3, 0.7)
+            if 0 < v < 1:
+                rr = 200 + 160 * ease(v)
+                d.ellipse([sx - rr, sy - rr, sx + rr, sy + rr], outline=self.ACC, width=max(1, int(8 * (1 - v))))
 
     def s_next(self, img, t, t0):
         T = self.T
@@ -1086,10 +1137,14 @@ class MotionExplainer(Explainer):
         F = 170
         wm, _ = wordmark(F, frac=ease(p01(lt, 0.35, 0.5)), dot=ease_out_back(p01(lt, 0.8, 0.3)))
         card.alpha_composite(wm, ((W - wm.width) // 2, 640))
-        self.pill(card, 540, 1010, "FOLLOW " + self.handle.upper(), t, t0 + 0.9, self.INK, self.ACC, size=30, cps=40)
-        self.decode(card, (540, 1110), "NEXT: THE EMPEROR'S PILLAR", t, t0 + 1.1, self.mono[26], self.SEC, track=4, anchor="m", cps=40)
+        self.pill(card, 540, 1000, "FOLLOW FOR MORE", t, t0 + 0.6, self.INK, self.ACC, size=44, cps=60)
+        self.decode(card, (540, 1090), self.handle.upper(), t, t0 + 0.8, self.mono[30], self.INK, track=4, anchor="m", cps=60)
+        self.decode(card, (540, 1170), "NEXT: THE EMPEROR'S PILLAR", t, t0 + 1.0, self.mono[26], self.SEC, track=4, anchor="m", cps=40)
         src = self.s.get("source", "")
-        self.decode(card, (540, 1440), src, t, t0 + 1.2, self.mono[22], self.MUTED, track=1, anchor="m", cps=80)
+        parts = src.split(" · ")
+        half = (len(parts) + 1) // 2
+        for i, line in enumerate(l for l in (" · ".join(parts[:half]), " · ".join(parts[half:])) if l):
+            self.decode(card, (540, 1420 + 38 * i), line, t, t0 + 1.2, self.mono[22], self.MUTED, track=1, anchor="m", cps=80)
         self.shirorekha(card, t)
         if u >= 1:
             img.alpha_composite(card)

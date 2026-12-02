@@ -7,3 +7,4 @@ new_token.txt
 .venv-tts/
 voice/
 drafts/
+.Rhistory

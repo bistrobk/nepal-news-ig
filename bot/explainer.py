@@ -18,7 +18,7 @@ import re
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from bot import config, music, score
+from bot import config, era, music, score
 from bot.reel import clamp, ease, prog, rings_layer, sprite, fade
 from bot.render import font, wrap, spaced
 
@@ -186,6 +186,31 @@ def save_wav(path, x):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
+# voice: rumble cut, less mud, more presence, de-ess, even level.  music: ducked by the voice.
+VOICE_CHAIN = ("highpass=f=80,equalizer=f=250:t=q:w=1:g=-3,equalizer=f=3500:t=q:w=1.2:g=3,"
+               "deesser=i=0.4,acompressor=threshold=-18dB:ratio=3:attack=5:release=80:makeup=2")
+
+
+def mix_audio(voice_wav, music_wav, out_wav, end, music_gain=0.22):
+    """Voice chain + sidechain duck + two-pass loudnorm to -14 LUFS / -1.5 dBTP. Stereo 44.1k."""
+    graph = (f"[0:a]aformat=sample_rates={SR}:channel_layouts=stereo,{VOICE_CHAIN},asplit=2[v][key];"
+             f"[1:a]aformat=sample_rates={SR}:channel_layouts=stereo,volume={music_gain}[m];"
+             "[m][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[md];"
+             "[v][md]amix=inputs=2:normalize=0,atrim=0:" + f"{end:.3f}[mix]")
+    pre = Path(out_wav).with_name("premix.wav")
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(voice_wav), "-i", str(music_wav),
+                    "-filter_complex", graph, "-map", "[mix]", "-c:a", "pcm_s16le", str(pre)], check=True)
+    ln = "loudnorm=I=-14:TP=-1.5:LRA=11"
+    err = subprocess.run([FF, "-hide_banner", "-i", str(pre), "-af", ln + ":print_format=json", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = json.loads(err[err.rindex("{"):err.rindex("}") + 1])
+    ln += (f":measured_I={st['input_i']}:measured_TP={st['input_tp']}:measured_LRA={st['input_lra']}"
+           f":measured_thresh={st['input_thresh']}:offset={st['target_offset']}:linear=true")
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(pre), "-af", ln, "-ar", str(SR), "-ac", "2",
+                    "-c:a", "pcm_s16le", str(out_wav)], check=True)
+    return out_wav
+
+
 # ---------- timeline ----------
 
 def chunks(sentence, fnt, d, width=COLW - 80, max_lines=2):
@@ -214,6 +239,7 @@ def timeline(script, voice_dir, style="pop"):
     for i, sc in enumerate(script["scenes"]):
         start = t if i else 0.0
         t += 0.35
+        t += float(sc.get("lead", 0))  # optional silent pause before the voice (e.g. hold a title card)
         heard = []  # (word, time from scene start) for photo cues
         for c in by_scene.get(i, []):
             dur = len(audio[c["file"]]) / SR
@@ -2016,23 +2042,18 @@ def make(script_path, preview=True):
             from bot.motion import MotionExplainer as cls
         r = cls(script, scenes, caps, end, spoken)
         mood = script.get("mood", "calm")
-        if mood == "story":
+        cuts = [t for t, _ in getattr(r, "shots", [])[1:]] or [a for a, _ in scenes[1:]]
+        if script.get("era"):  # era-matched score: real bowl/ghanta/bansuri + synth, stereo 44.1k
+            era.make(mw, end, script["era"], cuts, getattr(r, "big", []))
+        elif mood == "story":
             score.make(mw, end, [a for a, _ in scenes])
         elif mood == "pulse":  # hits on every shot cut, big hits on chapter cards
-            music.make(mw, end, mood, [t for t, _ in getattr(r, "shots", [])[1:]] or [a for a, _ in scenes[1:]],
-                       getattr(r, "big", []))
+            music.make(mw, end, mood, cuts, getattr(r, "big", []))
         else:
             music.make(mw, end, mood)
-        m = load_mono(mw)[:n]
-        # duck music under the voice
-        env = np.convolve(np.abs(voice), np.ones(SR // 10) / (SR // 10), "same")
-        duck = np.where(env > 0.02, 0.13, 0.30)
-        duck = np.convolve(duck, np.ones(SR // 5) / (SR // 5), "same")
-        mix = voice.copy()
-        mix[:len(m)] += m * duck[:len(m)]
-        mix *= 0.95 / (np.abs(mix).max() or 1)
-        aw = Path(tmp) / "mix.wav"
-        save_wav(aw, mix[:int(end * SR)])
+        vw = Path(tmp) / "voice.wav"
+        save_wav(vw, voice[:int(end * SR)])
+        aw = mix_audio(vw, mw, Path(tmp) / "mix.wav", end, script.get("music_gain", 0.22))
 
         out = out_dir / f"{slug}.mp4"
         cmd = [FF, "-y", "-loglevel", "error",

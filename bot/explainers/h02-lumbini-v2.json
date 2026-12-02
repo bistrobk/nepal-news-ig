@@ -3,6 +3,7 @@
   "theme": "sparsha",
   "look": "motion",
   "mood": "pulse",
+  "era": "buddha",
   "captions": "clean",
   "source": "Sources: Coningham et al., Antiquity 87 (2013) · UNESCO · Map: Gati (CC BY 4.0), Nepal official map 2020",
   "charts": "",
@@ -16,7 +17,8 @@
       "kind": "title",
       "head": "How do we know the Buddha was born in Nepal?",
       "say": "How do we know where the Buddha was born, two and a half thousand years ago?",
-      "anim": "lumbini_title"
+      "anim": "lumbini_title",
+      "lead": 1.0
     },
     {
       "kind": "text",
@@ -61,7 +63,7 @@
     },
     {
       "kind": "outro",
-      "say": "Next time: the emperor who left that pillar, and what he wrote on it."
+      "say": "Next time: the emperor who left that pillar, and what he wrote on it. Follow for more."
     }
   ]
 }
