@@ -68,14 +68,19 @@ def prepare(reel=False, save=True):
             if not done:   # no photo: the tall poster (no arrow glyph, the mono font has none)
                 poster(story, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                        label=f"No. {len(posted) + 1:03d} · {post['category']}",
-                       corner="NEW REEL", size=(1080, 1920), palette=theme)
+                       corner="NEW REEL" if (post.get("stat") or "").strip() else "NEW POST",
+                       size=(1080, 1920), palette=theme)
             post["story_image"] = story.name
     else:
         render.card(post, img, theme, photo if os.environ.get("CARD_PHOTOS", "1") == "1" else None)
     post["theme"] = theme
     post["image"] = img.name
-    # every post goes out as a Reel: headline slide, key-point slides, then the poster
-    audio_reel(post, img, stamp, tall=config.MEDIA / f"{stamp}-reel.jpg", photo=photo)
+    # a Reel needs something to look at: the story photo or a big stat. Without either, a text-only
+    # reel does badly, so the post goes out as the feed card instead.
+    if (photo and photo.exists()) or (post.get("stat") or "").strip():
+        audio_reel(post, img, stamp, tall=config.MEDIA / f"{stamp}-reel.jpg", photo=photo)
+    else:
+        print("No photo or stat: posting as a feed card, not a text-only reel")
     print(f"Prepared: {post['headline_en']} ({post['story']['source']})")
     if save:
         config.STATE.mkdir(exist_ok=True)
@@ -95,11 +100,11 @@ def digest(save=True):
         print("Summary already posted today")
         return None
     entries = [p for p in todays if p.get("type") != "digest"]
-    if len(entries) < 3:
+    if len(entries) < 2:
         print(f"Only {len(entries)} posts today, no summary")
         return None
     out = write_digest(entries)
-    if not out or len(out["items"]) < 3:
+    if not out or len(out["items"]) < 2:
         print("No summary this run")
         return None
     config.MEDIA.mkdir(exist_ok=True)

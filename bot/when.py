@@ -16,8 +16,9 @@ from . import config
 
 FIRST_HOUR = 6          # first post at 06:00 Nepal time
 LAST_HOUR = 21          # last post in the 21:00 hour; nothing from 22:00
-REEL_HOURS = {8, 18, 20}     # not 21: the digest takes the last (21:xx) tick
-CARD_HOURS = {7, 10, 13, 16}   # ~4 cards + 3 reels + digest = ~8 posts a day
+REEL_HOURS = {8, 18}     # morning reel, evening reel
+CARD_HOURS = {13}        # lunch card: 2 reels + 1 card + digest = 3-4 posts a day
+# Fewer, better posts: routine stories go only into the 21:00 digest.
 CAROUSEL_DAY = 6               # Sunday: 'Week in Nepal' carousel
 CAROUSEL_HOURS = {10, 11, 12}  # first free run in this window (GitHub runs late)
 DIGEST_FROM = (20, 30)  # 'Today in Nepal' from 20:30 until LAST_HOUR ends
@@ -37,7 +38,7 @@ def decide(now=None, posted=None):
             return "skip", f"last post was at {last:%H:%M}"
     today = [(t, kind) for t, kind in times if t.date() == now.date()]
     if (now.hour, now.minute) >= DIGEST_FROM and not any(k == "digest" for _, k in today):
-        if sum(k != "digest" for _, k in today) >= 3:
+        if sum(k != "digest" for _, k in today) >= 2:
             return "digest", "evening summary not posted yet"
     if now.weekday() == CAROUSEL_DAY and now.hour in CAROUSEL_HOURS \
             and not any(k == "carousel" for _, k in today):
