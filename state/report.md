@@ -1,51 +1,61 @@
 # Weekly growth scorecard
 
-Generated 2026-12-01 (Nepal time)
+Generated 2026-12-03 (Nepal time)
 
 | Measure | This week | Target |
 |---|---|---|
-| Followers | 9 | +5% a week |
-| Account reach | 0 | rising |
-| Profile views | 0 | rising |
+| Followers | 9 (+0) | +5% a week |
+| Account reach | 0 (+0) | rising |
+| Profile views | 0 (+0) | rising |
 | Shares per 100 reach | - | 1%+ |
 | Saves per 100 reach | - | 1%+ |
 | Likes per 100 reach | - | 3%+ |
-| Avg Reel watch time | 0s | 5s+ |
+| Avg Reel watch time | 0s (+0) | 5s+ |
 | Posts | 70 | |
 
 > Reach is 0 for every post: insights could not be read. Check the token has `instagram_manage_insights` and see the workflow log for the API error.
 
 ## Top 5 posts (shares, saves, reach)
 
-- Court allows 4-day custody for ex-chief secretary Aryal: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgaNfBmyoSs/)
-- Kathmandu was once the bottom of a lake 🌊🇳🇵: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgaELO7hYXP/)
-- Nepal Oil Corporation raises daily LPG loading to 200: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgZ_wH_AQ0W/)
-- Doctors' OPD consultation fees adjusted, new rates out: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgZ47I4NCnn/)
-- NEPSE gains 11.87 points on banking rally: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgZsqvWufmu/)
+- 3 arrested for foreign job fraud, one took Rs 2,00,000: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgenFv2OGUy/)
+- 8 teams meet in Kathmandu for World Cup Qualifier Play-off: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgeEvYJBYIv/)
+- Why Nepali workers struggle in Romania: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgdgZTKvqMI/)
+- Today in Nepal: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dgc5V3YTHZ8/)
+- Nepal, Saudi to cooperate on migrant worker issues: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgckovCuJPn/)
 
 ## By category
 
 | Category | Posts | Avg reach | Shares/100 reach |
 |---|---|---|---|
-| Politics | 11 | 0 | - |
+| Diaspora | 9 | 0 | - |
+| Sport | 6 | 0 | - |
+| Digest | 5 | 0 | - |
+| Society | 3 | 0 | - |
+| Economy | 23 | 0 | - |
+| Politics | 9 | 0 | - |
 | Explainer | 3 | 0 | - |
-| Economy | 26 | 0 | - |
 | Health | 4 | 0 | - |
 | Tech | 1 | 0 | - |
-| Digest | 4 | 0 | - |
-| Society | 3 | 0 | - |
-| Diaspora | 5 | 0 | - |
-| Education | 3 | 0 | - |
+| Education | 2 | 0 | - |
 | Business | 1 | 0 | - |
-| Sport | 4 | 0 | - |
 | World | 3 | 0 | - |
 | Weather | 1 | 0 | - |
-| ? | 1 | 0 | - |
 
 ## All posts
 
 | Date | Type | Category | Reach | Views | Likes | Saves | Shares | Watch s | Headline |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | REELS | Diaspora | 0 |  | 0 |  |  |  | 3 arrested for foreign job fraud, one took Rs 2,00,000 |
+| 2026-12-03 | REELS | Sport | 0 |  | 4 |  |  |  | 8 teams meet in Kathmandu for World Cup Qualifier Play-off |
+| 2026-12-02 | REELS | Diaspora | 0 |  | 2 |  |  |  | Why Nepali workers struggle in Romania |
+| 2026-12-02 | REELS | Digest | 0 |  | 1 |  |  |  | Today in Nepal |
+| 2026-12-02 | REELS | Diaspora | 0 |  | 1 |  |  |  | Nepal, Saudi to cooperate on migrant worker issues |
+| 2026-12-02 | REELS | Diaspora | 0 |  | 0 |  |  |  | UAE jobs: workers face extra Rs 28,000 burden |
+| 2026-12-02 | REELS | Society | 0 |  | 3 |  |  |  | Kathmandu Valley Vision 2040 formally launched |
+| 2026-12-02 | REELS | Diaspora | 0 |  | 0 |  |  |  | CIB finds Malaysian envoy links in biomedical fee probe |
+| 2026-12-02 | REELS | Economy | 0 |  | 0 |  |  |  | Arghakhanchi paddy output falls about 20 percent |
+| 2026-12-02 | REELS | Sport | 0 |  | 1 |  |  |  | PM Shah opens 10th National Games in Surkhet |
+| 2026-12-01 | REELS | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
 | 2026-12-01 | REELS | Politics | 0 |  | 0 |  |  |  | Court allows 4-day custody for ex-chief secretary Aryal |
 | 2026-12-01 | REELS | Explainer | 0 |  | 0 |  |  |  | Kathmandu was once the bottom of a lake 🌊🇳🇵 |
 | 2026-12-01 | REELS | Economy | 0 |  | 0 |  |  |  | Nepal Oil Corporation raises daily LPG loading to 200 |
@@ -105,16 +115,3 @@ Generated 2026-12-01 (Nepal time)
 | 2026-11-28 | FEED | Economy | 0 |  | 1 |  |  |  | 4% of Nepal's Listed Shares Still Outside Demat |
 | 2026-11-28 | FEED | Diaspora | 0 |  | 1 |  |  |  | Australia tightens tourist visa rules, no extensions |
 | 2026-11-27 | FEED | Economy | 0 |  | 1 |  |  |  | Study committee formed to curb price rises |
-| 2026-11-27 | FEED | Economy | 0 |  | 1 |  |  |  | Exporters can get up to Rs 8 million incentive |
-| 2026-11-27 | FEED | Economy | 0 |  | 1 |  |  |  | Rastra Bank to withdraw Rs 40 billion excess liquidity |
-| 2026-11-27 | REELS | Economy | 0 |  | 1 |  |  |  | Gold price rises by Rs 3,300 per tola |
-| 2026-11-26 | REELS | Politics | 0 |  | 0 |  |  |  | 13 Ordinances in Eight Months, Three Pending |
-| 2026-11-26 | FEED | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
-| 2026-11-26 | FEED | Politics | 0 |  | 0 |  |  |  | Missing Malaysia fraud case file found, handed to CIB |
-| 2026-11-26 | FEED | Education | 0 |  | 0 |  |  |  | UK student visa refusal rate highest in a decade |
-| 2026-11-26 | REELS | Diaspora | 0 |  | 0 |  |  |  | One Nepali killed, three injured in Saudi attack |
-| 2026-11-26 | FEED | Economy | 0 |  | 0 |  |  |  | Government to run special operation on manpower agencies |
-| 2026-11-26 | FEED | Society | 0 |  | 0 |  |  |  | Panel Recommends Declaring 3,915 Missing in Flood Dead |
-| 2026-11-26 | FEED | ? | 0 |  | 0 |  |  |  | Today in Nepal: three stories you should know.
-
--  |
