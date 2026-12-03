@@ -62,5 +62,3 @@ app's Administrator. So the problem is the saved token: it was made without that
 
 Note: the bot calls `graph.facebook.com`, so the permission is `instagram_manage_insights`.
 `instagram_business_manage_insights` belongs to the other API, Instagram Login, and does not help here.
-
-EAAOMN3hTtPoBTNwJaL48LMY1c0rxX4FgRqg8rpsrFRtLTahtFaKhgZCqnSL5HHdJRAS0rLmmf75ox3nqKlUwlG1dF03Sedeem4qu1yK3Fnuo99r3qtYTQOp3IqrTANdHMsxP9YpZCtUkHTl1ZBuhfcYQdPs3ZC3q0NEhoobZC4WJrItnsTM97TeMhBMm09WKItT08
