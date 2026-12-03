@@ -9,6 +9,10 @@ If `IG_INSIGHTS_TOKEN` is empty, the bot falls back to `IG_ACCESS_TOKEN`.
 That means the token was made without `instagram_manage_insights`, or the app has not added that
 permission yet. Do Part A first, then Part B.
 
+**Checked 3 Dec 2026:** Part A is already done. In the Instagram use case, `instagram_manage_insights`,
+`instagram_basic`, `pages_show_list` and `pages_read_engagement` all show **Ready for testing**, and you are the
+app's Administrator. So the problem is the saved token: it was made without that scope. Start at Part B.
+
 ## Part A: make sure the app has the permission (2 minutes)
 
 1. Open https://developers.facebook.com/apps/ and click **Sparsha Bot**.
@@ -58,3 +62,5 @@ permission yet. Do Part A first, then Part B.
 
 Note: the bot calls `graph.facebook.com`, so the permission is `instagram_manage_insights`.
 `instagram_business_manage_insights` belongs to the other API, Instagram Login, and does not help here.
+
+EAAOMN3hTtPoBTNwJaL48LMY1c0rxX4FgRqg8rpsrFRtLTahtFaKhgZCqnSL5HHdJRAS0rLmmf75ox3nqKlUwlG1dF03Sedeem4qu1yK3Fnuo99r3qtYTQOp3IqrTANdHMsxP9YpZCtUkHTl1ZBuhfcYQdPs3ZC3q0NEhoobZC4WJrItnsTM97TeMhBMm09WKItT08
