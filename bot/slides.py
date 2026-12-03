@@ -242,9 +242,14 @@ def make(post, stamp, photo=None, tall=None):
     if photo:
         try:
             out.append(hook(f"{base}0.jpg", photo, post["headline_en"], cat, pal, style, stat, body))
+            if post.get("arm_hook"):
+                post["arm_hook"] = style        # record the arm actually shown
         except Exception as e:
             print(f"Hook slide skipped: {e}")
             photo = None
+    if not out and post.get("arm_hook"):       # no photo hook: no arm was shown
+        post.pop("arm_hook")
+        post.pop("experiment", None)
     if not out:   # no photo: the headline opens on a plain title slide
         if tall and not post.get("stat"):
             out.append(tall)   # the poster is already the headline in big type

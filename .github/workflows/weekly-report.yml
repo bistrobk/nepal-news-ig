@@ -34,11 +34,16 @@ jobs:
       - name: Build report
         run: python -m bot.main report
 
+      - name: Score posts at 72 h (experiment arms)
+        continue-on-error: true   # a scoring problem never blocks the report
+        run: python -m bot.main score
+
       - name: Save report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/report.md state/growth.json
+          for f in state/arm_scores.json state/insights72.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -q -m "report: $(TZ=Asia/Kathmandu date +%Y-%m-%d)"
           git pull -q --rebase && git push -q

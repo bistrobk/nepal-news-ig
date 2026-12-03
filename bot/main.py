@@ -9,6 +9,7 @@ python -m bot.main publish            post what prepare made, record it in state
 python -m bot.main dry-run [--reel]   prepare only, nothing is saved to state
 python -m bot.main cleanup            delete media files older than KEEP_MEDIA_DAYS
 python -m bot.main report             write state/report.md from Instagram insights
+python -m bot.main score              72 h scores per experiment arm -> state/arm_scores.json (bot/arms.py)
 """
 import json
 import os
@@ -126,6 +127,7 @@ def prepare(reel=False, save=True, voiceprep=False):
     # a Reel needs something to look at: the story photo or a big stat. Without either, a text-only
     # reel does badly, so the post goes out as the feed card instead.
     if (photo and photo.exists()) or (post.get("stat") or "").strip():
+        set_arm(post, posted, photo)
         audio_reel(post, img, stamp, tall=config.MEDIA / f"{stamp}-reel.jpg", photo=photo)
     else:
         print("No photo or stat: posting as a feed card, not a text-only reel")
@@ -219,6 +221,17 @@ def weekly(save=True):
     return post
 
 
+def set_arm(post, posted, photo):
+    """Live experiment (docs/reels-playbook.md, bot/arms.py): pick this reel's hook arm.
+    The 18:00 voice reel reuses the 17:00 post, so it keeps the arm chosen here."""
+    from . import arms
+    arm, mode = arms.pick(post, posted, photo if photo and photo.exists() else None)
+    if arm:
+        post[arms.LIVE["key"]] = arm
+        post["experiment"] = arms.LIVE["id"]
+    print(f"Experiment {arms.LIVE['id']}: {arms.LIVE['key']}={arm} ({mode})")
+
+
 def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
     """Turn a still post into a short Reel with music (mood from the headline). For poster
     posts `tall` is a 1080x1920 copy of the poster that fills the frame; the 4:5 card stays
@@ -252,6 +265,8 @@ def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
         print(f"Audio reel: {vid.name} ({mood})")
     except Exception as e:
         print(f"Audio reel failed, posting the image: {e}")
+        post.pop("arm_hook", None)   # no reel, no hook arm
+        post.pop("experiment", None)
 
 
 def publish():
@@ -285,11 +300,26 @@ def publish():
         "headline_ne": post.get("headline_ne", ""),
         "source": post["story"]["source"],
         "link": post["story"]["link"],
+        **{k: post[k] for k in ("experiment", "arm_hook", "arm_cta") if post.get(k)},
+        **video_secs(post),
         **other,
     })
     config.POSTED_FILE.write_text(json.dumps(posted[-600:], ensure_ascii=False, indent=1))
     config.PENDING_FILE.unlink()
     print(f"Published {media_id}")
+
+
+def video_secs(post):
+    """Reel length, so the scorer can turn avg watch time into watch %."""
+    if not post.get("video"):
+        return {}
+    try:
+        import imageio_ffmpeg
+        from .voiceover import _secs
+        return {"video_s": round(_secs(imageio_ffmpeg.get_ffmpeg_exe(), config.MEDIA / post["video"]), 2)}
+    except Exception as e:
+        print(f"video length unknown: {e}")
+        return {}
 
 
 YT_NEWS_PER_DAY = 4   # YouTube's free quota is ~6 uploads a day; leave room for explainers
@@ -426,5 +456,8 @@ if __name__ == "__main__":
         cleanup()
     elif cmd == "report":
         report()
+    elif cmd == "score":
+        from . import arms
+        arms.run()
     else:
         print(__doc__)

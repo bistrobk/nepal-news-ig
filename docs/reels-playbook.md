@@ -149,15 +149,32 @@ Order: E1 first (biggest lever per finding 6), then E2. E1 only applies to posts
 Bandit rules: round-robin arms until each has 8 scored posts (explore). Then 70% best mean score,
 30% split over the others. One experiment live at a time. Record arm per post.
 
-### Wiring still needed (not done here; main.py is being edited by another agent)
-1. In `prepare()`, set `post["arm_hook"]` (and later `arm_cta`) before `audio_reel()`, picking the
-   arm by round-robin over posts while in explore.
-2. Add `"arm_hook"` / `"arm_cta"` to the record written to `state/posted.json`, so the score job can
-   group by arm.
-3. Fix the insights token (`instagram_manage_insights`), then let the 72 h scorer run.
-4. Consider passing the 1080x1920 tall poster as the reel `cover_url` instead of the 4:5 card: a 4:5
-   cover on a 9:16 reel may be cropped at the sides in the Reels tab. The tall poster now keeps all
-   words inside the 3:4 grid slice.
+### E1 status: LIVE (wired 2026-12-03, exploring, no scores yet)
+- `bot/arms.py` holds the live experiment (`LIVE = E1, arm_hook, [headline, stat, impact]`) and the
+  bandit. `main.prepare()` calls `set_arm()` just before `audio_reel()`, for every post that becomes
+  a reel.
+- Explore: the arm with the fewest posts in `state/posted.json` (ties go headline, stat, impact) until
+  every arm has 8 *scored* posts. Then 70% best mean score, 30% the others (random order).
+- An arm the post can't show is skipped: `stat` needs a stat, `impact` needs a "For you" line. Arms
+  only change the photo hook slide, so a reel without a photo gets no arm (`arm_hook` unset, not
+  counted). `slides.make` writes back the arm actually shown; a failed hook or failed reel clears it.
+- The 18:00 voice reel reuses the 17:00 post, so it keeps the 17:00 arm.
+- `publish()` writes `experiment`, `arm_hook` and `video_s` (reel length) to `state/posted.json`.
+- Scorer: `python -m bot.main score` (runs in weekly-report.yml after the report,
+  continue-on-error). Reads posts 72 h to 30 days old not read yet, freezes their raw numbers in
+  `state/insights72.json`, rescores all vs the median of the same post type, writes
+  `state/arm_scores.json` (per-post scores and per-arm n/mean). `pick()` reads that file.
+  Retention = avg watch time / `video_s`. Cards and carousels have no watch time: their score uses
+  the other three parts, re-weighted to 100. A median of 0: a 0 value scores 1, anything above it 3.
+- Any insights error stops the run: nothing new is stored, status says `no permission` on #10.
+- Known limits: (1) the weekly run reads posts at 3-10 days old, not exactly 72 h; a daily score step
+  in post.yml would be truer (needs IG_INSIGHTS_TOKEN in that workflow). (2) The `stat` arm drops the
+  separate stat slide, so its reels run ~2 s shorter; watch % (not seconds) handles part of this.
+  (3) 18:00 reels also carry the voice; arms rotate across slots, so voice spreads over all arms.
+- `arm_cta` stays unset (baseline `comment`) until E1 is decided. Then set `LIVE` to E2.
+
+Still open: fix the insights token (`instagram_manage_insights`); consider the tall poster as the reel
+`cover_url` (a 4:5 cover may crop in the Reels tab).
 
 ## Changes log
 
@@ -168,6 +185,10 @@ Bandit rules: round-robin arms until each has 8 scored posts (explore). Then 70%
   "For you" on cards). Carousel cover redesigned (one big story + swipe cue), slide labels "01 of 05".
   Arm support added for E1 and E2 (inactive until main.py sets the keys). No scores yet.
 
+- 2026-12-03: E1 wired live: `bot/arms.py` (bandit + 72 h scorer), `set_arm()` in `main.prepare()`,
+  arm + reel length saved in `state/posted.json`, `score` step in weekly-report.yml. Tested on fake
+  posts in a sandbox (rotation, stat fallback, 17:00/18:00 voice path, #10 failure, 70/30 split).
+
 ## Results
 
-None yet: insights not readable (see top).
+None yet: insights not readable (see top). E1 is exploring (round-robin) from 2026-12-04.
