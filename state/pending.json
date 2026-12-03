@@ -1,0 +1,42 @@
+{
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: here is what mattered.\n\n1. 8 teams meet in Kathmandu for qualifier play-off\n2. Pay all three levels of tax online\n3. 3 arrested for foreign job fraud\n4. Why Nepali workers struggle in Romania\n\nआजको नेपाल:\n१. काठमाडौंमा विश्वकप छनोट प्ले-अफमा ८ टोली\n२. तीनै तहको कर एकै अनलाइन थाउँमा तिर्न सकिने\n३. वैदेशिक रोजगार ठगीमा ३ जना पक्राउ\n४. रोमानियामा नेपाली कामदारले किन झेल्छन् समस्या\n\nWhich story matters most to you today?\n\nSend this to someone who missed today's news.",
+ "hashtags": [
+  "NepalNews",
+  "TodayInNepal",
+  "Kathmandu",
+  "NepalSports"
+ ],
+ "items": [
+  [
+   "Sport",
+   "8 teams meet in Kathmandu for qualifier play-off",
+   "काठमाडौंमा विश्वकप छनोट प्ले-अफमा ८ टोली"
+  ],
+  [
+   "Business",
+   "Pay all three levels of tax online",
+   "तीनै तहको कर एकै अनलाइन थाउँमा तिर्न सकिने"
+  ],
+  [
+   "Diaspora",
+   "3 arrested for foreign job fraud",
+   "वैदेशिक रोजगार ठगीमा ३ जना पक्राउ"
+  ],
+  [
+   "Diaspora",
+   "Why Nepali workers struggle in Romania",
+   "रोमानियामा नेपाली कामदारले किन झेल्छन् समस्या"
+  ]
+ ],
+ "story": {
+  "source": "SPARSHA",
+  "link": ""
+ },
+ "theme": "navy",
+ "image": "20261203-2122.jpg",
+ "video": "20261203-2122.mp4",
+ "cover": "20261203-2122.jpg"
+}
