@@ -96,6 +96,8 @@ jobs:
             digest) python -m bot.main digest ;;
             carousel) python -m bot.main weekly ;;
             reel)   python -m bot.main prepare --reel ;;
+            # 17:00: make the 18:00 reel early; the Mac voice job pushes vo/<stamp>.wav for it
+            voiceprep) python -m bot.main prepare --reel --voiceprep ;;
             *)      python -m bot.main prepare ;;
           esac
 
@@ -103,13 +105,14 @@ jobs:
         if: steps.when.outputs.action != 'skip'
         run: |
           git add media state
+          git add vo 2>/dev/null || true
           if git diff --cached --quiet; then echo "Nothing to upload"; exit 0; fi
           git commit -q -m "media: $(TZ=Asia/Kathmandu date +%Y%m%d-%H%M)"
           git pull -q --rebase && git push -q
           sleep 20
 
       - name: Publish
-        if: steps.when.outputs.action != 'skip'
+        if: steps.when.outputs.action != 'skip' && steps.when.outputs.action != 'voiceprep'
         run: python -m bot.main publish
 
       - name: Clean old media
@@ -120,6 +123,7 @@ jobs:
         if: always() && steps.when.outputs.action != 'skip'
         run: |
           git add -A media state
+          git add -A vo 2>/dev/null || true
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -q -m "state: $(TZ=Asia/Kathmandu date +%Y%m%d-%H%M)"
           git pull -q --rebase && git push -q

@@ -35,7 +35,8 @@ Writing rules:
 - points_ne / points_en: 3 short bullet facts each (2 only if the story is thin), max 14 words per bullet.
   Every bullet is a full sentence that ends with . ? ! (English) or । (Nepali). Never stop mid-sentence.
   points_ne[i] says the same fact as points_en[i], in simple everyday Nepali.
-  If the story has a key number, points_en[0] and headline_en start with it (e.g. "1,200 workers ...").
+  If the story has a key number, points_en[0] starts with it (e.g. "1,200 workers ...").
+  headline_en must NOT repeat the stat figure: the big number already sits above it on the image.
   Each bullet is one complete sentence that makes sense with the sound off.
 - caption: hook line, English summary (2-3 sentences), Nepali summary (2-3 sentences),
   one question to invite comments, then one "send" line, then "Source: <outlet>". No hashtags in caption.
@@ -48,6 +49,10 @@ Writing rules:
   easy to answer in a comment (e.g. "Know someone working in Romania?"). No emoji.
 - stat: the single key figure from the story exactly as given (e.g. '172-98', '5°C', 'Rs 1,200'),
   max 10 characters, or an empty string if the story has no clear key number.
+- means_en: one line, max 14 words, starting "For you:" - the practical effect on an ordinary reader in
+  Nepal or abroad (cost, travel, exams, jobs, safety). Only effects the candidate text supports; if none,
+  say who is affected (e.g. "For you: matters if you fly via Tribhuvan this week.").
+- means_ne: the same line in simple Nepali, starting "तपाईंका लागि:".
 - stat_label: max 6 words saying what the figure is (e.g. 'votes in favour'), or empty if no stat.
 """
 
@@ -68,9 +73,12 @@ SCHEMA = {
         "stat": {"type": "string"},
         "stat_label": {"type": "string"},
         "question": {"type": "string"},
+        "means_en": {"type": "string"},
+        "means_ne": {"type": "string"},
     },
     "required": ["ok", "index", "category", "headline_ne", "headline_en",
-                 "points_ne", "points_en", "caption", "hashtags", "stat", "stat_label", "question"],
+                 "points_ne", "points_en", "caption", "hashtags", "stat", "stat_label", "question",
+                 "means_en", "means_ne"],
     "additionalProperties": False,
 }
 

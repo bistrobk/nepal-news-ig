@@ -12,6 +12,9 @@ from .render import NPT, font, wrap
 
 W, H = 1080, 1920
 PAD = 96
+RPAD = 150      # right margin: the Reels like/comment/share column sits over the right edge
+SAFE_TOP = 270  # top ~14%: status bar and Reels tabs
+SAFE_BOT = 1380  # bottom ~28%: caption, name and audio line; also the edge of the 3:4 grid crop
 INK, SOFT, DARK = (242, 237, 228), (185, 220, 203), (7, 23, 15)
 
 
@@ -43,18 +46,49 @@ def _footer(img, d, corner=""):
         d.text((W - PAD, fy), corner, font=mono(32), fill=SOFT, anchor="rm")
 
 
-def hook(path, photo, headline, label, palette):
-    """Full-bleed news photo, dark fade at the bottom, big headline on top of it."""
-    img = _bg(photo, [(0.0, 0), (0.35, 0), (0.62, 170), (1.0, 245)])
+def hook(path, photo, headline, label, palette, style="headline", stat="", impact=""):
+    """First frame of the Reel: news photo on top, the hook in the safe middle band.
+    style: "headline" (default), "stat" (big key number over the headline) or "impact"
+    (the "For you" line is the hook, headline under it). Words end above SAFE_BOT so the
+    Reels caption and the grid crop never hide them."""
+    img = _bg(photo, [(0.0, 40), (0.18, 0), (0.36, 150), (0.5, 225), (1.0, 245)])
     d = ImageDraw.Draw(img)
-    f, size, lines = _fit(d, headline, "ExtraBold", (112, 100, 90, 80, 72, 64, 58), W - 2 * PAD, 5)
+    hw = W - PAD - RPAD
+    acc = _accent(palette)
+    stat = (stat or "").strip() if style == "stat" else ""
+    lines2, f2, lh2 = [], None, 0
+    if style == "impact" and impact:
+        tag = f"For you · {label}"
+        f, size, lines = _fit(d, impact, "ExtraBold", (104, 96, 88, 80, 72, 64), hw, 5)
+        f2, _, lines2 = _fit(d, headline, "SemiBold", (46, 42, 38), hw, 3)
+        lh2 = int(f2.size * 1.25)
+    else:
+        tag = label
+        sizes = (96, 88, 80, 72, 64, 58) if stat else (112, 100, 90, 80, 72, 64, 58)
+        f, size, lines = _fit(d, headline, "ExtraBold", sizes, hw, 4 if stat else 5)
     lh = int(size * 1.08)
-    y = H - 260 - len(lines) * lh
-    tracked(d, (PAD, y - 70), label.upper(), mono(30), SOFT, 3)
-    d.rectangle([PAD, y - 22, PAD + 90, y - 14], fill=_accent(palette))
+    ssize = 0
+    if stat:
+        from .poster import stat_width, big_number
+        ssize = 300
+        while ssize > 120 and stat_width(d, stat, ssize) > hw:
+            ssize -= 10
+    block = (int(ssize * 0.92) + 30 if stat else 0) + len(lines) * lh + (30 + len(lines2) * lh2 if lines2 else 0)
+    y = max(SAFE_TOP + 420, SAFE_BOT - block)
+    tracked(d, (PAD, y - 70), tag.upper(), mono(32), SOFT, 3)
+    d.rectangle([PAD, y - 22, PAD + 90, y - 14], fill=acc)
+    if stat:
+        big_number(d, PAD - ssize * 0.04, y - ssize * 0.12, stat, ssize,
+                   dict(PALETTES["forest"], accent=acc))
+        y += int(ssize * 0.92) + 30
     for ln in lines:
         d.text((PAD, y), ln, font=f, fill=INK)
         y += lh
+    if lines2:
+        y += 30
+        for ln in lines2:
+            d.text((PAD, y), ln, font=f2, fill=SOFT)
+            y += lh2
     _footer(img, d)
     img.save(path, "JPEG", quality=90)
     return path
@@ -78,14 +112,14 @@ def point(path, photo, text_en, text_ne, label, progress, palette, corner=""):
     fg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     t = ImageDraw.Draw(fg)
     # progress bar
-    ly = 110
+    ly = SAFE_TOP
     d.line([PAD, ly, W - PAD, ly], fill=(70, 90, 80), width=4)
     px = PAD + (W - 2 * PAD) * max(0.0, min(1.0, progress))
     d.line([PAD, ly, px, ly], fill=_accent(palette), width=4)
     d.ellipse([px - 9, ly - 9, px + 9, ly + 9], fill=_accent(palette))
-    tracked(d, (PAD, ly + 110), label.upper(), mono(30), SOFT, 3)
+    tracked(d, (PAD, ly + 110), label.upper(), mono(32), SOFT, 3)
 
-    hw = W - 2 * PAD
+    hw = W - PAD - RPAD
     f, size, en = _fit(d, text_en, "ExtraBold", (104, 96, 88, 80, 72, 64, 58, 52), hw, 5)
     lh = int(size * 1.1)
     nf = font("NotoSansDevanagari.ttf", 54, "SemiBold")
@@ -95,7 +129,7 @@ def point(path, photo, text_en, text_ne, label, progress, palette, corner=""):
         ne = wrap(d, text_ne, nf, hw)
     nlh = int(nf.size * 1.55)
     block = len(en) * lh + (60 + len(ne) * nlh if ne else 0)
-    top, foot = ly + 200, H - 220
+    top, foot = ly + 200, SAFE_BOT
     y = max(top, top + (foot - top - block) // 2)
     for ln in en:
         t.text((PAD, y), ln, font=f, fill=INK)
@@ -111,8 +145,10 @@ def point(path, photo, text_en, text_ne, label, progress, palette, corner=""):
     return _layers(path, img, fg)
 
 
-def question(path, photo, text, palette):
-    """End card: a question that invites a comment, over the darkened photo (or a plain field)."""
+def question(path, photo, text, palette, cta="comment"):
+    """End card: a question that invites a reply, over the darkened photo (or a plain field).
+    cta: "comment" (default, arrow down to the comments) or "send" (asks for a DM share, the
+    signal Instagram says predicts reach best)."""
     if photo:
         img = _bg(photo, [(0.0, 205), (1.0, 240)])
     else:
@@ -120,24 +156,31 @@ def question(path, photo, text, palette):
     d = ImageDraw.Draw(img)
     fg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     t = ImageDraw.Draw(fg)
-    hw = W - 2 * PAD
+    acc = _accent(palette)
+    hw = W - PAD - RPAD
     f, size, lines = _fit(d, text, "ExtraBold", (112, 100, 90, 80, 72, 64, 58), hw, 5)
     lh = int(size * 1.1)
-    tag = "YOUR TURN"
     block = 90 + len(lines) * lh + 150
-    y = (H - block) // 2
-    tracked(d, (PAD, y), tag, mono(32), SOFT, 4)
-    d.rectangle([PAD, y + 52, PAD + 90, y + 60], fill=_accent(palette))
+    y = SAFE_TOP + max(0, (SAFE_BOT - SAFE_TOP - block) // 2)
+    tracked(d, (PAD, y), "YOUR TURN", mono(32), SOFT, 4)
+    d.rectangle([PAD, y + 52, PAD + 90, y + 60], fill=acc)
     y += 90
     for ln in lines:
         t.text((PAD, y), ln, font=f, fill=INK)
         y += lh
     cf = font("NotoSans.ttf", 50, "SemiBold")
-    msg = "Comment below"
-    t.text((PAD, y + 50), msg, font=cf, fill=_accent(palette))
-    ax, ay = PAD + d.textlength(msg, font=cf) + 40, y + 50 + 36   # arrow drawn (the font has no ↓)
-    t.rectangle([ax - 5, ay - 22, ax + 5, ay + 6], fill=_accent(palette))
-    t.polygon([(ax - 20, ay), (ax + 20, ay), (ax, ay + 24)], fill=_accent(palette))
+    if cta == "send":
+        msg = "Send this to someone it affects"
+        cf = _fit(d, msg, "SemiBold", (50, 46, 42), hw - 70, 1)[0]
+        t.text((PAD, y + 50), msg, font=cf, fill=acc)
+        ax, ay = PAD + d.textlength(msg, font=cf) + 30, y + 50 + 34   # drawn arrow right (no glyph)
+        t.polygon([(ax, ay - 20), (ax + 34, ay), (ax, ay + 20), (ax + 8, ay)], fill=acc)
+    else:
+        msg = "Comment below"
+        t.text((PAD, y + 50), msg, font=cf, fill=acc)
+        ax, ay = PAD + d.textlength(msg, font=cf) + 40, y + 50 + 36   # arrow drawn (the font has no ↓)
+        t.rectangle([ax - 5, ay - 22, ax + 5, ay + 6], fill=acc)
+        t.polygon([(ax - 20, ay), (ax + 20, ay), (ax, ay + 24)], fill=acc)
     _footer(img, d)
     return _layers(path, img, fg)
 
@@ -188,9 +231,17 @@ def make(post, stamp, photo=None, tall=None):
     out, base = [], config.MEDIA / f"{stamp}-s"
     tall = str(tall) if tall else None
     photo = str(photo) if photo and Path(photo).exists() else None
+    # experiment arms (docs/reels-playbook.md); unset = the baseline
+    stat = (post.get("stat") or "").strip()
+    means = (post.get("means_en") or "").strip()
+    body = means.split(":", 1)[1].strip() if means.lower().startswith("for you:") else means
+    body = body[:1].upper() + body[1:]
+    style = post.get("arm_hook") or "headline"
+    if (style == "stat" and not stat) or (style == "impact" and not body):
+        style = "headline"
     if photo:
         try:
-            out.append(hook(f"{base}0.jpg", photo, post["headline_en"], cat, pal))
+            out.append(hook(f"{base}0.jpg", photo, post["headline_en"], cat, pal, style, stat, body))
         except Exception as e:
             print(f"Hook slide skipped: {e}")
             photo = None
@@ -206,8 +257,18 @@ def make(post, stamp, photo=None, tall=None):
         en = [p for p in (post.get("points_en") or []) if p][:3]
         ne = list(post.get("points_ne") or [])
         pairs = [(e, ne[i] if i < len(ne) else "") for i, e in enumerate(en)]
-    if post.get("stat") and tall:
-        out.append(tall)   # the big number gets its own slide right after the hook
+    if stat and tall and post.get("type") == "digest":
+        out.append(tall)
+    elif stat and tall and not (photo and style == "stat"):
+        # the big number gets its own slide right after the hook; drawn again without the
+        # "For you" line, which has its own slide near the end
+        lab = f"No. {post['no']:03d} · {cat}" if post.get("no") else cat
+        try:
+            out.append(poster(f"{base}n.jpg", stat, post["headline_en"], post.get("headline_ne", ""),
+                              label=lab, corner=date, palette=pal))
+        except Exception as e:
+            print(f"Stat slide redraw failed, reel poster used: {e}")
+            out.append(tall)
     for i, (en_t, ne_t) in enumerate(pairs, 1):
         label, prog = f"{i}/{len(pairs)} · {cat}", i / (len(pairs) + 1)
         if photo:
@@ -218,8 +279,12 @@ def make(post, stamp, photo=None, tall=None):
                 print(f"Photo point slide failed, plain one used: {e}")
         out.append(poster(f"{base}{i}.jpg", "", en_t, ne_t, label=label, corner=date,
                           progress=prog, palette=pal))
+    if body and style != "impact" and post.get("type") != "digest":   # "For you": what it changes for the viewer
+        mne = (post.get("means_ne") or "").replace("तपाईंका लागि:", "").strip()
+        out.append(poster(f"{base}m.jpg", "", body, mne, label=f"For you · {cat}", corner=date,
+                          progress=len(pairs) / (len(pairs) + 1), palette=pal))
     if post.get("type") != "digest":   # the question card replaces the old headline repeat
-        out.append(question(f"{base}q.jpg", photo, _question_text(post), pal))
+        out.append(question(f"{base}q.jpg", photo, _question_text(post), pal, post.get("arm_cta") or "comment"))
     elif tall and tall not in out:
         out.append(tall)
     return [str(x) for x in out]

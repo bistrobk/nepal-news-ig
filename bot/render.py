@@ -125,7 +125,7 @@ def wordmark(d, x, y, F, ink, dot):
 
 def chip(d, x, y, label, t):
     """Category pill: dark pill, vermilion dot, letter-spaced label. Returns its width."""
-    cf = font("NotoSans.ttf", 22, "Bold")
+    cf = font("NotoSans.ttf", 24, "Bold")
     tw = sum(d.textlength(ch, font=cf) + 4 for ch in label) - 4
     w, h = int(tw + 76), 54
     d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=t["chip"])
@@ -151,8 +151,8 @@ def header(img, label, t):
 
 def footer(d, left, t):
     d.line([PAD, 1222, W - PAD, 1222], fill=t["rule"], width=2)
-    sf = font("NotoSans.ttf", 23, "Regular")
-    d.text((PAD, 1250), left, font=sf, fill=t["muted"])
+    sf = font("NotoSans.ttf", 27, "Regular")
+    d.text((PAD, 1246), left, font=sf, fill=t["muted"])
     hf = font("NotoSans.ttf", 27)
     hw = d.textlength(config.HANDLE, font=hf)
     d.text((W - PAD - hw, 1247), config.HANDLE, font=hf, fill=t["ink"])
@@ -349,38 +349,43 @@ def digest_card(items, path, sources, theme="sparsha"):
 
 
 def week_slides(items, paths, dates, theme="sparsha"):
-    """Sunday 'Week in Nepal' carousel: cover with the 5 stories, one slide per story,
+    """Sunday 'Week in Nepal' carousel: cover with story 1 as the hook, one slide per story,
     and a closing follow slide. items: (category, line_en, line_ne, source). paths: len(items)+2."""
     t = THEMES.get(theme, THEMES["sparsha"])
-    nf = font("NotoSans.ttf", 40, "ExtraBold")
-    lf = font("NotoSans.ttf", 30, "SemiBold")
-    nef = font("NotoSansDevanagari.ttf", 26, "Medium")
-    cf = font("NotoSans.ttf", 19)
 
-    # cover
+    # cover: one story as the hook in big type (a 5-line list at 30 px was unreadable in the feed),
+    # the others named by topic, and a swipe cue
     img = backdrop(t)
-    d = header(img, "Weekly summary", t)
-    d.text((PAD, 288), "Week in Nepal", font=font("NotoSans.ttf", 84, "ExtraBold"), fill=t["ink"])
-    y = 392
-    if RAQM:
-        d.text((PAD, y), "यो हप्ताको नेपाल", font=font("NotoSansDevanagari.ttf", 50, "Bold"), fill=t["second"])
-        y += 76
-    d.text((PAD, y), dates, font=font("NotoSans.ttf", 28, "SemiBold"), fill=t["muted"])
-    y += 48
-    d.rectangle([PAD, y + 8, PAD + 96, y + 16], fill=t["accent"])
-    y += 52
-    for n, item in enumerate(items, 1):
-        lines = wrap(d, item[1], lf, W - 2 * PAD - 84)[:2]
-        if n > 1:
-            d.line([PAD + 84, y - 12, W - PAD, y - 12], fill=t["rule"], width=1)
-        d.text((PAD, y + 4), f"{n:02d}", font=nf, fill=t["accent"])
-        spaced(d, (PAD + 84, y), item[0].upper(), cf, t["muted"], 3)
-        yy = y + 28
-        for ln in lines:
-            d.text((PAD + 84, yy), ln, font=lf, fill=t["ink"])
-            yy += 38
-        y = yy + 26
-    footer(d, "Swipe for each story", t)
+    d = header(img, "Week in Nepal", t)
+    d.text((PAD, 272), dates, font=font("NotoSans.ttf", 32, "SemiBold"), fill=t["muted"])
+    y = 340
+    d.rectangle([PAD, y, PAD + 96, y + 8], fill=t["accent"])
+    y += 44
+    spaced(d, (PAD, y), f"STORY 1 OF {len(items)} · {items[0][0].upper()}", font("NotoSans.ttf", 28, "Bold"),
+           t["second"], 3)
+    y += 62
+    for size in (92, 84, 76, 68, 60):
+        hf = font("NotoSans.ttf", size, "ExtraBold")
+        hl = wrap(d, items[0][1], hf, W - 2 * PAD)
+        if len(hl) <= 4:
+            break
+    for ln in hl:
+        d.text((PAD, y), ln, font=hf, fill=t["ink"])
+        y += int(size * 1.1)
+    rest = [it[0] for it in items[1:]]
+    if rest:
+        y += 40
+        of = font("NotoSans.ttf", 36, "SemiBold")
+        for ln in wrap(d, f"Also: {' · '.join(rest)}", of, W - 2 * PAD)[:2]:
+            d.text((PAD, y), ln, font=of, fill=t["muted"])
+            y += 52
+    sf = font("NotoSans.ttf", 46, "ExtraBold")
+    msg = f"Swipe for all {len(items)}"
+    sy = max(y + 50, 1090)
+    d.text((PAD, sy), msg, font=sf, fill=t["accent"])
+    ax, ay = PAD + d.textlength(msg, font=sf) + 30, sy + 34   # drawn arrow right (no glyph)
+    d.polygon([(ax, ay - 18), (ax + 30, ay), (ax, ay + 18), (ax + 7, ay)], fill=t["accent"])
+    footer(d, "Every Sunday: the week in 5 stories", t)
     img.save(paths[0], "JPEG", quality=92)
 
     # one slide per story
@@ -390,7 +395,10 @@ def week_slides(items, paths, dates, theme="sparsha"):
         src = item[3] if len(item) > 3 else ""
         img = backdrop(t)
         d = header(img, cat, t)
-        d.text((PAD, 280), f"{n:02d}", font=font("NotoSans.ttf", 150, "ExtraBold"), fill=t["accent"])
+        nf2 = font("NotoSans.ttf", 150, "ExtraBold")
+        d.text((PAD, 280), f"{n:02d}", font=nf2, fill=t["accent"])
+        d.text((PAD + d.textlength(f"{n:02d}", font=nf2) + 24, 384), f"of {len(items):02d} · Week in Nepal",
+               font=font("NotoSans.ttf", 32, "SemiBold"), fill=t["muted"])
         y = 480
         bf = font("NotoSans.ttf", 76, "ExtraBold")
         for ln in wrap(d, en, bf, W - 2 * PAD)[:5]:

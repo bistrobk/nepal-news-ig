@@ -1,6 +1,8 @@
 """Entry point.
 
 python -m bot.main prepare [--reel]   pick a story, draw media, write state/pending.json
+python -m bot.main prepare --reel --voiceprep   17:00: same, plus voice_for/voice_text for the Mac voice job
+                                      (at 18:00 `prepare --reel` reuses that post, with vo/<stamp>.wav if it came)
 python -m bot.main digest             today's summary card (evening), write state/pending.json
 python -m bot.main weekly             Sunday 'Week in Nepal' carousel, write state/pending.json
 python -m bot.main publish            post what prepare made, record it in state/posted.json
@@ -27,7 +29,52 @@ def caption_text(post):
     return f"{post['caption'].strip()}\n\n{follow}\n\n{tags}"[:2200]
 
 
-def prepare(reel=False, save=True):
+VO = config.ROOT / "vo"     # voice clips the Mac pushes (scripts/daily_voice.py)
+KEEP_VO_DAYS = 2
+
+
+def voice_text(post):
+    """What the owner's voice says on the reel: the headline, then the 'For you' line."""
+    head = post["headline_en"].strip().rstrip(".!?")
+    means = (post.get("means_en") or "").strip()
+    if means.lower().startswith("for you:"):
+        means = "For you, " + means[8:].strip()
+    text = f"{head}. {means}".strip()
+    return text if text.endswith((".", "!", "?")) else text + "."
+
+
+def voice_post(save=True):
+    """18:00 reel: reuse the post the 17:00 voiceprep run made. If the Mac pushed its voice clip,
+    put it on the reel (ducked music); if not, the reel goes out with music only.
+    Returns None when there is no voiceprep post for today (then a normal prepare runs)."""
+    if not config.PENDING_FILE.exists():
+        return None
+    post = json.loads(config.PENDING_FILE.read_text())
+    if post.get("voice_for") != datetime.now(NPT).strftime("%Y-%m-%d"):
+        return None
+    stamp = post.get("voice_stamp")
+    clip = VO / f"{stamp}.wav" if stamp else None
+    if post.get("voiced"):
+        print("Voice already on the reel")
+    elif post.get("video") and clip and clip.exists():
+        from . import reel as motion, voiceover
+        out = config.MEDIA / f"{stamp}-vo.mp4"   # new name: raw.githubusercontent caches the old one
+        if voiceover.remux(config.MEDIA / post["video"], clip, out, motion.mood(post)):
+            post["video"] = out.name
+            post["voiced"] = True
+    else:
+        print("No voice clip: posting with music only")
+    print(f"Prepared (from 17:00): {post['headline_en']}")
+    if save:
+        config.PENDING_FILE.write_text(json.dumps(post, ensure_ascii=False, indent=1))
+    return post
+
+
+def prepare(reel=False, save=True, voiceprep=False):
+    if reel and not voiceprep and datetime.now(NPT).hour >= 18:
+        post = voice_post(save)
+        if post:
+            return post
     from .summarize import write_post
     stories, posted = fetch.fresh_stories()
     if not stories:
@@ -54,7 +101,8 @@ def prepare(reel=False, save=True):
         post["no"] = len(posted) + 1
         poster(img, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                label=f"No. {len(posted) + 1:03d} · {post['category']}",
-               corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1350), palette=theme)
+               corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1350), palette=theme,
+               means=post.get("means_en", ""), source=(post.get("story") or {}).get("source", ""))
         if os.environ.get("STORIES", "1") == "1":   # Story: news photo + "New reel: tap the profile"
             story = config.MEDIA / f"{stamp}-story.jpg"
             done = False
@@ -82,6 +130,14 @@ def prepare(reel=False, save=True):
     else:
         print("No photo or stat: posting as a feed card, not a text-only reel")
     print(f"Prepared: {post['headline_en']} ({post['story']['source']})")
+    if voiceprep:   # the Mac job reads these, says voice_text and pushes vo/<voice_stamp>.wav
+        post["voice_for"] = datetime.now(NPT).strftime("%Y-%m-%d")
+        if post.get("video"):
+            post["voice_stamp"] = Path(post["video"]).stem
+            post["voice_text"] = voice_text(post)
+            print(f"Voice text: {post['voice_text']}")
+        else:
+            print("No reel, so no voice today")
     if save:
         config.STATE.mkdir(exist_ok=True)
         config.PENDING_FILE.write_text(json.dumps(post, ensure_ascii=False, indent=1))
@@ -175,7 +231,8 @@ def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
             from .poster import poster
             poster(tall, post.get("stat", ""), post["headline_en"], post.get("headline_ne", ""),
                    label=f"No. {post['no']:03d} · {post['category']}" if post.get("no") else post["category"],
-                   corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1920), palette=post["theme"])
+                   corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1920), palette=post["theme"],
+                   means=post.get("means_en", ""), source=(post.get("story") or {}).get("source", ""))
         from . import slides
         pics = slides.make(post, stamp, photo, tall)
         if len(pics) >= 2:   # headline + detail pictures in one Reel, ~2.4 s each
@@ -256,18 +313,19 @@ def crosspost_news(post, cap, posted):
 
 
 def cleanup():
-    # Use the date in the file name (YYYYMMDD-HHMM): a fresh CI checkout resets mtimes.
-    cutoff = time.time() - config.KEEP_MEDIA_DAYS * 86400
-    for f in config.MEDIA.glob("*"):
-        if not f.is_file() or f.name == ".gitkeep":
-            continue
-        try:
-            made = datetime.strptime(f.stem, "%Y%m%d-%H%M").replace(tzinfo=NPT).timestamp()
-        except ValueError:
-            made = f.stat().st_mtime
-        if made < cutoff:
-            f.unlink()
-            print(f"deleted {f.name}")
+    # Use the date in the file name (YYYYMMDD-HHMM...): a fresh CI checkout resets mtimes.
+    for folder, days in ((config.MEDIA, config.KEEP_MEDIA_DAYS), (VO, KEEP_VO_DAYS)):
+        cutoff = time.time() - days * 86400
+        for f in folder.glob("*"):
+            if not f.is_file() or f.name == ".gitkeep":
+                continue
+            try:
+                made = datetime.strptime(f.stem[:13], "%Y%m%d-%H%M").replace(tzinfo=NPT).timestamp()
+            except ValueError:
+                made = f.stat().st_mtime
+            if made < cutoff:
+                f.unlink()
+                print(f"deleted {folder.name}/{f.name}")
 
 
 def _n(x):
@@ -355,7 +413,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "dry-run"
     reel = "--reel" in sys.argv
     if cmd == "prepare":
-        prepare(reel)
+        prepare(reel, voiceprep="--voiceprep" in sys.argv)
     elif cmd == "dry-run":
         prepare(reel, save=False)
     elif cmd == "digest":

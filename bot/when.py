@@ -2,7 +2,11 @@
 
 GitHub runs scheduled jobs late (often hours) and drops some, so the cron line
 that fired says nothing reliable about the time. The workflow wakes every 20
-minutes and this script picks: skip, card, reel, digest or carousel.
+minutes and this script picks: skip, card, reel, digest, carousel or voiceprep.
+
+voiceprep (17:00 hour): prepare the 18:00 reel early, so the Mac voice job (scripts/daily_voice.py)
+can say its text in the owner's voice and push vo/<stamp>.wav. At 18:00 the reel waits for that
+clip until :25, then goes out with music only.
 
 python -m bot.when    prints the action, and writes action=... to $GITHUB_OUTPUT
 
@@ -23,14 +27,32 @@ CAROUSEL_DAY = 6               # Sunday: 'Week in Nepal' carousel
 CAROUSEL_HOURS = {10, 11, 12}  # first free run in this window (GitHub runs late)
 DIGEST_FROM = (20, 30)  # 'Today in Nepal' from 20:30 until LAST_HOUR ends
 MIN_GAP_MIN = 35        # never two posts closer than this (late runs bunch up)
+VOICE_PREP_HOUR = 17   # make the 18:00 reel's post now; the Mac adds the voice
+VOICE_HOUR = 18        # the reel that gets the voice
+VOICE_WAIT_UNTIL = 25  # at 18:xx wait for the clip until this minute, then post music-only
 
 
-def decide(now=None, posted=None):
+def _pending():
+    try:
+        return json.loads(config.PENDING_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def decide(now=None, posted=None, pending=None, vo_dir=None):
     now = now or datetime.now(config.NPT)
     if posted is None:
         posted = json.loads(config.POSTED_FILE.read_text()) if config.POSTED_FILE.exists() else []
+    if pending is None:
+        pending = _pending()
+    vo_dir = vo_dir or config.ROOT / "vo"
     if not FIRST_HOUR <= now.hour <= LAST_HOUR:
         return "skip", f"{now:%H:%M} is outside posting hours"
+    day = now.strftime("%Y-%m-%d")
+    if now.hour == VOICE_PREP_HOUR:   # posts nothing, so it comes before the gap rule
+        if pending.get("voice_for") != day:
+            return "voiceprep", "make the 18:00 reel now so the voice can be added"
+        return "skip", "18:00 reel already prepared, waiting for the voice"
     times = [(datetime.fromisoformat(p["time"]).astimezone(config.NPT), p.get("type")) for p in posted]
     if times:
         last = max(t for t, _ in times)
@@ -47,6 +69,10 @@ def decide(now=None, posted=None):
         return "skip", f"already posted in the {now.hour}:00 hour"
     if now.hour not in REEL_HOURS | CARD_HOURS:
         return "skip", f"{now.hour}:00 is not a posting hour"
+    if now.hour == VOICE_HOUR and pending.get("voice_for") == day and pending.get("voice_stamp") \
+            and not pending.get("voiced") and now.minute < VOICE_WAIT_UNTIL \
+            and not (vo_dir / f"{pending['voice_stamp']}.wav").exists():
+        return "skip", "waiting for the voice clip"
     return ("reel" if now.hour in REEL_HOURS else "card"), f"{now:%H:%M} slot is free"
 
 

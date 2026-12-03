@@ -115,10 +115,12 @@ def avatar(img, cx, cy, r, p):
 
 
 def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, size=(1080, 1920),
-           palette="forest"):
+           palette="forest", means="", source=""):
     """Draw one poster frame and save it (JPEG). `corner` is the mono text bottom-right
     (reel timer like '0:42', or a date). `progress` 0..1 places the dot on the top line.
-    With no `big` stat, the English line becomes a large title instead."""
+    With no `big` stat, the English line becomes a large title instead.
+    `means` is a short "For you: ..." line under the text (accent bar on the left);
+    `source` is credited in small mono text just above the footer."""
     p = PALETTES.get(palette, PALETTES["forest"])
     w, h = size
     tall = h / w > 1.5
@@ -129,7 +131,9 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
         d.rectangle([18, 18, w - 19, h - 19], outline=p["track"], width=3)
 
     # progress line + dot
-    ly = 110 if tall else 70
+    # Reels/Stories cover the top ~14% (status bar, tabs) and the bottom ~30% (caption, name, audio),
+    # and the grid shows only the middle 3:4 slice, so on tall frames all the words sit in between.
+    ly = 290 if tall else 70
     d.line([pad, ly, w - pad, ly], fill=p["track"], width=4)
     px = pad + (w - 2 * pad) * max(0.0, min(1.0, progress))
     if progress > 0:
@@ -137,11 +141,11 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
     d.ellipse([px - 9, ly - 9, px + 9, ly + 9], fill=p["dot"])
 
     # label
-    y = ly + (110 if tall else 70)
+    y = ly + (80 if tall else 70)
     if label:
-        tracked(d, (pad, y), label.upper(), mono(30 if tall else 27), p["muted"], 3)
+        tracked(d, (pad, y), label.upper(), mono(34 if tall else 28), p["muted"], 3)
 
-    hw = w - 2 * pad
+    hw = w - pad - (150 if tall else pad)   # tall: clear of the Reels like/comment/share column
     big = (big or "").strip()
     if big:
         bsize = 420 if tall else 300
@@ -151,23 +155,37 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
     else:   # title mode: the headline is the hero
         bsize = 0
         sizes, weight, maxl = ((150, 136, 122, 110, 98, 88, 80, 72, 64, 58) if tall
-                                else (124, 112, 100, 90, 80, 72, 64, 58, 52)), "ExtraBold", 5
+                                else (124, 112, 100, 90, 80, 72, 64, 58, 52)), "ExtraBold", (6 if tall else 5)
 
-    for es in sizes:
-        ef = font("NotoSans.ttf", es, weight)
-        en = wrap(d, line_en, ef, hw)
-        if len(en) <= maxl:
-            break
-    # never cut the text: at the smallest size every line is kept (a cut sentence reads as a bug)
-    lh = int(es * (1.12 if big else 1.06))
     nf = font("NotoSansDevanagari.ttf", 56 if tall else 48, "SemiBold")
     ne = wrap(d, line_ne, nf, hw)[:2] if (line_ne and RAQM) else []
-
-    num_h = int(bsize * 0.92) + 40 if big else 0
-    block = num_h + len(en) * lh + (34 + len(ne) * int(nf.size * 1.55) if ne else 0)
-    foot = h - (190 if tall else 150)
+    mf = font("NotoSans.ttf", 44 if tall else 40, "SemiBold")
+    mn = wrap(d, means, mf, hw - 34)[:3] if means else []
+    mlh = int(mf.size * 1.3)
+    # tall: words end above the bottom UI band; card: above the footer
+    foot = int(h * 0.72) - (60 if source else 0) if tall else h - 150 - (60 if source else 0)
     top = y + 60
-    y = max(top, top + (foot - top - block) // 2 - (60 if tall else 20))
+    rest = (34 + len(ne) * int(nf.size * 1.55) if ne else 0) + (44 + len(mn) * mlh if mn else 0)
+
+    def fit(bs):
+        for es in sizes:
+            ef = font("NotoSans.ttf", es, weight)
+            en = wrap(d, line_en, ef, hw)
+            if len(en) <= maxl:
+                break
+        # never cut the text: at the smallest size every line is kept (a cut sentence reads as a bug)
+        lh = int(es * (1.12 if big else 1.06))
+        num_h = int(bs * 0.92) + 40 if big else 0
+        return ef, en, lh, num_h, num_h + len(en) * lh + rest
+
+    ef, en, lh, num_h, block = fit(bsize)
+    while block > foot - top and (bsize > 160 or len(sizes) > 1):   # too tall: shrink stat, then text
+        if big and bsize > 160:
+            bsize -= 20
+        else:
+            sizes = sizes[1:]
+        ef, en, lh, num_h, block = fit(bsize)
+    y = max(top, top + (foot - top - block) // 2 - (0 if tall else 20))
 
     if big:
         big_number(d, pad - bsize * 0.04, y - bsize * 0.18, big, bsize, p)
@@ -180,6 +198,16 @@ def poster(path, big, line_en, line_ne="", label="", corner="", progress=0.0, si
         for ln in ne:
             d.text((pad, y), ln, font=nf, fill=p["muted"])
             y += int(nf.size * 1.55)
+    if mn:
+        y += 44
+        d.rectangle([pad, y + 4, pad + 8, y + len(mn) * mlh - 8], fill=p["dot"])
+        for ln in mn:
+            d.text((pad + 34, y), ln, font=mf, fill=p["ink"])
+            y += mlh
+
+    if source:   # tall: right under the words, so the Reels caption overlay never hides it
+        sy = y + 30 if tall else h - 168
+        tracked(d, (pad, sy), ("SOURCE · " + source).upper()[:48], mono(28 if tall else 24), p["muted"], 2)
 
     # footer
     fy = h - (120 if tall else 95)
