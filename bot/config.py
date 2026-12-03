@@ -20,6 +20,8 @@ NAVY_TOPICS = {"Politics", "Economy", "World", "Business", "Weather"}  # the res
 MODEL = os.environ.get("CLAUDE_MODEL") or "claude-sonnet-5-5"  # best: claude-opus-5-5, cheapest: claude-haiku-5-5
 
 IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+# Optional second token used only to read stats. A bad one can never stop posting.
+IG_INSIGHTS_TOKEN = os.environ.get("IG_INSIGHTS_TOKEN", "") or IG_TOKEN
 IG_USER_ID = os.environ.get("IG_USER_ID", "")
 # Facebook Login for Business (system-user token, does not expire) -> graph.facebook.com
 IG_API = "https://graph.facebook.com/v23.0"

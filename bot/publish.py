@@ -11,6 +11,10 @@ def _params(**kw):
     return {"access_token": config.IG_TOKEN, **kw}
 
 
+def _stat_params(**kw):
+    return {"access_token": config.IG_INSIGHTS_TOKEN, **kw}
+
+
 def _check(r):
     if r.status_code >= 400:
         raise RuntimeError(f"IG API {r.status_code}: {r.text[:500]}")
@@ -105,12 +109,12 @@ def _value(d):
 def _insights(media_id, metrics):
     """Try all metrics in one call; if that fails, try them one by one. Log the first errors."""
     url = f"{config.IG_API}/{media_id}/insights"
-    r = requests.get(url, params=_params(metric=",".join(metrics)), timeout=30)
+    r = requests.get(url, params=_stat_params(metric=",".join(metrics)), timeout=30)
     if r.ok:
         return {d["name"]: _value(d) for d in r.json().get("data", [])}
     out = {}
     for m in metrics:
-        r = requests.get(url, params=_params(metric=m), timeout=30)
+        r = requests.get(url, params=_stat_params(metric=m), timeout=30)
         if r.ok:
             out.update({d["name"]: _value(d) for d in r.json().get("data", [])})
         elif len(_errors) < 5:
@@ -137,7 +141,7 @@ def account_stats(days=7):
         fields="followers_count,media_count"), timeout=30))
     until = int(time.time())
     for metric in ["reach", "profile_views", "accounts_engaged", "follows_and_unfollows"]:
-        r = requests.get(f"{config.IG_API}/{config.IG_USER_ID}/insights", params=_params(
+        r = requests.get(f"{config.IG_API}/{config.IG_USER_ID}/insights", params=_stat_params(
             metric=metric, period="day", metric_type="total_value",
             since=until - days * 86400, until=until), timeout=30)
         if r.ok:

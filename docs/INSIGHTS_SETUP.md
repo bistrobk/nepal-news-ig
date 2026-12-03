@@ -1,22 +1,23 @@
-# Turn on Instagram insights (reach, views, saves)
+# Get real reach numbers (insights token)
 
-Right now the bot's token can post but can't read stats. The API returns error #10, so reach shows as 0 in the
-Monday scorecard. To fix it, give the token one more permission. It takes about 5 minutes.
+The Monday scorecard reads stats with a separate secret, `IG_INSIGHTS_TOKEN`.
+Posting keeps using `IG_ACCESS_TOKEN`, so a bad insights token can never stop posts.
+If `IG_INSIGHTS_TOKEN` is empty, the bot falls back to `IG_ACCESS_TOKEN`.
 
-1. Open Meta Business Settings (business.facebook.com/settings), then go to **Users → System users**.
-2. Pick the system user the bot uses and click **Generate new token**.
-3. Choose the bot's app. Tick these permissions:
-   - `instagram_basic`
-   - `instagram_content_publish`
-   - `instagram_manage_insights` (the new one)
-   - `pages_show_list`
-   - `pages_read_engagement`
-   - `business_management`
-4. Set the expiry to **Never** and click **Generate token**. Copy the token. It is only shown once.
-5. In GitHub, go to the repo's **Settings → Secrets and variables → Actions**. Open `IG_ACCESS_TOKEN`, click
-   **Update**, paste the new token and save.
-6. Check that it worked: the next hourly post should still publish. Next Monday's scorecard should show real reach
-   numbers instead of 0.
+Business Settings is not needed. The Sparsha Bot app already has `instagram_manage_insights`.
 
-If a post fails after the change, the token was probably pasted wrong or a permission is missing. Make a new
-token and try again.
+## Steps (about 5 minutes)
+
+1. Open https://developers.facebook.com/tools/explorer/
+2. Top right: Meta App = **Sparsha Bot**. User or Page = **Get User Access Token**.
+3. Add these permissions: `instagram_basic`, `instagram_manage_insights`, `pages_show_list`,
+   `pages_read_engagement`, `business_management`. Click **Generate Access Token** and allow
+   the Sparsha Page and the Instagram account.
+4. Click the blue (i) next to the token, then **Open in Access Token Tool**, then
+   **Extend Access Token**. Copy the long token.
+5. Back in the Explorer, paste the long token in the token box and run `GET me/accounts`.
+   Copy the `access_token` of the Sparsha Page. This Page token does not expire.
+6. GitHub repo > Settings > Secrets and variables > Actions > New secret:
+   name `IG_INSIGHTS_TOKEN`, value = the Page token.
+7. Test: Actions > weekly-report > Run workflow. The log should have no
+   "insights error" lines, and state/report.md should show reach above 0.
