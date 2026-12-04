@@ -908,5 +908,20 @@
   "link": "",
   "video_s": 10.6,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AZbz5HuTnNJ8zA1ltI1CQTw\"}}"
+ },
+ {
+  "time": "2026-12-04T08:23+05:45",
+  "id": "18142524745662383",
+  "type": "reel",
+  "category": "World",
+  "headline_en": "Nepal steps up push to leave EU air safety list",
+  "headline_ne": "ईयू हवाई सुरक्षा सूचीबाट नेपाल हटाउन पहल तीव्र",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2070400/minister-poudel-claims-that-legal-and-diplomatic-initiatives-have-been-intensified-to-remove-nepal-from-the-eus-aviation-safety-list",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aj6TQI35NQAIESS2R-Zm9ne\"}}",
+  "youtube": "ZStyNghR-h4"
  }
 ]
