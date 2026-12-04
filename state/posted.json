@@ -987,5 +987,17 @@
   "slug": "h04-kirat",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AyX1EwikQnr2lMS4ztyaFP-\"}}",
   "youtube": "R5Mv6G0X5lY"
+ },
+ {
+  "time": "2026-12-05T03:02+05:45",
+  "id": "17891206113624854",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "Did a Nepali princess really marry the king of Tibet? 🏔️🇳🇵",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h06-bhrikuti",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aaz1gtVj26Wx1ddU5D7M132\"}}",
+  "youtube": "HvKgyAeg0mE"
  }
 ]
