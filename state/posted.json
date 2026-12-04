@@ -974,8 +974,8 @@
   "link": "",
   "slug": "h03-ashoka",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AJnpiGTZ2Kmco4qx-QIm-BF\"}}",
-  "youtube": "swq9FmAlTtw",
-  "note": "posted early by mistake 4 Dec; IG deleted, YT scheduled"
+  "note": "posted early by mistake 4 Dec; IG and YT deleted, reposts on its slot",
+  "youtube_deleted": "swq9FmAlTtw"
  },
  {
   "time": "2026-12-05T02:54+05:45",
@@ -987,8 +987,8 @@
   "link": "",
   "slug": "h04-kirat",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AyX1EwikQnr2lMS4ztyaFP-\"}}",
-  "youtube": "R5Mv6G0X5lY",
-  "note": "posted early by mistake 4 Dec; IG deleted, YT scheduled"
+  "note": "posted early by mistake 4 Dec; IG and YT deleted, reposts on its slot",
+  "youtube_deleted": "R5Mv6G0X5lY"
  },
  {
   "time": "2026-12-05T03:02+05:45",
@@ -1000,8 +1000,8 @@
   "link": "",
   "slug": "h06-bhrikuti",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aaz1gtVj26Wx1ddU5D7M132\"}}",
-  "youtube": "HvKgyAeg0mE",
-  "note": "posted early by mistake 4 Dec; IG deleted, YT scheduled"
+  "note": "posted early by mistake 4 Dec; IG and YT deleted, reposts on its slot",
+  "youtube_deleted": "HvKgyAeg0mE"
  },
  {
   "time": "2026-12-05T03:05+05:45",
@@ -1013,7 +1013,7 @@
   "link": "",
   "slug": "h05-manadeva",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AiGd_af8SDtk1Y6KnJz4Uoo\"}}",
-  "youtube": "ofPEZ5sIWyo",
-  "note": "posted early by mistake 4 Dec; IG deleted, YT scheduled"
+  "note": "posted early by mistake 4 Dec; IG and YT deleted, reposts on its slot",
+  "youtube_deleted": "ofPEZ5sIWyo"
  }
 ]
