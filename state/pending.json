@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "index": 24,
+ "category": "Diaspora",
+ "headline_ne": "फ्री भिसा फ्री टिकट खारेज हुँदै, विदेश जाने कामदारलाई असर",
+ "headline_en": "Free visa, free ticket scheme to be scrapped for workers",
+ "points_ne": [
+  "श्रममन्त्री रामजी यादवले फ्री भिसा फ्री टिकट खारेज गर्न लागेको घोषणा गरे।",
+  "वैदेशिक रोजगार विभागले आयोजना गरेको कार्यक्रममा उनले यो कुरा बताए।",
+  "शुक्रबार विभागले वैदेशिक रोजगार सेवा सुधार्न सात कार्यक्रम पनि सुरु गरेको छ।"
+ ],
+ "points_en": [
+  "Labour Minister Ramji Yadav announced the free visa, free ticket scheme will be scrapped.",
+  "He made the announcement at a programme organised by the Department of Foreign Employment.",
+  "The department also launched seven programmes on Friday to improve foreign employment services."
+ ],
+ "caption": "Nepal free visa free ticket scrapped: Labour Minister Ramji Yadav says the government is removing the scheme.\n\nAt a Department of Foreign Employment event on Friday, the minister announced the government will scrap free visa, free ticket. The department also launched seven programmes to make foreign employment services more citizen-friendly and digital.\n\nश्रममन्त्री रामजी यादवले फ्री भिसा फ्री टिकट खारेज गर्न लागेको घोषणा गरे। वैदेशिक रोजगार विभागले सेवा सुधार्न सात कार्यक्रम पनि सुरु गरेको छ।\n\nWhat do you think about this decision?\n\nSend this to a friend planning to work abroad.\n\nSource: Setopati",
+ "hashtags": [
+  "NepalNews",
+  "ForeignEmployment",
+  "FreeVisaFreeTicket",
+  "NepaliWorkers"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Planning to work abroad soon?",
+ "means_en": "For you: matters if you plan to go abroad for work under this scheme.",
+ "means_ne": "तपाईंका लागि: यो योजनामार्फत विदेश जान चाहनुहुन्छ भने महत्त्वपूर्ण छ।",
+ "story": {
+  "source": "Setopati",
+  "link": "https://www.setopati.com/kinmel/employment/404011",
+  "title": "फ्री भिसा फ्री टिकट खारेज गर्दैछौँ- श्रममन्त्री यादव",
+  "summary": "शुक्रबार वैदेशिक रोजगार विभागले आयोजना गरेको कार्यक्रममार्फत उनले सरकारले फ्री भिसा फ्री टिकट हटाउन लागेको घोषणा गरेका हुन्।",
+  "age_h": 0.5
+ },
+ "no": 91,
+ "story_image": "20261204-1722-story.jpg",
+ "theme": "forest",
+ "image": "20261204-1722.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "video": "20261204-1722.mp4",
+ "cover": "20261204-1722.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-04",
+ "voice_stamp": "20261204-1722",
+ "voice_text": "Free visa, free ticket scheme to be scrapped for workers. For you, matters if you plan to go abroad for work under this scheme."
+}
