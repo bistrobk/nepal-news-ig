@@ -951,5 +951,17 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AF_YxuwbHipzl6rmZlMCtC2\"}}",
   "youtube": "KksBWcZF19Y"
+ },
+ {
+  "time": "2026-12-05T02:48+05:45",
+  "id": "18166336213500415",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "Where was the Buddha born? Lumbini, Nepal 🪷🇳🇵 How do we actually know?",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h02-lumbini",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AJq1fl7UZmDU5z5E6z_vzjt\"}}",
+  "youtube": "fV-a5lk3uLY"
  }
 ]
