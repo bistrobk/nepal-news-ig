@@ -1,0 +1,35 @@
+name: YouTube schedule
+# One-off: make uploaded videos private and set when they go public.
+# plan = "VIDEOID=2026-12-08T13:15:00Z,VIDEOID=..."
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        required: true
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      PLAN: ${{ inputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: |
+          python - <<'PY'
+          import os, requests
+          from bot.crosspost import _yt_access
+          h = {"Authorization": f"Bearer {_yt_access()}"}
+          for item in os.environ["PLAN"].split(","):
+              vid, when = item.strip().split("=")
+              r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=status", headers=h, json={
+                  "id": vid, "status": {"privacyStatus": "private", "publishAt": when,
+                                        "selfDeclaredMadeForKids": False}}, timeout=30)
+              print(vid, when, r.status_code, r.json().get("status", r.text[:200]))
+              r.raise_for_status()
+          PY

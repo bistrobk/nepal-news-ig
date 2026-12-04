@@ -73,6 +73,10 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write(f"SLUG={slug}\n")
           want = [x.strip() for x in (os.environ.get("PLATFORMS") or "instagram,facebook,youtube,tiktok").split(",")]
+          early = [e for e in log if e.get("type") == "explainer-early" and e.get("slug") == slug]
+          yt_early = next((e["youtube"] for e in early if e.get("youtube") and not str(e["youtube"]).startswith("error")), "")
+          if yt_early and "youtube" in want:
+              want.remove("youtube"); print("youtube: already scheduled", yt_early)
           name = f"explainer-{slug}.mp4"
           cap = open(f"explainers/{slug}.txt").read().strip()
           entry = {"time": datetime.now(config.NPT).strftime("%Y-%m-%dT%H:%M+05:45"),
@@ -84,6 +88,8 @@ jobs:
               entry["id"] = str(mid)
           other = crosspost.post_all(config.MEDIA / name, cap, [w for w in want if w != "instagram"])
           entry.update({k: v for k, v in other.items()})
+          if yt_early:
+              entry["youtube"] = yt_early
           p = config.STATE / "posted.json"
           if entry["id"] or other:
               log.append(entry)
