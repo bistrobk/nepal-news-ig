@@ -1,0 +1,68 @@
+{
+  "slug": "h00-intro-tiktok",
+  "mood": "dramatic",
+  "captions": "clean",
+  "source": "Sources: Britannica · Whelpton, A History of Nepal (2005)",
+  "charts": "",
+  "kicker": "HISTORY OF NEPAL · INTRO",
+  "series": {
+    "tag": "INTRO"
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Nepal's history, in 52 stories",
+      "say": "A lake that became a valley. A prince born in a garden. A king who joined a country. This is the history of Nepal, in fifty two short stories.",
+      "photo": [
+        "sat-himalaya.jpg",
+        "landsat.jpg"
+      ]
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "From a lake bed",
+        "to a republic."
+      ],
+      "say": "We start at the very beginning, when the Kathmandu Valley was under water. And we go all the way to two thousand twenty five.",
+      "photo": [
+        "sat-ktm.jpg",
+        "swayambhu73.jpg"
+      ]
+    },
+    {
+      "kind": "stat",
+      "big": "52",
+      "sub": "episodes, in timeline order",
+      "say": "Fifty two episodes, in order. Each one is one event, one person, and one turning point.",
+      "photo": [
+        "ruins1899.jpg",
+        "pns.jpg"
+      ]
+    },
+    {
+      "kind": "text",
+      "lines": [
+        "Kings, wars",
+        "and revolutions."
+      ],
+      "say": "Kings and empires. The Gorkha conquest. A hundred years of Rana rule. Everest. Revolutions. And the long road to a republic.",
+      "photo": [
+        "jung.jpg",
+        "everest.jpg"
+      ]
+    },
+    {
+      "kind": "stat",
+      "big": "Tue + Fri",
+      "sub": "7 pm Nepal time · two episodes a week",
+      "say": "Two new episodes every week, on Tuesday and Friday, at seven pm Nepal time.",
+      "photo": "himalaya2.jpg"
+    },
+    {
+      "kind": "outro",
+      "say": "Episode one is out now: the valley that was a lake. Follow, so you don't miss it."
+    }
+  ],
+  "photos": "drafts/h00-intro/photos"
+}

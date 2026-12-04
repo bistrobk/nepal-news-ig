@@ -414,7 +414,7 @@ class MotionExplainer(Explainer):
                         "world": "World", "nineteen": "nineteen"}.items():
             T[k] = w(5, word)
         for k, word in {"nextt": "Next", "emperor": "emperor", "left": "left", "pillar6": "pillar",
-                        "wrote": "wrote", "it6": "it"}.items():
+                        "wrote": "wrote", "it6": "it", "follow": "Follow"}.items():
             T[k] = w(6, word)
         T["end"] = T["it6"] + 0.45
         self.T = T
@@ -1045,7 +1045,8 @@ class MotionExplainer(Explainer):
     def s_nepal(self, img, t, t0):
         T = self.T
         cam = self.cam_at(t, [(t0, 2300, 83.276, 27.47), (T["nepal5"] - 0.5, 2000, 83.276, 27.47),
-                              (T["nepal5"] + 0.4, 62, 84.1, 28.1), (T["became"], 58, 84.1, 28.1)], oy=900)
+                              (T["nepal5"] + 0.4, 110, 84.1, 28.1), (T["place"], 116, 84.0, 28.05),
+                              (T["place"] + 0.5, 175, 83.5, 27.7), (T["became"], 185, 83.45, 27.65)], oy=900)
         lit = 1.0 + 0.0 * t
         hi = lerp(self.HI, (70, 150, 118), ease(p01(t, T["nepal5"], 0.3)))
         self.map(img, cam, lit=lit, hi_col=hi)
@@ -1065,11 +1066,13 @@ class MotionExplainer(Explainer):
             x, y = self.at(cam, "nepal")
             self.pill(img, x + 60, y - 70, "NEPAL", t, T["nepal5"] + 0.3, self.BG, self.INK, size=34)
             self.map_name(img, cam, "INDIA", 81.5, 25.4, t, T["nepal5"] + 0.6, 26)
+            self.pill(img, lx, ly + 130, "THE PLACE", t, T["place"] - 0.1, self.INK, self.ACC, size=34, seed=4)
 
     def s_stamp1997(self, img, t, t0):
         """Same map as s_nepal, camera keeps drifting in; UNESCO pills, then a 1997 stamp slams on."""
         T = self.T
-        cam = self.cam_at(t, [(t0, 58, 84.1, 28.1), (T["nextt"], 74, 83.8, 27.95)], oy=900)
+        cam = self.cam_at(t, [(t0, 185, 83.45, 27.65), (T["nineteen"] + 0.4, 140, 83.7, 27.85),
+                              (T["nextt"], 120, 83.9, 27.95)], oy=900)
         self.map(img, cam, lit=1.0, hi_col=(70, 150, 118))
         d = ImageDraw.Draw(img)
         lx, ly = self.at(cam, "lumbini")
@@ -1079,6 +1082,8 @@ class MotionExplainer(Explainer):
         self.pill(img, x + 60, y - 70, "NEPAL", t, t0 - 9, self.BG, self.INK, size=34)
         self.pill(img, lx, ly + 130, "UNESCO", t, T["unesco"], self.INK, self.ACC, size=34, seed=5)
         self.pill(img, lx, ly + 200, "WORLD HERITAGE SITE", t, T["world"], size=28, seed=6)
+        self.pill(img, lx, ly + 270, "BIRTHPLACE OF THE BUDDHA", t, T["nineteen"] + 1.3, self.ACC, self.INK, size=28,
+                  seed=7)
         # 1997 stamp: rotated, slams in with overshoot, then a ring pulse
         u = p01(t, T["nineteen"], 0.3)
         if u > 0:
@@ -1137,7 +1142,10 @@ class MotionExplainer(Explainer):
         F = 170
         wm, _ = wordmark(F, frac=ease(p01(lt, 0.35, 0.5)), dot=ease_out_back(p01(lt, 0.8, 0.3)))
         card.alpha_composite(wm, ((W - wm.width) // 2, 640))
-        self.pill(card, 540, 1000, "FOLLOW FOR MORE", t, t0 + 0.6, self.INK, self.ACC, size=44, cps=60)
+        fl = self.T.get("follow")
+        flip = fl is not None and sum(t >= fl + 1.4 * k for k in range(3)) % 2 == 1   # beat on "Follow", then every 1.4 s
+        self.pill(card, 540, 1000, "FOLLOW FOR MORE", t, t0 + 0.6, self.ACC if flip else self.INK,
+                  self.INK if flip else self.ACC, size=44, cps=60)
         self.decode(card, (540, 1090), self.handle.upper(), t, t0 + 0.8, self.mono[30], self.INK, track=4, anchor="m", cps=60)
         self.decode(card, (540, 1170), "NEXT: THE EMPEROR'S PILLAR", t, t0 + 1.0, self.mono[26], self.SEC, track=4, anchor="m", cps=40)
         src = self.s.get("source", "")

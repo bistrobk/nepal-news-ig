@@ -1,0 +1,71 @@
+{
+  "slug": "h06-bhrikuti",
+  "theme": "sparsha",
+  "look": "bhrikuti",
+  "mood": "pulse",
+  "era": "bhrikuti",
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h06-bhrikuti/photos",
+  "source": "Sources: Whelpton, A History of Nepal (2005) · Sorensen, The Mirror Illuminating the Royal Genealogies (1994) · UNESCO · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 6,
+    "hook": "mid-scene",
+    "length": 75
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "A princess crosses the Himalaya",
+      "say": "A princess from the Kathmandu valley is crossing the Himalaya. She is going to marry the king of Tibet.",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["Bhrikuti."],
+      "say": "This is how Tibetan tradition tells it. Her name was Bhrikuti."
+    },
+    {
+      "kind": "text",
+      "lines": ["Songtsen Gampo,", "king of Tibet."],
+      "say": "The king was Songtsen Gampo. In the six hundreds AD, he united Tibet into an empire. He also married a princess from China."
+    },
+    {
+      "kind": "text",
+      "lines": ["Her father,", "Amshuverma."],
+      "say": "The Tibetan texts say her father was Amshuverma, ruler of the valley."
+    },
+    {
+      "kind": "stat",
+      "big": "600 km",
+      "sub": "Kathmandu to Lhasa, straight line",
+      "say": "Kathmandu to Lhasa is about six hundred kilometres in a straight line, across the Himalaya."
+    },
+    {
+      "kind": "text",
+      "lines": ["Statues and", "craftsmen."],
+      "say": "She is said to have brought statues of the Buddha, and Nepali craftsmen."
+    },
+    {
+      "kind": "text",
+      "lines": ["The Jokhang,", "Lhasa."],
+      "say": "Tradition says she founded the Jokhang temple in Lhasa. Today it is a World Heritage site."
+    },
+    {
+      "kind": "text",
+      "lines": ["No Nepali record."],
+      "say": "But no Nepali inscription names her. Her story comes from Tibetan texts, many written centuries later."
+    },
+    {
+      "kind": "text",
+      "lines": ["Was she real?"],
+      "say": "So was she real? We can't be sure. But Tibetans still honour her, as the Nepali queen."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: Amshuverma, her father in the stories. Follow for more."
+    }
+  ]
+}

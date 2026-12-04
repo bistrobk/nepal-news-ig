@@ -342,6 +342,7 @@ class KiratExplainer(AshokaExplainer):
             self.black_box(img, tx, ty + 150 * sc, "NO STONES YET", t, T["stone0"] - 0.15, size=36, bg=self.ACC,
                            fg=PINK)
         self.stamp(img, cam, "LEGEND", KTM[0], KTM[1] + 0.12, -300, t, T["valley0"] + 0.45, size=180)
+        self.snaps(img, t, [(t0 + 3.0, 1.06), (t0 + 4.2, 1.12)], 540, 900)
 
     def s_leaf0(self, img, t, t0):
         T = self.T
@@ -359,6 +360,7 @@ class KiratExplainer(AshokaExplainer):
         self.crowns(img, 540, 760, t, t0, size=190, gap=250)
         self.decode(img, (540, 1110), "THE KIRAT", t, t0 + 0.05, self.A(150), self.DARK, track=6, anchor="m", cps=30)
         self.decode(img, (540, 1280), "KINGS", t, t0 + 0.2, self.A(150), PAPER, track=8, anchor="m", cps=30)
+        self.snaps(img, t, [(t0 + 0.9, 1.06), (t0 + 2.0, 1.12), (t0 + 3.0, 1.18)], 540, 1150)
 
     # ================= chapters =================
     def s_chapter(self, img, t, t0, num, word, sub):
@@ -475,6 +477,7 @@ class KiratExplainer(AshokaExplainer):
             self.ring(img, x, y, t, T["kirats2"] + 0.2, r1=180 * sc + 60, n=2)
             self.ppin(img, x, y, t, T["kirats2"] + 0.15, "crown", size=int(70 + 30 * sc), up=int(95 + 40 * sc))
             self.black_box(img, x, y + 190 * sc + 70, "THE KIRATS", t, T["kirats2"] + 0.3, size=50, bg=self.ACC, fg=PINK)
+        self.snaps(img, t, [(t0 + 7.1, 1.08), (t0 + 8.3, 1.16)], 540, 1100)
 
     def s_yalambar(self, img, t, t0):
         """Hard cut: one crown, framed; the first king's name decodes. Marked as legend."""
@@ -683,7 +686,9 @@ class KiratExplainer(AshokaExplainer):
         for k, x in enumerate(xs):
             arrive = t0 + 0.35 + k * 0.45
             lit = ease(p01(t, arrive, 0.2))
-            col = lerp(self.MUTED, self.ACC, lit)
+            # second relay after the line lands: all dim, then light up again one by one
+            lit = lit * (1 - ease(p01(t, t0 + 2.4, 0.2))) + ease(p01(t, t0 + 2.9 + k * 0.35, 0.2))
+            col = lerp(self.MUTED, self.ACC, clamp(lit))
             hd = self.head(150, tuple(int(c) for c in col))
             s = eob(p01(t, t0 + k * 0.06, 0.3), 1.6)
             if s > 0.01:
@@ -706,6 +711,7 @@ class KiratExplainer(AshokaExplainer):
         self.decode(img, (540, 880), "ORAL SCRIPTURE", t, T["oral"] - 0.1, self.mono[40], self.SEC, track=6,
                     anchor="m", cps=40)
         self.black_box(img, 540, 1330, "PASSED ON BY MEMORY", t, T["passed"] - 0.1, size=56, bg=self.ACC, fg=PINK)
+        self.snaps(img, t, [(t0 + 2.6, 1.05), (t0 + 3.8, 1.1)], 540, 900)
 
     # ================= scene 7 =================
     def s_licchavi(self, img, t, t0):
@@ -765,6 +771,7 @@ class KiratExplainer(AshokaExplainer):
                     anchor="m", cps=40)
         self.decode(img, (540, 530), "REMEMBER THEM", t, T["remember"] - 0.1, self.mono[40], PINK, track=6,
                     anchor="m", cps=40)
+        self.snaps(img, t, [(t0 + 0.9, 1.02), (t0 + 2.0, 1.035), (t0 + 3.1, 1.05)], 540, 1000)
 
     # ================= outro =================
     def s_next(self, img, t, t0):

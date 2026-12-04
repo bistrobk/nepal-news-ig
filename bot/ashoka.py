@@ -723,6 +723,18 @@ class AshokaExplainer(MotionExplainer):
             self.black_box(img, 760, 700, "STONE PILLAR", t, T["pillar"], size=50, anchor="l")
         self.black_box(img, 665, 560, "CARVED IN BRAHMI", t, T["brahmi"], size=44, bg=self.ACC, fg=PINK, anchor="l")
 
+    def snaps(self, img, t, steps, cx, cy, dur=0.35):
+        """Stepped camera push on the finished shot: steps = [(time, zoom)], each step eases in over dur."""
+        z, prev = 1.0, 1.0
+        for ts, zs in steps:
+            z += (zs - prev) * ease_in_out(p01(t, ts, dur)); prev = zs
+        if z <= 1.001:
+            return
+        cw, ch = W / z, H / z
+        x0 = min(max(cx - cw / 2, 0), W - cw)
+        y0 = min(max(cy - ch / 2, 0), H - ch)
+        img.paste(img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR), (0, 0))
+
     def s_inscr(self, img, t, t0):
         T = self.T
         self.bg(img, t, t0, 3, col=self.DARK)
@@ -756,6 +768,7 @@ class AshokaExplainer(MotionExplainer):
         u = p01(t, T["born"] + 0.1, 0.4)
         if u > 0:
             ImageDraw.Draw(img).line([(370, 1418), (370 + 340 * ease(u), 1418)], fill=self.ACC, width=6)
+        self.snaps(img, t, [(T["born"] + 0.5, 1.07), (T["born"] + 1.6, 1.14)], 540, 0)
 
     # ================= scene 4 =================
     def _village(self):
@@ -883,6 +896,7 @@ class AshokaExplainer(MotionExplainer):
         d.line([(SHEET[0], gy), (SHEET[2], gy)], fill=PINK, width=5)
         self.black_box(img, 700, 640, "DUG UP", t, T["up"], size=56, anchor="l", bg=self.ACC, fg=PINK)
         self.decode(img, (700, 720), "LUMBINI · 1896", t, T["up"] + 0.15, self.mono[30], PINK, track=6)
+        self.snaps(img, t, [(T["up"] + 1.1, 1.1), (T["up"] + 2.3, 1.2), (T["up"] + 3.5, 1.28)], 700, 820)
 
     # ================= scene 6 =================
     def s_oldest(self, img, t, t0):
@@ -901,6 +915,7 @@ class AshokaExplainer(MotionExplainer):
                     cps=30)
         self.typed(img, 540, 1190, ["of the Buddha's birthplace"], t, T["bb"] - 0.05, self.f(54, "Bold"), cps=40,
                    hi=("Buddha's",), anchor="m", cursor=False)
+        self.snaps(img, t, [(T["record"] + 0.45, 1.1), (T["birthplace"] + 0.6, 1.2)], 540, 950)
 
     def s_nepal_end(self, img, t, t0):
         T = self.T

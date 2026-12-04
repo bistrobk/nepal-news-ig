@@ -1,0 +1,67 @@
+{
+  "slug": "h05-manadeva",
+  "theme": "sparsha",
+  "look": "manadeva",
+  "mood": "pulse",
+  "era": "licchavi",
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h05-manadeva/photos",
+  "source": "Sources: Changu Narayan pillar inscription (Vajracharya, Licchavikalka Abhilekh, 1973, no. 1) · Whelpton, A History of Nepal (2005) · UNESCO · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 5,
+    "hook": "shocking fact",
+    "length": 60
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "A queen who wanted to die",
+      "say": "The Kathmandu valley's oldest dated words tell of a queen who wanted to die.",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["A stone pillar,", "Changu Narayan."],
+      "say": "They are carved on a stone pillar at Changu Narayan, on a hill east of Kathmandu."
+    },
+    {
+      "kind": "stat",
+      "big": "464 AD",
+      "sub": "year 386 on the stone",
+      "lead": 0.7,
+      "say": "The year on the stone is three eighty six. In our calendar, that is four sixty four AD."
+    },
+    {
+      "kind": "text",
+      "lines": ["The king is dead."],
+      "say": "The king, Dharmadeva, had died. His queen, Rajyavati, wanted to follow him into death."
+    },
+    {
+      "kind": "text",
+      "lines": ["Her son, Manadeva."],
+      "say": "Their son, Manadeva, begged her to live. She agreed, and told him to rule."
+    },
+    {
+      "kind": "text",
+      "lines": ["East, then west."],
+      "say": "So the young king marched out. First east. Then west, across the Gandaki river."
+    },
+    {
+      "kind": "text",
+      "lines": ["Dated stones begin."],
+      "say": "Before this stone, there are only legends and chronicles. From here on, the Licchavi kings left dated stones."
+    },
+    {
+      "kind": "text",
+      "lines": ["464 AD."],
+      "say": "So where does Nepal's written history begin? On a pillar, in four sixty four AD."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: a Nepali princess goes to Tibet. Follow for more."
+    }
+  ]
+}

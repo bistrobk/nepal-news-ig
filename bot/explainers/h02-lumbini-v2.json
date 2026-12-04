@@ -5,6 +5,8 @@
   "mood": "pulse",
   "era": "buddha",
   "captions": "clean",
+  "gap": 0.6,
+  "scene_gap": 1.0,
   "source": "Sources: Coningham et al., Antiquity 87 (2013) · UNESCO · Map: Gati (CC BY 4.0), Nepal official map 2020",
   "charts": "",
   "series": {

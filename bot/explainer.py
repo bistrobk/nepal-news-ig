@@ -234,6 +234,8 @@ def timeline(script, voice_dir, style="pop"):
     cap_font = cap_font_for(style)
     d = ImageDraw.Draw(Image.new("L", (1, 1)))
     words = load_words(voice_dir, clips)
+    gap = float(script.get("gap", GAP))  # optional slower pacing: longer pause between lines
+    scene_gap = float(script.get("scene_gap", SCENE_GAP))
     t = LEAD
     scenes, caps, placed, spoken = [], [], [], []
     for i, sc in enumerate(script["scenes"]):
@@ -267,8 +269,8 @@ def timeline(script, voice_dir, style="pop"):
                     share = dur * len(" ".join(p)) / total
                     caps.append((ct, ct + share, p, None))
                     ct += share
-            t += dur + GAP
-        t += SCENE_GAP + float(sc.get("hold", 0))  # optional silent hold so visuals can finish
+            t += dur + gap
+        t += scene_gap + float(sc.get("hold", 0))  # optional silent hold so visuals can finish
         scenes.append([start, t])
         spoken.append(heard)
     end = t + TAIL
@@ -2044,6 +2046,10 @@ def make(script_path, preview=True):
             from bot.ashoka import AshokaExplainer as cls
         elif script.get("look") == "kirat":  # paper-map look, ep4
             from bot.kirat import KiratExplainer as cls
+        elif script.get("look") == "manadeva":  # paper-map look, ep5
+            from bot.manadeva import ManadevaExplainer as cls
+        elif script.get("look") == "bhrikuti":  # paper-map look, ep6
+            from bot.bhrikuti import BhrikutiExplainer as cls
         r = cls(script, scenes, caps, end, spoken)
         mood = script.get("mood", "calm")
         cuts = [t for t, _ in getattr(r, "shots", [])[1:]] or [a for a, _ in scenes[1:]]

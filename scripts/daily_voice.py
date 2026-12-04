@@ -4,7 +4,7 @@ Started by launchd (~/Library/LaunchAgents/com.bishnu.news-voice.plist) before 1
 The 17:00 Actions run (`voiceprep`) writes state/pending.json with voice_for, voice_stamp and
 voice_text. Every 2 minutes until 18:20 Nepal time this script pulls a separate clone
 (~/nepal-news-ig-voice, so the working repo is never touched), and once that text is there it runs
-Chatterbox TTS -> ChatterboxVC (voice/ref.wav, same as bot/explainer_voice.py), saves 16-bit mono
+Chatterbox TTS prompted with voice/ref_long.wav, no VC (variant D, same as bot/explainer_voice.py), saves 16-bit mono
 vo/<stamp>.wav, commits "voice: <stamp>" and pushes. The 18:00 run puts it on the reel; if the clip
 is not there by 18:25 the reel goes out with music only.
 
@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent          # main working repo (has voice/ref.wav)
-REF = ROOT / "voice" / "ref.wav"
+REF = ROOT / "voice" / "ref_long.wav"
 CLONE = Path(os.environ.get("NEWS_VOICE_CLONE", Path.home() / "nepal-news-ig-voice"))
 NPT = timezone(timedelta(hours=5, minutes=45))
 STOP = (18, 20)        # give up after this (the reel posts music-only from 18:25)
@@ -62,11 +62,9 @@ class Voice:
     def __init__(self):
         import torchaudio as ta
         from chatterbox.tts import ChatterboxTTS
-        from chatterbox.vc import ChatterboxVC
         t = time.time()
         self.ta = ta
         self.tts = ChatterboxTTS.from_pretrained(device="cpu")
-        self.vc = ChatterboxVC.from_pretrained(device="cpu")
         log(f"models loaded in {time.time() - t:.0f}s")
 
     def say(self, text, out):
@@ -76,16 +74,13 @@ class Voice:
         gap = torch.zeros(1, int(GAP * self.tts.sr))
         waves = []
         for s in parts:
-            waves += [self.tts.generate(s, exaggeration=0.7, cfg_weight=0.3, temperature=0.8), gap]
-        with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp) / "base.wav"
-            self.ta.save(str(base), torch.cat(waves[:-1], dim=1), self.tts.sr)
-            o = self.vc.generate(str(base), target_voice_path=str(REF))
+            waves += [self.tts.generate(s, audio_prompt_path=str(REF), exaggeration=0.35, cfg_weight=0.4, temperature=0.8), gap]
+        o = torch.cat(waves[:-1], dim=1)
         if o.dim() == 1:
             o = o.unsqueeze(0)
         o = o.mean(dim=0, keepdim=True).clamp(-1, 1)          # mono
-        self.ta.save(str(out), o, self.vc.sr, encoding="PCM_S", bits_per_sample=16)
-        log(f"voice made in {time.time() - t:.0f}s, {o.shape[1] / self.vc.sr:.1f}s long")
+        self.ta.save(str(out), o, self.tts.sr, encoding="PCM_S", bits_per_sample=16)
+        log(f"voice made in {time.time() - t:.0f}s, {o.shape[1] / self.tts.sr:.1f}s long")
 
 
 def push(wav, stamp):
