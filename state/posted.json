@@ -923,5 +923,20 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aj6TQI35NQAIESS2R-Zm9ne\"}}",
   "youtube": "ZStyNghR-h4"
+ },
+ {
+  "time": "2026-12-04T13:23+05:45",
+  "id": "18131597506910051",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Foreign employment services go digital, including complaint handling",
+  "headline_ne": "वैदेशिक रोजगारका सेवा अब डिजिटल: उजुरीदेखि प्रशासनसम्म",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/609514/seven-digital-systems-launched-to-improve-services-in-the-foreign-employment-sector",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A7CPYbowk6EyVgPPupBjEwG\"}}",
+  "youtube": "cSDgMyFOMdY"
  }
 ]
