@@ -72,10 +72,11 @@
   "text",
   "question"
  ],
- "video": "20261205-1722.mp4",
+ "video": "20261205-1722-vo.mp4",
  "cover": "20261205-1722.jpg",
  "type": "reel",
  "voice_for": "2026-12-05",
  "voice_stamp": "20261205-1722",
- "voice_text": "Koshi beats defending champions Army to win National Games football gold. For you, a big sporting result if you follow the National Games or football."
+ "voice_text": "Koshi beats defending champions Army to win National Games football gold. For you, a big sporting result if you follow the National Games or football.",
+ "voiced": true
 }
