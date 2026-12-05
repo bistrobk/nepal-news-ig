@@ -143,13 +143,13 @@ def score_all(raw):
             total, wsum = total + p * w, wsum + w
         # cards have no watch time: the other parts are re-weighted to 100 (said in the playbook)
         out[i] = {"score": round(100 * total / wsum, 1) if wsum else None, "parts": parts,
-                  "type": r["type"], "n_type": len(same), **{k: r.get(k) for k in ("time", "arm_hook", "arm_cta")}}
+                  "type": r["type"], "n_type": len(same), **{k: r.get(k) for k in ("time", "arm_hook", "arm_cta", "reel_style", "reel_look", "music_bed")}}
     return out
 
 
 def summarize(scores):
     arms = {}
-    for key in ("arm_hook", "arm_cta"):
+    for key in ("arm_hook", "arm_cta", "reel_style", "reel_look", "music_bed"):   # style, look (v3), bed
         by = {}
         for s in scores.values():
             if s.get(key) and s["score"] is not None:
@@ -185,7 +185,9 @@ def run(posted=None, now=None, fetcher=fetch):
                   else "Nothing scored this run.")
             break   # one failure = stop; never store partial or guessed numbers
         raw[p["id"]] = {**r, "type": p["type"], "time": p["time"], "age_h": round(age),
-                        "video_s": p.get("video_s"), "arm_hook": p.get("arm_hook"), "arm_cta": p.get("arm_cta")}
+                        "video_s": p.get("video_s"), "arm_hook": p.get("arm_hook"), "arm_cta": p.get("arm_cta"),
+                        "reel_style": p.get("reel_style") or ("fast" if p["type"] == "reel" else None),
+                        "reel_look": p.get("reel_look"), "music_bed": p.get("music_bed")}   # reels before 4 Dec 2026: fast cut
         new += 1
     if status == "ok":
         INSIGHTS_FILE.write_text(json.dumps(raw, indent=1) + "\n")

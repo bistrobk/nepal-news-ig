@@ -293,3 +293,40 @@ def make(post, stamp, photo=None, tall=None):
     elif tall and tall not in out:
         out.append(tall)
     return [str(x) for x in out]
+
+
+def slide_texts(post, pics, tall=None, photo=None):
+    """(English words, has Nepali) on each slide from make(), matched by file name, so the calm
+    slideshow can hold each slide long enough to read (render.calm_hold)."""
+    stat = (post.get("stat") or "").strip()
+    means = (post.get("means_en") or "").strip()
+    body = means.split(":", 1)[1].strip() if means.lower().startswith("for you:") else means
+    head, ne = post.get("headline_en", ""), bool(post.get("headline_ne"))
+    if post.get("type") == "digest":
+        pairs = [(it[1], "") for it in post.get("items", []) if it[1]][:5]
+    else:
+        en = [p for p in (post.get("points_en") or []) if p][:3]
+        nel = list(post.get("points_ne") or [])
+        pairs = [(e, nel[i] if i < len(nel) else "") for i, e in enumerate(en)]
+    n = lambda t: len((t or "").split())
+    out = []
+    for p in pics:
+        tag = Path(p).stem.rsplit("-", 1)[-1]
+        if tall and str(p) == str(tall):
+            out.append((n(stat) + n(head) + n(body), ne))
+        elif tag == "s0":
+            arm = post.get("arm_hook")
+            extra = n(stat) if arm == "stat" else (n(body) if arm == "impact" else 0)
+            out.append((n(head) + extra, ne and not photo))   # the photo hook has no Nepali line
+        elif tag == "sn":
+            out.append((n(stat) + n(head), ne))
+        elif tag == "sm":
+            out.append((n(body), bool(post.get("means_ne"))))
+        elif tag == "sq":
+            out.append((n(_question_text(post)) + 2, False))   # + "Comment below"
+        elif tag[1:].isdigit() and 0 < int(tag[1:]) <= len(pairs):
+            e, nn = pairs[int(tag[1:]) - 1]
+            out.append((n(e), bool(nn)))
+        else:
+            out.append((n(head), ne))
+    return out

@@ -54,6 +54,10 @@ Writing rules:
   say who is affected (e.g. "For you: matters if you fly via Tribhuvan this week.").
 - means_ne: the same line in simple Nepali, starting "तपाईंका लागि:".
 - stat_label: max 6 words saying what the figure is (e.g. 'votes in favour'), or empty if no stat.
+- quote_ne / quote_en / quote_by: only if the candidate text quotes someone's own words (in quote marks, or
+  a headline giving a named person's words). quote_ne: those words exactly, max 14 words; quote_en: a
+  faithful English translation, max 14 words; quote_by: who said it with their role, max 6 words (e.g.
+  'Labour Minister Ramji Yadav'). Never invent or paraphrase a quote. If none, all three are empty strings.
 """
 
 SCHEMA = {
@@ -75,10 +79,13 @@ SCHEMA = {
         "question": {"type": "string"},
         "means_en": {"type": "string"},
         "means_ne": {"type": "string"},
+        "quote_ne": {"type": "string"},
+        "quote_en": {"type": "string"},
+        "quote_by": {"type": "string"},
     },
     "required": ["ok", "index", "category", "headline_ne", "headline_en",
                  "points_ne", "points_en", "caption", "hashtags", "stat", "stat_label", "question",
-                 "means_en", "means_ne"],
+                 "means_en", "means_ne", "quote_ne", "quote_en", "quote_by"],
     "additionalProperties": False,
 }
 

@@ -526,3 +526,244 @@ def slideshow(slides, out_path, seconds=None, mood="serious", each=2.4, fade=0.3
                "-movflags", "+faststart", str(out_path)]
         subprocess.run(cmd, check=True, capture_output=True)
     return out_path
+
+
+# ---- calm slideshow reel (docs/reels-playbook.md, owner feedback 4 Dec 2026: "too fast") ----
+CALM_MIN, CALM_MAX = 4.0, 6.0     # seconds each slide holds (before the cross-fade)
+CALM_FADE = 0.7                   # cross-fade between slides
+CALM_TOTAL = (20.0, 45.0)         # aim for this reel length; over the top, stories are cut
+ZOOM_PHOTO, ZOOM_CARD = 0.04, 0.02   # Ken Burns push-in over one slide (rule: at most 5%)
+CARD_ANCHOR_Y = 825 / 1920        # cards zoom about the middle of the safe band: words stay inside it
+
+
+def calm_hold(words, nepali=False):
+    """Seconds a slide holds: time to read it at a calm pace, 4-6 s.
+    2.5 s to take in the picture, then ~4.5 English words a second, +0.6 s for a Nepali line."""
+    return round(min(CALM_MAX, max(CALM_MIN, 2.5 + words / 4.5 + (0.6 if nepali else 0.0))), 2)
+
+
+def calm_total(durs, fade=CALM_FADE):
+    return round(sum(durs) - fade * (len(durs) - 1), 2)
+
+
+def calm_fit(durs, min_secs=0.0, fade=CALM_FADE):
+    """Stretch the holds so the reel lasts at least min_secs (the voice) and about CALM_TOTAL[0].
+    Holds stay <= CALM_MAX unless a voice needs more room: the slides stretch, the voice is never
+    sped up."""
+    durs = list(durs)
+    short = max(CALM_TOTAL[0], min_secs) - calm_total(durs, fade)
+    room = sum(CALM_MAX - d for d in durs)
+    if short > 0 and room > 0:   # fill up towards 6 s a slide
+        k = min(1.0, short / room)
+        durs = [round(d + (CALM_MAX - d) * k, 2) for d in durs]
+    short = min_secs - calm_total(durs, fade)
+    if short > 0:   # only a long voice takes a slide past 6 s
+        durs = [round(d + short / len(durs) + 0.005, 2) for d in durs]
+    return durs
+
+
+def slideshow_calm(slides, out_path, durs, mood="serious", fade=CALM_FADE):
+    """Stills as a slow photo-slideshow Reel: each slide holds durs[i] seconds with a slow push-in
+    (photo backgrounds ZOOM_PHOTO, flat cards ZOOM_CARD, so the words stay in the safe band), soft
+    cross-fades and the music track. Slide 0 is at full strength from frame 0 (zoom starts at 1.0).
+    Photo slides with -bg/-fg layers: only the photo moves, the words sit still and fade in."""
+    import tempfile
+    from pathlib import Path
+    import imageio_ffmpeg
+    from . import music
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    n = len(slides)
+    seconds = calm_total(durs, fade)
+    inputs, chains, k = [], [], 0
+
+    def push(idx, z, dur, anchor_y, tag):
+        # perspective (cubic, sub-pixel) instead of zoompan: zoompan rounds the crop to whole
+        # pixels and the words wobble. Zoom 1 -> 1+z about (W/2, anchor_y*H); `in` = frame number.
+        n = int(round(dur * 30))
+        sh = f"(1-1/(1+{z}*in/{n}))"
+        ax, ay = 540, round(anchor_y * 1920, 1)
+        x0, x1 = f"{ax}*{sh}", f"W-{1080 - ax}*{sh}"
+        y0, y2 = f"{ay}*{sh}", f"H-{1920 - ay}*{sh}"
+        return (f"[{idx}:v]scale=1080:1920,setsar=1,perspective=x0='{x0}':y0='{y0}':x1='{x1}':y1='{y0}'"
+                f":x2='{x0}':y2='{y2}':x3='{x1}':y3='{y2}':interpolation=cubic:eval=frame,"
+                f"trim=duration={dur:.3f},setpts=PTS-STARTPTS[{tag}]")
+
+    for i, s in enumerate(slides):
+        durs_i = durs[i]
+        stem = str(s)[:-4]
+        bg, fg = Path(f"{stem}-bg.jpg"), Path(f"{stem}-fg.png")
+        if bg.exists() and fg.exists():
+            inputs += ["-loop", "1", "-framerate", "30", "-t", f"{durs_i:.3f}", "-i", str(bg),
+                       "-loop", "1", "-framerate", "30", "-t", f"{durs_i:.3f}", "-i", str(fg)]
+            chains.append(push(k, ZOOM_PHOTO, durs_i, 0.5, f"b{i}"))
+            if i == 0:
+                chains.append(f"[{k + 1}:v]format=rgba,fps=30,trim=duration={durs_i:.3f},setpts=PTS-STARTPTS[f{i}]")
+                chains.append(f"[b{i}][f{i}]overlay=0:0,format=yuv420p[s{i}]")
+            else:   # words rise 24 px and fade in, gently, once the cross-fade is half done
+                chains.append(f"[{k + 1}:v]format=rgba,fps=30,trim=duration={durs_i:.3f},setpts=PTS-STARTPTS,"
+                              f"fade=t=in:st=0.3:d=0.6:alpha=1[f{i}]")
+                chains.append(f"[b{i}][f{i}]overlay=x=0:y='if(lt(t,0.3),24,max(0,24*(1-(t-0.3)/0.6)))':"
+                              f"eval=frame,format=yuv420p[s{i}]")
+            k += 2
+        else:
+            inputs += ["-loop", "1", "-framerate", "30", "-t", f"{durs_i:.3f}", "-i", str(s)]
+            chains.append(push(k, ZOOM_CARD, durs_i, CARD_ANCHOR_Y, f"z{i}"))
+            chains.append(f"[z{i}]format=yuv420p[s{i}]")
+            k += 1
+    last, t = "s0", 0.0
+    for i in range(1, n):
+        t += durs[i - 1] - fade
+        chains.append(f"[{last}][s{i}]xfade=transition=fade:duration={fade}:offset={t:.3f}[x{i}]")
+        last = f"x{i}"
+    chains.append(f"[{last}]scale=out_range=tv,format=yuv420p[v]")
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "music.wav"
+        music.make(wav, seconds, mood, hits=())
+        cmd = [ff, "-y", *inputs, "-i", str(wav), "-filter_complex", ";".join(chains),
+               "-map", "[v]", "-map", f"{k}:a",
+               "-af", f"afade=t=in:d=0.3,afade=t=out:st={seconds - 1.5}:d=1.5",
+               "-t", str(seconds), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+               "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv",
+               "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+               "-movflags", "+faststart", str(out_path)]
+        subprocess.run(cmd, check=True, capture_output=True)
+    return out_path
+
+
+# ---- calm slideshow v2 (owner feedback 4 Dec 2026 on v1: "bland"): layered slides from bot/cards.py
+LINE_IN, LINE_RISE = 0.3, 26      # each line fades in and rises this many px over LINE_IN seconds
+SFX_GAIN = 0.22                   # cut sounds sit well under the music (about -13 dB)
+
+
+def slide_starts(durs, fade=CALM_FADE):
+    """Second each slide starts (its cross-fade in begins)."""
+    out, t = [], 0.0
+    for d in durs:
+        out.append(round(t, 3))
+        t += d - fade
+    return out
+
+
+def cut_times(durs, fade=CALM_FADE):
+    """Middle of each cross-fade: where a whoosh/tick sits."""
+    return [round(s + fade / 2, 3) for s in slide_starts(durs, fade)[1:]]
+
+
+def sfx_wav(path, seconds, cuts, sr=44100):
+    """Soft cut sounds: a short airy whoosh into each cut and a quiet wooden tick on it."""
+    import numpy as np
+    import wave
+    rng = np.random.default_rng(11)
+    buf = np.zeros(int(seconds * sr) + sr, dtype=np.float64)
+    wl = int(0.34 * sr)
+    for t in cuts:
+        noise = rng.uniform(-1, 1, wl)
+        # one-pole low-pass that opens as the whoosh rises, then a fast fall after the cut
+        y, out, p = 0.0, np.empty(wl), np.linspace(0, 1, wl)
+        for i in range(wl):
+            y += (0.03 + 0.22 * p[i]) * (noise[i] - y)
+            out[i] = y
+        env = np.where(p < 0.8, (p / 0.8) ** 2, np.clip((1 - p) / 0.2, 0, 1) ** 0.6)
+        w = out * env
+        w /= max(1e-9, np.abs(w).max())
+        a = int(t * sr) - int(0.8 * wl)
+        if a >= 0:
+            buf[a:a + wl] += 0.8 * w
+        tl = int(0.09 * sr)
+        tt = np.arange(tl) / sr
+        tick = np.sin(2 * np.pi * 1650 * tt) * np.exp(-tt * 70) * 0.5 + np.sin(2 * np.pi * 820 * tt) * np.exp(-tt * 45) * 0.35
+        b = int(t * sr)
+        buf[b:b + tl] += tick[: max(0, len(buf) - b)]
+    buf = buf[: int(seconds * sr)]
+    buf = buf / max(1e-9, np.abs(buf).max()) * SFX_GAIN
+    with wave.open(str(path), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(sr)
+        f.writeframes((buf * 32767).astype("<i2").tobytes())
+    return path
+
+
+def slideshow_v2(specs, out_path, durs, mood="serious", fade=CALM_FADE, sfx=True, bed=None):
+    """Layered calm slideshow: per slide, the picture layer pushes in slowly (spec zoom/anchor),
+    the still plate sits on top, and each line layer fades in and rises LINE_RISE px over LINE_IN s
+    at its own time (spec line "at"). Slide 0 shows complete from frame 0. Soft whoosh + tick on
+    every cut, mixed low under the music."""
+    import tempfile
+    from pathlib import Path
+    import imageio_ffmpeg
+    from . import music
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    seconds = calm_total(durs, fade)
+    inputs, chains, k = [], [], 0
+
+    def loop(path, dur):
+        return ["-loop", "1", "-framerate", "30", "-t", f"{dur:.3f}", "-i", str(path)]
+
+    for i, s in enumerate(specs):
+        dur = durs[i]
+        inputs += loop(s["bg"], dur)
+        z, (ax, ay) = s["zoom"], s["anchor"]
+        n = int(round(dur * 30))
+        sh = f"(1-1/(1+{z}*in/{n}))"
+        x0, x1 = f"{ax}*{sh}", f"W-{1080 - ax}*{sh}"
+        y0, y2 = f"{ay}*{sh}", f"H-{1920 - ay}*{sh}"
+        chains.append(f"[{k}:v]scale=1080:1920,setsar=1,perspective=x0='{x0}':y0='{y0}':x1='{x1}':y1='{y0}'"
+                      f":x2='{x0}':y2='{y2}':x3='{x1}':y3='{y2}':interpolation=cubic:eval=frame,"
+                      f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,format=rgba[b{i}]")
+        k += 1
+        inputs += loop(s["plate"], dur)
+        chains.append(f"[{k}:v]format=rgba,trim=duration={dur:.3f},setpts=PTS-STARTPTS[p{i}]")
+        chains.append(f"[b{i}][p{i}]overlay=0:0[c{i}_0]")
+        k += 1
+        cur = f"c{i}_0"
+        for j, ln in enumerate(s["lines"]):
+            inputs += loop(ln["png"], dur)
+            at = 0.0 if i == 0 else max(0.0, float(ln["at"]))
+            if i == 0:   # the hook shows at full strength from frame 0
+                chains.append(f"[{k}:v]format=rgba,trim=duration={dur:.3f},setpts=PTS-STARTPTS[l{i}_{j}]")
+                y = f"{ln['y']}"
+            else:
+                chains.append(f"[{k}:v]format=rgba,trim=duration={dur:.3f},setpts=PTS-STARTPTS,"
+                              f"fade=t=in:st={at:.3f}:d={LINE_IN}:alpha=1[l{i}_{j}]")
+                y = (f"'{ln['y']}+if(lt(t,{at:.3f}),{LINE_RISE},"
+                     f"if(lt(t,{at + LINE_IN:.3f}),{LINE_RISE}*pow(1-(t-{at:.3f})/{LINE_IN},2),0))'")
+            nxt = f"c{i}_{j + 1}"
+            chains.append(f"[{cur}][l{i}_{j}]overlay=x={ln['x']}:y={y}:eval=frame[{nxt}]")
+            cur = nxt
+            k += 1
+        chains.append(f"[{cur}]format=yuv420p[s{i}]")
+    last, t = "s0", 0.0
+    for i in range(1, len(specs)):
+        t += durs[i - 1] - fade
+        chains.append(f"[{last}][s{i}]xfade=transition=fade:duration={fade}:offset={t:.3f}[x{i}]")
+        last = f"x{i}"
+    chains.append(f"[{last}]scale=out_range=tv,format=yuv420p[v]")
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "music.wav"
+        if bed:   # daily bed collection (bot/beds.py); mood beds from music.py otherwise
+            from . import beds
+            beds.make(wav, seconds, bed)
+        else:
+            music.make(wav, seconds, mood, hits=())
+        inputs += ["-i", str(wav)]
+        a_music = k
+        if sfx:
+            fx = sfx_wav(Path(tmp) / "sfx.wav", seconds, cut_times(durs, fade))
+            inputs += ["-i", str(fx)]
+            chains.append(f"[{a_music}:a]aresample=44100,aformat=channel_layouts=stereo[mu];"
+                          f"[{a_music + 1}:a]aresample=44100,aformat=channel_layouts=stereo[fx];"
+                          f"[mu][fx]amix=inputs=2:duration=first:normalize=0,"
+                          f"afade=t=in:d=0.3,afade=t=out:st={seconds - 1.5}:d=1.5,alimiter=limit=0.95[a]")
+        else:
+            chains.append(f"[{a_music}:a]afade=t=in:d=0.3,afade=t=out:st={seconds - 1.5}:d=1.5[a]")
+        cmd = [ff, "-y", "-hide_banner", *inputs, "-filter_complex", ";".join(chains),
+               "-map", "[v]", "-map", "[a]",
+               "-t", str(seconds), "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+               "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv",
+               "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+               "-movflags", "+faststart", str(out_path)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(r.stderr[-800:])
+    return out_path

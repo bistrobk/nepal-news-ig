@@ -32,6 +32,16 @@ def caption_text(post):
 
 VO = config.ROOT / "vo"     # voice clips the Mac pushes (scripts/daily_voice.py)
 KEEP_VO_DAYS = 2
+VOICE_WPS = 2.8   # voice D in scripts/daily_voice.py speaks about 2.8 words a second
+# Reel style for the 08:00 and 18:00 reels (docs/reels-playbook.md): "slideshow" = calm photo
+# slideshow, 4-6 s a slide (default since owner feedback, 4 Dec 2026); "fast" = the old ~2.4 s cut.
+REEL_STYLE = os.environ.get("REEL_STYLE", "slideshow")
+
+
+def voice_secs(text):
+    """Room the voice needs on the reel: lead-in + spoken text (+15% margin) + tail."""
+    from .voiceover import LEAD, TAIL
+    return round(LEAD + len(text.split()) / VOICE_WPS * 1.15 + TAIL, 2)
 
 
 def voice_text(post):
@@ -60,7 +70,11 @@ def voice_post(save=True):
     elif post.get("video") and clip and clip.exists():
         from . import reel as motion, voiceover
         out = config.MEDIA / f"{stamp}-vo.mp4"   # new name: raw.githubusercontent caches the old one
-        if voiceover.remux(config.MEDIA / post["video"], clip, out, motion.mood(post)):
+        # the calm slideshow never speeds the voice up: a long clip holds the last slide instead
+        tempo = 1.0 if post.get("reel_style") == "slideshow" else voiceover.MAX_TEMPO
+        # v2 calm reel: each sentence starts on its own slide (voice_cues), cut sounds kept (cut_s)
+        if voiceover.remux(config.MEDIA / post["video"], clip, out, motion.mood(post), max_tempo=tempo,
+                           cues=post.get("voice_cues"), cuts=post.get("cut_s"), bed=post.get("music_bed")):
             post["video"] = out.name
             post["voiced"] = True
     else:
@@ -96,6 +110,9 @@ def prepare(reel=False, save=True, voiceprep=False):
     if (os.environ.get("CARD_PHOTOS", "1") == "1" or (reel and os.environ.get("REEL_PHOTOS", "1") == "1")) \
             and post.get("story", {}).get("link"):
         photo = fetch.og_image(post["story"]["link"], config.MEDIA / f"{stamp}-photo.jpg")
+    extra = []   # the article's other real photos, for the calm v2 reel (one visual per slide)
+    if reel and REEL_STYLE == "slideshow" and photo and post.get("story", {}).get("link"):
+        extra = fetch.article_images(post["story"]["link"], config.MEDIA / stamp, first=photo)
     if theme == "poster":  # big-number poster, colour rotates post by post (forest/bone/mint/vermilion)
         from .poster import poster, palette_for
         theme = palette_for(len(posted))
@@ -128,7 +145,12 @@ def prepare(reel=False, save=True, voiceprep=False):
     # reel does badly, so the post goes out as the feed card instead.
     if (photo and photo.exists()) or (post.get("stat") or "").strip():
         set_arm(post, posted, photo)
-        audio_reel(post, img, stamp, tall=config.MEDIA / f"{stamp}-reel.jpg", photo=photo)
+        style = REEL_STYLE if reel else "fast"   # 13:00 card-hour reels keep the old cut for now
+        need = voice_secs(voice_text(post)) if voiceprep else 0.0   # 18:00 reel: room for the voice
+        audio_reel(post, img, stamp, tall=config.MEDIA / f"{stamp}-reel.jpg", photo=photo,
+                   style=style, min_secs=need, extra=extra)
+        for p in extra:   # only the reel uses them; don't commit them
+            p.unlink(missing_ok=True)
     else:
         print("No photo or stat: posting as a feed card, not a text-only reel")
     print(f"Prepared: {post['headline_en']} ({post['story']['source']})")
@@ -232,10 +254,15 @@ def set_arm(post, posted, photo):
     print(f"Experiment {arms.LIVE['id']}: {arms.LIVE['key']}={arm} ({mode})")
 
 
-def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
+def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None, style="fast", min_secs=0.0,
+               extra=()):
     """Turn a still post into a short Reel with music (mood from the headline). For poster
     posts `tall` is a 1080x1920 copy of the poster that fills the frame; the 4:5 card stays
-    the grid cover. Any failure leaves the post as a plain image."""
+    the grid cover. Any failure leaves the post as a plain image.
+    style "slideshow": calm photo slideshow (render.slideshow_calm), 4-6 s a slide by text length,
+    at least min_secs long (the voice); "fast": the old ~2.4 s a slide cut (render.slideshow).
+    The calm reel uses the v2 look (bot/cards.py: a different visual per slide, colour, lines that
+    reveal, cut sounds) and falls back to the v1 calm slides, then the fast cut, if it fails."""
     from . import reel as motion
     vid = config.MEDIA / f"{stamp}.mp4"
     try:
@@ -247,10 +274,26 @@ def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
                    corner=datetime.now(NPT).strftime("%d %b").upper(), size=(1080, 1920), palette=post["theme"],
                    means=post.get("means_en", ""), source=(post.get("story") or {}).get("source", ""))
         from . import slides
-        pics = slides.make(post, stamp, photo, tall)
-        if len(pics) >= 2:   # headline + detail pictures in one Reel, ~2.4 s each
+        if style == "slideshow" and post.get("type") != "digest" and \
+                v2_reel(post, stamp, vid, mood, [photo, *extra] if photo else [], min_secs):
+            pics = []
+        else:
+            pics = slides.make(post, stamp, photo, tall)
+        if not pics:
+            pass   # v2 reel done
+        elif len(pics) >= 2:   # headline + detail pictures in one Reel
             try:
-                render.slideshow(pics, vid, mood=mood, each=2.4 if len(pics) > 3 else 3.0)
+                done = False
+                if style == "slideshow":   # calm: 4-6 s a slide (owner feedback, 4 Dec 2026)
+                    try:
+                        durs = calm_plan(post, pics, tall, photo, min_secs)
+                        render.slideshow_calm(pics, vid, durs, mood=mood)
+                        post["reel_style"], post["slide_s"], done = "slideshow", durs, True
+                    except Exception as e:
+                        print(f"Calm reel failed, fast cut used: {e}")
+                if not done:   # the old fast cut, ~2.4 s a slide
+                    render.slideshow(pics, vid, mood=mood, each=2.4 if len(pics) > 3 else 3.0)
+                    post["reel_style"] = "fast"
             finally:   # the -bg/-fg layers only feed the animation; don't commit them
                 for p in pics:
                     for extra in (p[:-4] + "-bg.jpg", p[:-4] + "-fg.png"):
@@ -267,6 +310,106 @@ def audio_reel(post, img, stamp, tall=None, mood=None, seconds=9, photo=None):
         print(f"Audio reel failed, posting the image: {e}")
         post.pop("arm_hook", None)   # no reel, no hook arm
         post.pop("experiment", None)
+
+
+def v2_reel(post, stamp, vid, mood, photos, min_secs=0.0):
+    """Calm slideshow, v2 look (owner feedback 4 Dec 2026 on v1: "bland"). True when the reel is made."""
+    from . import cards
+    specs = []
+    keep = {k: post.get(k) for k in ("arm_hook", "experiment")}
+    try:
+        corner = datetime.now(NPT).strftime("%d %b").upper()
+        specs = cards.make(post, stamp, photos, voiced=bool(min_secs), corner=corner)
+        durs = calm_plan_v2(post, specs, min_secs)
+        from . import beds
+        bed = beds.pick(post, stamp)   # rotating bed: story mood, never the last one, not within 3 days
+        render.slideshow_v2(specs, vid, durs, mood=mood, bed=bed)
+        post.update(reel_style="slideshow", reel_look="v3", music_bed=bed, slide_s=durs, cut_s=render.cut_times(durs),
+                    slide_kinds=[s["kind"] for s in specs])
+        print(f"Calm v3 reel: {[s['kind'] for s in specs]}, music {bed}")
+        return True
+    except Exception as e:
+        import traceback
+        print(f"Calm v2 reel failed, v1 calm used: {e}")
+        traceback.print_exc()
+        for k, v in keep.items():   # slides.make sets the arm again
+            if v is None:
+                post.pop(k, None)
+            else:
+                post[k] = v
+        post.pop("voice_cues", None)
+        return False
+    finally:   # the layers only feed the animation; don't commit them
+        for s in specs:
+            for extra in [s["bg"], s["plate"], *[ln["png"] for ln in s["lines"]]]:
+                Path(extra).unlink(missing_ok=True)
+
+
+def calm_plan_v2(post, specs, min_secs=0.0):
+    """Seconds per slide for the v2 calm reel, and line reveal times. Too long: key-point slides are
+    cut from the end (never sped up). 18:00 voiced reel: the hook holds until the headline is said,
+    "For you" (slide 2) holds for its sentence, its lines reveal as the voice reaches them, and
+    post["voice_cues"] tells voiceover.remux where each sentence starts."""
+    from .voiceover import LEAD
+    fade = render.CALM_FADE
+    durs = [render.calm_hold(s["words"], s["ne"]) for s in specs]
+    fy = next((i for i, s in enumerate(specs) if s["kind"] == "foryou"), None)
+    voiced = bool(min_secs)
+    body = (post.get("means_en") or "").split(":", 1)[-1].split()
+    if voiced:
+        durs[0] = max(durs[0], round(LEAD + len(post["headline_en"].split()) / VOICE_WPS * 1.1 + 0.3, 2))
+        if fy:
+            durs[fy] = max(durs[fy], round(fade / 2 + 0.15 + (2 + len(body)) / VOICE_WPS * 1.15 + 0.8, 2))
+    while render.calm_total(durs) > max(render.CALM_TOTAL[1], min_secs):
+        story = [i for i, s in enumerate(specs) if i > 0 and s["story"]]
+        if len(story) <= 1:
+            break
+        cut = story[-1]
+        print(f"Calm reel too long: slide {specs[cut]['kind']} cut")
+        for f in [specs[cut]["bg"], specs[cut]["plate"], *[ln["png"] for ln in specs[cut]["lines"]]]:
+            Path(f).unlink(missing_ok=True)
+        del specs[cut], durs[cut]
+        fy = next((i for i, s in enumerate(specs) if s["kind"] == "foryou"), None)
+    durs = render.calm_fit(durs, min_secs)
+    starts = render.slide_starts(durs)
+    cues = [LEAD]
+    if voiced and fy:
+        cue = round(starts[fy] + fade / 2 + 0.1, 2)
+        cues.append(cue)
+        local = cue - starts[fy]
+        last = local
+        for ln in specs[fy]["lines"]:
+            if ln["voice"]:   # shown as the voice reaches its first word ("For you," = 2 words)
+                ln["at"] = round(local + ln["wb"] / VOICE_WPS, 2)
+            else:             # Nepali: right after the spoken lines
+                ln["at"] = round(last + render.LINE_IN + 0.1, 2)
+            last = ln["at"]
+    if voiced:
+        post["voice_cues"] = cues
+    print(f"Calm v2 plan: {len(durs)} slides, {render.calm_total(durs)} s, holds {durs}"
+          + (f", voice cues {cues}" if voiced else ""))
+    return durs
+
+
+def calm_plan(post, pics, tall, photo, min_secs=0.0):
+    """Seconds per slide for the calm slideshow. Too long (over render.CALM_TOTAL[1]): drop story
+    slides from the end (pics is cut in place) rather than speed up. Then stretch to fit the voice."""
+    from . import slides
+    durs = [render.calm_hold(w, ne) for w, ne in slides.slide_texts(post, pics, tall, photo)]
+    if min_secs:   # the voice reads the headline first: hold the hook until it is said
+        durs[0] = max(durs[0], round(0.4 + len(post["headline_en"].split()) / VOICE_WPS + 0.3, 2))
+    while render.calm_total(durs) > max(render.CALM_TOTAL[1], min_secs):
+        story = [i for i, p in enumerate(pics) if i > 0 and Path(p).stem.rsplit("-", 1)[-1][1:].isdigit()]
+        if len(story) <= 1:
+            break
+        cut = story[-1]
+        print(f"Calm reel too long: slide {Path(pics[cut]).name} cut")
+        for extra in (pics[cut][:-4] + "-bg.jpg", pics[cut][:-4] + "-fg.png"):
+            Path(extra).unlink(missing_ok=True)
+        del pics[cut], durs[cut]
+    durs = render.calm_fit(durs, min_secs)
+    print(f"Calm reel: {len(durs)} slides, {render.calm_total(durs)} s, holds {durs}")
+    return durs
 
 
 def publish():
@@ -300,7 +443,7 @@ def publish():
         "headline_ne": post.get("headline_ne", ""),
         "source": post["story"]["source"],
         "link": post["story"]["link"],
-        **{k: post[k] for k in ("experiment", "arm_hook", "arm_cta") if post.get(k)},
+        **{k: post[k] for k in ("experiment", "arm_hook", "arm_cta", "reel_style", "reel_look", "music_bed") if post.get(k)},
         **video_secs(post),
         **other,
     })
