@@ -1030,5 +1030,21 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AaasYkLzQjf7kDdRMwoGpqP\"}}",
   "youtube": "ZnHXge0EF4s"
+ },
+ {
+  "time": "2026-12-05T13:23+05:45",
+  "id": "17974945050195803",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Foreign job permits keep rising in Dhanusha despite local job promises",
+  "headline_ne": "धनुषाबाट एक महिनामा ३ हजारले लिए श्रम स्वीकृति",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/609727/about-3000-people-obtained-work-permits-from-dhanusha-in-a-month",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "fast",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AxujWPROLjGnvzH2QE3AOGp\"}}",
+  "youtube": "VbBSvgmBlec"
  }
 ]
