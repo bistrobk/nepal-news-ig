@@ -1046,5 +1046,23 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AxujWPROLjGnvzH2QE3AOGp\"}}",
   "youtube": "VbBSvgmBlec"
+ },
+ {
+  "time": "2026-12-05T18:23+05:45",
+  "id": "18131421856808207",
+  "type": "reel",
+  "category": "Sport",
+  "headline_en": "Koshi beats defending champions Army to win National Games football gold",
+  "headline_ne": "कोशीले आर्मीलाई हराउँदै राष्ट्रिय खेलकुदको फुटबल स्वर्ण जित्यो",
+  "source": "Setopati",
+  "link": "https://www.setopati.com/sports/NationalGames/404063",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "city-lofi",
+  "video_s": 28.0,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AmSdILjRXzPCc_VfzwqnQhS\"}}",
+  "youtube": "3lryC12yXZM"
  }
 ]
