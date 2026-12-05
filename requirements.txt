@@ -4,3 +4,5 @@ Pillow>=10.4
 requests>=2.31
 imageio-ffmpeg>=0.5
 nepali-datetime>=1.0.8
+numpy>=1.26
+scipy>=1.11
