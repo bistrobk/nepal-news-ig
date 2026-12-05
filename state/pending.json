@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "index": 14,
+ "category": "Diaspora",
+ "headline_ne": "धनुषाबाट एक महिनामा ३ हजारले लिए श्रम स्वीकृति",
+ "headline_en": "Foreign job permits keep rising in Dhanusha despite local job promises",
+ "points_ne": [
+  "धनुषाबाट एक महिनामा करिब ३ हजार जनाले वैदेशिक रोजगारीका लागि श्रम स्वीकृति लिएका छन्।",
+  "दलहरूले स्वदेशमै रोजगारी दिने र युवा पलायन रोक्ने चुनावी प्रतिबद्धता गरेका थिए।",
+  "तथ्याङ्कअनुसार मधेस प्रदेशका जिल्लाबाट वैदेशिक रोजगारीमा जानेको सङ्ख्या ठूलो छ।"
+ ],
+ "points_en": [
+  "Around 3,000 people from Dhanusha took labour permits for foreign work in one month.",
+  "Parties had pledged to create jobs at home and stop youth leaving abroad.",
+  "Data shows large numbers leaving for foreign jobs from Madhesh Province districts."
+ ],
+ "caption": "Nepal foreign employment: Dhanusha labour permits. Around 3,000 people from Dhanusha took labour permits in one month, even as parties promise jobs at home and an end to youth migration. Data shows many workers leaving from Madhesh Province districts.\n\nधनुषाबाट एक महिनामा करिब ३ हजार जनाले श्रम स्वीकृति लिएका छन्। स्वदेशमै रोजगारी दिने दलहरूको प्रतिबद्धताबिच मधेस प्रदेशका जिल्लाबाट वैदेशिक रोजगारीमा जानेको सङ्ख्या ठूलो देखिएको छ।\n\nKnow someone who recently left for a job abroad?\n\nSend this to a family member planning to work abroad.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "ForeignEmployment",
+  "Dhanusha",
+  "Madhesh",
+  "Migration"
+ ],
+ "stat": "3,000",
+ "stat_label": "labour permits in one month",
+ "question": "Know someone leaving for work abroad?",
+ "means_en": "For you: matters if you or family plan to work abroad.",
+ "means_ne": "तपाईंका लागि: तपाईं वा परिवारका सदस्य विदेश काममा जाने तयारीमा हुनुहुन्छ भने सान्दर्भिक।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/609727/about-3000-people-obtained-work-permits-from-dhanusha-in-a-month",
+  "title": "धनुषाबाट एक महिनामा करिब ३ हजार जनाले लिए श्रम स्वीकृति",
+  "summary": "धनुषा । स्वदेशमै रोजगारी सिर्जना र युवाको विदेश पलायन रोक्ने राजनीतिक दलको चुनावी प्रतिबद्धताबिच वैदेशिक रोजगारीमा जाने नेपालीको सङ्ख्या भने घट्न अझै बढी रहेको तथ्याङ्कले देखाएको छ । पछिल्लो तथ्याङ्कले धनुषासहितका मधेस प्रदेशका जिल्लाबाट ठूलो",
+  "age_h": 0.8
+ },
+ "no": 98,
+ "story_image": "20261205-1321-story.jpg",
+ "theme": "forest",
+ "image": "20261205-1321.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261205-1321.mp4",
+ "cover": "20261205-1321.jpg",
+ "type": "reel"
+}
