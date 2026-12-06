@@ -73,10 +73,11 @@
   "text",
   "question"
  ],
- "video": "20261206-1722.mp4",
+ "video": "20261206-1722-vo.mp4",
  "cover": "20261206-1722.jpg",
  "type": "reel",
  "voice_for": "2026-12-06",
  "voice_stamp": "20261206-1722",
- "voice_text": "Nepal win first match at World Cup Qualifier Play-off. For you, matters if you follow Nepal cricket and its World Cup qualification hopes."
+ "voice_text": "Nepal win first match at World Cup Qualifier Play-off. For you, matters if you follow Nepal cricket and its World Cup qualification hopes.",
+ "voiced": true
 }
