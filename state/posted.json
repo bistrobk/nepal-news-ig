@@ -1122,5 +1122,23 @@
   "video_s": 10.6,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ApXOhl4zy61KGOkVXdMj_ge\"}}",
   "youtube": "NMxe3nSFnpw"
+ },
+ {
+  "time": "2026-12-06T18:23+05:45",
+  "id": "18131815652295883",
+  "type": "reel",
+  "category": "Sport",
+  "headline_en": "Nepal win first match at World Cup Qualifier Play-off",
+  "headline_ne": "विश्वकप क्वालिफायर प्लेअफमा नेपालले युगाण्डालाई हरायो, पहिलो जित",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/06/world-cup-qualifier-playoffs-nepal-wins-against-uganda/",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "madal-walk",
+  "video_s": 28.92,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AwxAazE8XWPQj4B0u0kXeF4\"}}",
+  "youtube": "0B39xlgJz6c"
  }
 ]
