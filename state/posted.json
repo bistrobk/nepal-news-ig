@@ -1140,5 +1140,19 @@
   "video_s": 28.92,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AwxAazE8XWPQj4B0u0kXeF4\"}}",
   "youtube": "0B39xlgJz6c"
+ },
+ {
+  "time": "2026-12-06T21:22+05:45",
+  "id": "18129958978902377",
+  "type": "digest",
+  "category": "Digest",
+  "headline_en": "Today in Nepal",
+  "headline_ne": "",
+  "source": "SPARSHA",
+  "link": "",
+  "reel_style": "fast",
+  "video_s": 8.57,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ADhCGFsKjMhnEWlKDoG9BIZ\"}}",
+  "youtube": "TClP7jH2Sns"
  }
 ]
