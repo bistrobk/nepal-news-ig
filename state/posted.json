@@ -1106,5 +1106,21 @@
   "headline_ne": "",
   "source": "SPARSHA",
   "link": ""
+ },
+ {
+  "time": "2026-12-06T13:23+05:45",
+  "id": "18027414536868733",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Government plans its own manpower company to send workers abroad",
+  "headline_ne": "सरकार आफैँले श्रमिक विदेश पठाउने, म्यानपावर कम्पनी खोल्ने तयारी",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/609881/now-the-government-itself-will-open-a-manpower-company-and-send-workers-abroad",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "fast",
+  "video_s": 10.6,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ApXOhl4zy61KGOkVXdMj_ge\"}}",
+  "youtube": "NMxe3nSFnpw"
  }
 ]
