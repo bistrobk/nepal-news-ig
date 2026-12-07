@@ -1172,5 +1172,21 @@
   "video_s": 28.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A36W5Ng7TOT5k0mrO91AM-H\"}}",
   "youtube": "9lrau8nmyeM"
+ },
+ {
+  "time": "2026-12-07T13:19+05:45",
+  "id": "18183519526432962",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Direct Kathmandu–Sharjah flights for UAE-bound Nepalis from December 23",
+  "headline_ne": "काठमाडौंबाट शारजाह सिधा उडान, डिसेम्बर २३ देखि सुरु",
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/himalaya-airlines-ktm-sharjah-flight.html",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "fast",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Adsc9rfbWXmwU_N3XPcZUir\"}}",
+  "youtube": "3k6wLizZZco"
  }
 ]
