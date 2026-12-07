@@ -1,0 +1,75 @@
+{
+ "ok": true,
+ "index": 24,
+ "category": "Diaspora",
+ "headline_ne": "वैदेशिक रोजगार ठगीका सबै उजुरीमा अब सुनुवाइ हुने",
+ "headline_en": "Foreign job fraud victims can now get every complaint heard",
+ "points_ne": [
+  "श्रममन्त्री रामजी यादवको मन्त्रीस्तरीय निर्णयपछि सबै प्रकारका वैदेशिक रोजगार ठगीको सुनुवाइ हुने भएको छ।",
+  "अब यस्ता उजुरीको सुनुवाइ वैदेशिक रोजगार विभागबाटै हुनेछ।",
+  "यसअघि लिखित वा भौतिक प्रमाण नभएको भन्दै धेरै पीडितको उजुरी लिइँदैनथ्यो।"
+ ],
+ "points_en": [
+  "After Labour Minister Ramji Yadav's ministerial decision, all kinds of foreign job fraud will be heard.",
+  "The Department of Foreign Employment itself will now hear these complaints.",
+  "Earlier, many victims were turned away for lacking written or physical proof."
+ ],
+ "caption": "Nepal foreign employment fraud complaints: all types will now be heard.\n\nLabour Minister Ramji Yadav's ministerial decision means the Department of Foreign Employment will hear every kind of foreign job fraud case. Earlier, many victims were refused for lacking written or physical evidence.\n\nवैदेशिक रोजगार ठगीका सबै प्रकारका उजुरीको सुनुवाइ अब वैदेशिक रोजगार विभागबाटै हुनेछ। यसअघि प्रमाणको अभावमा धेरै पीडितको उजुरी लिइँदैनथ्यो।\n\nHave you or someone you know been cheated by a manpower agent?\n\nSend this to a friend planning to work abroad.\n\nSource: Nepal News",
+ "hashtags": [
+  "NepalNews",
+  "ForeignEmployment",
+  "MigrantWorkers",
+  "JobFraud",
+  "Nepal"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Know someone cheated by a manpower agent?",
+ "means_en": "For you: if cheated over a foreign job, you can complain even without written proof.",
+ "means_ne": "तपाईंका लागि: वैदेशिक रोजगारमा ठगिए लिखित प्रमाण नभए पनि उजुरी गर्न सकिन्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/07/all-types-of-foreign-employment-fraud-will-be-heard/",
+  "title": "वैदेशिक रोजगारका सबै खाले ठगीमा सुनुवाइ हुने",
+  "summary": "काठमाडौं: सरकारले वैदेशिक रोजगारीका नाममा हुने ठगीका घटनामा प्रमाणको अभाव देखाउँदै उजुरी लिन इन्कार गर्ने समस्याको अन्त्य गरेको छ। श्रम, रोजगार तथा सामाजिक सुरक्षा मन्त्री रामजी यादवको मन्त्रीस्तरीय निर्णयपछि अब वैदेशिक रोजगारीका नाममा हुने सबै प्रकारका ठगीको सुनुवाइ वैदेशिक रोजगार विभागबाटै हुने भएको छ। यसअघि लिखित वा भौतिक प्रमाणको अभावमा धेरै पीडितले न्यायको ढोका घच्घच्याउन […]",
+  "age_h": 0.7
+ },
+ "no": 106,
+ "story_image": "20261207-0822-story.jpg",
+ "theme": "mint",
+ "image": "20261207-0822.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "dusk-piano",
+ "slide_s": [
+  4.0,
+  6.0,
+  5.54,
+  5.77,
+  5.99,
+  4.5
+ ],
+ "cut_s": [
+  3.65,
+  8.95,
+  13.79,
+  18.86,
+  24.15
+ ],
+ "slide_kinds": [
+  "hook",
+  "text",
+  "photo",
+  "text",
+  "foryou",
+  "question"
+ ],
+ "video": "20261207-0822.mp4",
+ "cover": "20261207-0822.jpg",
+ "type": "reel"
+}
