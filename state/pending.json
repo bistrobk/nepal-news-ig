@@ -1,81 +1,33 @@
 {
- "ok": true,
- "index": 22,
- "category": "Politics",
- "headline_ne": "संसद् अधिवेशन बोलाउन विपक्षी दलहरू एकजुट, अध्यादेशमा आपत्ति",
- "headline_en": "Opposition parties unite to demand Parliament session over ordinances",
- "points_ne": [
-  "कांग्रेस, एमाले, नेकपा, राप्रपा र श्रम संस्कृति पार्टीले साझा रणनीति बनाएका छन्।",
-  "सरकारले संसद् अधिवेशन बोलाउन ढिलाइ गर्दै अध्यादेशबाट कानुन बनाएको उनीहरूको भनाइ छ।",
-  "विपक्षीले तत्काल अधिवेशन बोलाउन सभामुखलाई दबाब दिने तयारी गरेका छन्।"
- ],
- "points_en": [
-  "Congress, UML, Communist Party, RPP and Shram Sanskriti Party have made a common strategy.",
-  "They say the government delayed calling Parliament and is making laws through ordinances.",
-  "The opposition plans to press the Speaker to call a session immediately."
- ],
- "caption": "Nepal Parliament session: opposition parties join forces against ordinances.\n\nFive opposition parties, including Nepali Congress and CPN-UML, have formed a common strategy. They say the government is delaying a Parliament session and passing and amending laws through ordinances. Their first target is the ordinances, and they plan to press the Speaker to call a session at once.\n\nपाँच विपक्षी दल, नेपाली कांग्रेस र एमालेसमेत, साझा रणनीतिमा एकजुट भएका छन्। सरकारले संसद् अधिवेशन बोलाउन ढिलाइ गर्दै अध्यादेशमार्फत कानुन बनाएको उनीहरूको भनाइ छ। तत्काल अधिवेशन बोलाउन उनीहरूले सभामुखलाई दबाब दिने तयारी गरेका छन्।\n\nShould laws be made through ordinances or in Parliament?\n\nSend this to a friend who follows Nepali politics.\n\nSource: Nepal News",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: two updates for Nepalis heading abroad.\n\n1. Foreign job fraud victims can now file complaints\n2. Direct Kathmandu–Sharjah flights start December 23\n\nआजको मुख्य समाचार:\n१. वैदेशिक रोजगार ठगीका पीडितका सबै उजुरी सुनुवाइ हुने\n२. काठमाडौं–सारजाह सिधा उडान डिसेम्बर २३ देखि\n\nWhich of these updates matters most to your family or friends abroad?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "NepalPolitics",
-  "Parliament",
-  "Ordinance",
-  "Opposition"
+  "TodayInNepal",
+  "Diaspora",
+  "ForeignEmployment"
  ],
- "stat": "5",
- "stat_label": "opposition parties join forces",
- "question": "Should ordinances replace Parliament sessions?",
- "means_en": "For you: matters if you follow how laws are made in Nepal.",
- "means_ne": "तपाईंका लागि: नेपालमा कानुन कसरी बन्छ भन्ने कुरा हेर्नुहुन्छ भने यो महत्त्वपूर्ण छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Diaspora",
+   "Foreign job fraud victims can now file complaints",
+   "वैदेशिक रोजगार ठगीका पीडितका सबै उजुरी सुनुवाइ हुने"
+  ],
+  [
+   "Diaspora",
+   "Direct Kathmandu–Sharjah flights start December 23",
+   "काठमाडौं–सारजाह सिधा उडान डिसेम्बर २३ देखि"
+  ]
+ ],
  "story": {
-  "source": "Nepal News",
-  "link": "https://nepalnews.com/2026/12/07/oppositions-blockade-against-the-ordinance/",
-  "title": "अध्यादेशविरुद्ध विपक्षीको मोर्चाबन्दी",
-  "summary": "सरकारले संसद् अधिवेशन बोलाउन ढिलाइ गर्दै अध्यादेशमार्फत कानुन निर्माण र संशोधनको प्रक्रिया अघि बढाएको भन्दै विपक्षी दलहरू एक ठाउँमा उभिएका छन्। नेपाली कांग्रेस, नेकपा एमाले, नेपाली कम्युनिस्ट पार्टी, राष्ट्रिय प्रजातन्त्र पार्टी र श्रम संस्कृति पार्टीले सरकारको कार्यशैलीविरुद्ध साझा रणनीति बनाएका छन्। उनीहरूको पहिलो निशाना अध्यादेश बनेको छ। विपक्षी दलहरूले तत्काल संसद् अधिवेशन बोलाउन सभामुखलाई दबाब […]",
-  "age_h": 0.3
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 108,
- "story_image": "20261207-1722-story.jpg",
- "theme": "bone",
- "image": "20261207-1722.jpg",
- "arm_hook": "impact",
- "experiment": "E1",
- "voice_cues": [
-  0.4
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "low-strings",
- "slide_s": [
-  4.24,
-  5.99,
-  6.0,
-  5.99,
-  5.77,
-  4.06
- ],
- "cut_s": [
-  3.89,
-  9.18,
-  14.48,
-  19.77,
-  24.84
- ],
- "slide_kinds": [
-  "hook",
-  "number",
-  "photo",
-  "photo",
-  "photo",
-  "question"
- ],
- "video": "20261207-1722.mp4",
- "cover": "20261207-1722.jpg",
- "type": "reel",
- "voice_for": "2026-12-07",
- "voice_stamp": "20261207-1722",
- "voice_text": "Opposition parties unite to demand Parliament session over ordinances. For you, matters if you follow how laws are made in Nepal."
+ "theme": "navy",
+ "image": "20261207-2122.jpg",
+ "reel_style": "fast",
+ "video": "20261207-2122.mp4",
+ "cover": "20261207-2122.jpg"
 }
