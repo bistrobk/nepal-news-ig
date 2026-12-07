@@ -1154,5 +1154,23 @@
   "video_s": 8.57,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ADhCGFsKjMhnEWlKDoG9BIZ\"}}",
   "youtube": "TClP7jH2Sns"
+ },
+ {
+  "time": "2026-12-07T08:24+05:45",
+  "id": "18242454592319247",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Foreign job fraud victims can now get every complaint heard",
+  "headline_ne": "वैदेशिक रोजगार ठगीका सबै उजुरीमा अब सुनुवाइ हुने",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/07/all-types-of-foreign-employment-fraud-will-be-heard/",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "dusk-piano",
+  "video_s": 28.3,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A36W5Ng7TOT5k0mrO91AM-H\"}}",
+  "youtube": "9lrau8nmyeM"
  }
 ]
