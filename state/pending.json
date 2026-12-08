@@ -1,0 +1,78 @@
+{
+ "ok": true,
+ "index": 1,
+ "category": "Politics",
+ "headline_ne": "नेपालबाहिरबाट पनि मतदान गर्न दलहरू सैद्धान्तिक रूपमा सहमत",
+ "headline_en": "Parties agree in principle on voting from outside Nepal",
+ "points_ne": [
+  "कांग्रेस सभापति गगनकुमार थापाका अनुसार जिल्ला र नेपालबाहिरबाट मतदान गराउने विषयमा सैद्धान्तिक सहमति भएको छ।",
+  "रास्वपा सभापति रवि लामिछानेले मंगलबार बोलाएको उच्चस्तरीय राजनीतिक संयन्त्रको बैठकमा यो जानकारी आएको हो।",
+  "यो सैद्धान्तिक सहमति मात्र हो।"
+ ],
+ "points_en": [
+  "Congress president Gagan Kumar Thapa said parties agreed in principle on voting from outside districts and Nepal.",
+  "This came from a high-level political mechanism meeting called by RSP chair Rabi Lamichhane on Tuesday.",
+  "So far this is an agreement in principle only."
+ ],
+ "caption": "Nepal voting from abroad: parties agree in principle. Nepali Congress president Gagan Kumar Thapa said that at a meeting called by RSP chair Rabi Lamichhane on Tuesday, parties reached an in-principle agreement on voting from outside districts and outside Nepal. It is a principle only so far.\n\nनेपालबाहिरबाट मतदान: दलहरू सैद्धान्तिक रूपमा सहमत। कांग्रेस सभापति गगनकुमार थापाका अनुसार रास्वपा सभापति रवि लामिछानेले मंगलबार बोलाएको बैठकमा जिल्ला र नेपालबाहिरबाट मतदान गराउने विषयमा सैद्धान्तिक सहमति भएको छ।\n\nShould Nepalis abroad be able to vote?\n\nSend this to a friend working abroad.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "NepaliDiaspora",
+  "NepalElection",
+  "Voting",
+  "NRN"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Would you vote from abroad?",
+ "means_en": "For you: matters if you live away from your home district or abroad.",
+ "means_ne": "तपाईंका लागि: घरको जिल्लाभन्दा बाहिर वा विदेशमा बस्नुहुन्छ भने यो विषय महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/610422/what-did-gagan-thapa-say-at-the-high-level-political-mechanism-meeting-called-by-ravi",
+  "title": "रविले बोलाएको उच्चस्तरीय राजनीतिक संयन्त्रको बैठकमा गगन थापाले के भने ?",
+  "summary": "काठमाडौं । नेपाली कांग्रेसका सभापति गगनकुमार थापाले उच्चस्तरीय राजनीतिक संयन्त्रको बैठकमा जिल्ला र नेपालभन्दा बाहिरबाट मतदान गराउने विषयमा सैद्धान्तिक सहमति जुटेको जानकारी दिएका छन् । राष्ट्रिय स्वतन्त्र पार्टी (रास्वपा) का सभापति रवि लामिछानेले मंगलबार बोलाएको",
+  "age_h": 0.1
+ },
+ "no": 111,
+ "story_image": "20261208-1721-story.jpg",
+ "theme": "mint",
+ "image": "20261208-1721.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "low-strings",
+ "slide_s": [
+  4.24,
+  6.0,
+  6.0,
+  5.1,
+  4.06
+ ],
+ "cut_s": [
+  3.89,
+  9.19,
+  14.49,
+  18.89
+ ],
+ "slide_kinds": [
+  "hook",
+  "photo",
+  "photo",
+  "photo",
+  "question"
+ ],
+ "video": "20261208-1721.mp4",
+ "cover": "20261208-1721.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-08",
+ "voice_stamp": "20261208-1721",
+ "voice_text": "Parties agree in principle on voting from outside Nepal. For you, matters if you live away from your home district or abroad."
+}
