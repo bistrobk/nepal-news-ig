@@ -1220,5 +1220,21 @@
   "video_s": 21.9,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ALwSUnNh1Hf_diLqGYd_S4g\"}}",
   "youtube": "o1BQo3bbzkY"
+ },
+ {
+  "time": "2026-12-08T13:23+05:45",
+  "id": "18120773966044053",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Portugal visa work to move to Kathmandu, no more Delhi trips",
+  "headline_ne": "पोर्चुगल भिसाका लागि अब दिल्ली धाउनु पर्दैन, काठमाडौँमै दूतावास",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/610328/nepalis-in-portugal-rejoice-as-consulate-general-opens-in-kathmandu",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "fast",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A1JCl5Qnm-fciBtt9kuargz\"}}",
+  "youtube": "Mr8z3zp2QkY"
  }
 ]
