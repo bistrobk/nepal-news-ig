@@ -69,10 +69,11 @@
   "photo",
   "question"
  ],
- "video": "20261208-1721.mp4",
+ "video": "20261208-1721-vo.mp4",
  "cover": "20261208-1721.jpg",
  "type": "reel",
  "voice_for": "2026-12-08",
  "voice_stamp": "20261208-1721",
- "voice_text": "Parties agree in principle on voting from outside Nepal. For you, matters if you live away from your home district or abroad."
+ "voice_text": "Parties agree in principle on voting from outside Nepal. For you, matters if you live away from your home district or abroad.",
+ "voiced": true
 }
