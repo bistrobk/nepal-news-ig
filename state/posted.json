@@ -1202,5 +1202,23 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ARlLuSMYFfbpD37e2S7FGrw\"}}",
   "youtube": "7OfvZMrHlKY"
+ },
+ {
+  "time": "2026-12-08T08:23+05:45",
+  "id": "18059998109585191",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "UK university licence cancellations put Nepali students in a squeeze",
+  "headline_ne": "बेलायतमा विश्वविद्यालयको लाइसेन्स खारेजी, नेपाली विद्यार्थी चेपुवामा",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2072593/british-university-license-revoked-and-strict-surveillance-nepali-students-in-chepuwa",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "tabla-pulse",
+  "video_s": 21.9,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ALwSUnNh1Hf_diLqGYd_S4g\"}}",
+  "youtube": "o1BQo3bbzkY"
  }
 ]
