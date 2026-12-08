@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "index": 26,
+ "category": "Diaspora",
+ "headline_ne": "बेलायतमा विश्वविद्यालयको लाइसेन्स खारेजी, नेपाली विद्यार्थी चेपुवामा",
+ "headline_en": "UK university licence cancellations put Nepali students in a squeeze",
+ "points_ne": [
+  "बेलायतका केही विश्वविद्यालयमा लाइसेन्स खारेजी र कडा निगरानी भएको छ।",
+  "सूचीमा बीपीपी युनिभर्सिटी र डि मोन्टफोर्ट युनिभर्सिटी छन्।",
+  "ग्लास्गो क्यालेडोनियन, लन्डन साउथ बैंक, लिंकन र यूडब्लुइ ब्रिस्टोलसमेत सूचीमा छन्।",
+  ""
+ ],
+ "points_en": [
+  "Some UK universities face licence cancellations and tighter monitoring.",
+  "The list includes BPP University and De Montfort University.",
+  "Glasgow Caledonian, London South Bank, Lincoln and UWE Bristol are also listed.",
+  "Many Nepali students study at these universities."
+ ],
+ "caption": "UK university licence Nepali students: many Nepalis are caught in a squeeze as UK universities face licence cancellations and tighter monitoring. The list includes BPP University, De Montfort University, Glasgow Caledonian University, London South Bank University, University for the Creative Arts, University of Lincoln and UWE Bristol, where many Nepali students study.\n\nबेलायतका केही विश्वविद्यालयमा लाइसेन्स खारेजी र कडा निगरानी भएपछि नेपाली विद्यार्थी चेपुवामा परेका छन्। सूचीमा बीपीपी, डि मोन्टफोर्ट, ग्लास्गो क्यालेडोनियन, लन्डन साउथ बैंक, क्रियटिभ आर्टस्, लिंकन र यूडब्लुइ ब्रिस्टोल छन्।\n\nDo you know a Nepali student at one of these universities?\n\nSend this to a friend studying in the UK or planning to go.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "UKStudyVisa",
+  "NepaliStudents",
+  "NepaliDiaspora",
+  "StudyAbroad"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Know a Nepali student studying in the UK?",
+ "means_en": "For you: matters if you study, or plan to study, at a listed UK university.",
+ "means_ne": "तपाईंका लागि: सूचीमा परेका बेलायती विश्वविद्यालयमा पढ्दै वा पढ्ने योजना बनाउँदै हुनुहुन्छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2072593/british-university-license-revoked-and-strict-surveillance-nepali-students-in-chepuwa",
+  "title": "बेलायती विश्वविद्यालयमा लाइसेन्स खारेजी र कडा निगरानी, चेपुवामा नेपाली विद्यार्थी",
+  "summary": "यो सूचीमा धेरै नेपाली विद्यार्थी पढिरहेका बीपीपी युनिभर्सिटी, डि मोन्टफोर्ट युनिभर्सिटी, ग्लास्गो क्यालेडोनियन युनिभर्सिटी, लन्डन साउथ बैंक युनिभर्सिटी, युनिभर्सिटी फर द क्रियटिभ आर्टस्, युनिभर्सिटी अफ लिंकन र युनिभर्सिटी अफ द वेष्ट अफ इंग्ल्यान्ड (यूडब्लुइ ब्रिस्टोल) छन् ।",
+  "age_h": 0.9
+ },
+ "no": 109,
+ "story_image": "20261208-0822-story.jpg",
+ "theme": "forest",
+ "image": "20261208-0822.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "tabla-pulse",
+ "slide_s": [
+  4.0,
+  5.1,
+  5.1,
+  5.77,
+  4.72
+ ],
+ "cut_s": [
+  3.65,
+  8.05,
+  12.45,
+  17.52
+ ],
+ "slide_kinds": [
+  "hook",
+  "map",
+  "photo",
+  "map",
+  "question"
+ ],
+ "video": "20261208-0822.mp4",
+ "cover": "20261208-0822.jpg",
+ "type": "reel"
+}
