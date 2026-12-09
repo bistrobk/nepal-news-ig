@@ -1,0 +1,75 @@
+{
+ "ok": true,
+ "index": 31,
+ "category": "Sport",
+ "headline_ne": "सेनाका तीन सुटरले तोडे राष्ट्रिय कीर्तिमान, तीन स्वर्ण जित्यो",
+ "headline_en": "Army shooters smash national records, win three golds",
+ "points_ne": [
+  "त्रिभुवन आर्मी क्लबका तीन सुटरले मंगलबार राष्ट्रिय कीर्तिमान तोडे।",
+  "तीनै जनाले आ-आफ्नो प्रतिस्पर्धामा स्वर्ण पदक जिते।",
+  "बाँकेमा जारी प्रतियोगितामा सेनाले आफ्नो पदक अभियान जारी राख्यो।"
+ ],
+ "points_en": [
+  "Three Tribhuvan Army Club shooters broke national records on Tuesday.",
+  "All three won gold medals in their events.",
+  "The Army continued its medal run at the games in Banke."
+ ],
+ "caption": "Nepal shooting national records: Army shooters shine in Banke.\n\nThree Tribhuvan Army Club shooters broke national records on Tuesday and each won a gold medal in Banke. The Army continued its strong run at the games.\n\nत्रिभुवन आर्मी क्लबका तीन सुटरले मंगलबार बाँकेमा राष्ट्रिय कीर्तिमान तोड्दै तीन स्वर्ण पदक जितेका छन्। सेनाले आफ्नो राम्रो प्रदर्शन जारी राखेको छ।\n\nWhich sport do you want to see more of?\n\nSend this to a friend who follows Nepal sports.\n\nSource: The Rising Nepal",
+ "hashtags": [
+  "NepalNews",
+  "NepalSports",
+  "Shooting",
+  "Banke",
+  "NationalRecord"
+ ],
+ "stat": "3",
+ "stat_label": "national records broken",
+ "question": "Do you follow shooting events in Nepal?",
+ "means_en": "For you: matters if you follow Nepal sport and national achievements.",
+ "means_ne": "तपाईंका लागि: नेपाली खेलकुद र राष्ट्रिय उपलब्धि पछ्याउनेहरूका लागि महत्त्वपूर्ण।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "The Rising Nepal",
+  "link": "https://risingnepaldaily.com/news/89543",
+  "title": "Army shooters set three records, win three golds",
+  "summary": "By Siraj Khan, Banke, Dec. 9: Three Tribhuvan Army Club shooters broke national records on Tuesday as Army continued to...",
+  "age_h": 1.2
+ },
+ "no": 114,
+ "story_image": "20261209-0821-story.jpg",
+ "theme": "forest",
+ "image": "20261209-0821.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "city-lofi",
+ "slide_s": [
+  4.0,
+  5.32,
+  4.88,
+  5.54,
+  5.1,
+  4.5
+ ],
+ "cut_s": [
+  3.65,
+  8.27,
+  12.45,
+  17.29,
+  21.69
+ ],
+ "slide_kinds": [
+  "hook",
+  "text",
+  "photo",
+  "map",
+  "foryou",
+  "question"
+ ],
+ "video": "20261209-0821.mp4",
+ "cover": "20261209-0821.jpg",
+ "type": "reel"
+}
