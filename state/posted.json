@@ -1314,5 +1314,23 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A0LXQ018OxZyaPD7IT0qAZU\"}}",
   "youtube": "5CIDn4N-TX4"
+ },
+ {
+  "time": "2026-12-09T18:23+05:45",
+  "id": "17987916152905770",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Not registered with Social Security Fund? Govt services may be restricted",
+  "headline_ne": "सामाजिक सुरक्षा कोषमा दर्ता नभए सरकारी सेवा रोकिने",
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/govt-services-restricted-for-employers-and-workers-not-registered-with-social-security-fund.html",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "sarangi-lament",
+  "video_s": 24.71,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A4Y4qe7DY2E4HMUxSR7Y94d\"}}",
+  "youtube": "AshMTgpbA8U"
  }
 ]
