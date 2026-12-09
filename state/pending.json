@@ -68,10 +68,11 @@
   "photo",
   "question"
  ],
- "video": "20261209-1722.mp4",
+ "video": "20261209-1722-vo.mp4",
  "cover": "20261209-1722.jpg",
  "type": "reel",
  "voice_for": "2026-12-09",
  "voice_stamp": "20261209-1722",
- "voice_text": "Not registered with Social Security Fund? Govt services may be restricted. For you, register with the Social Security Fund or you may lose access to government services."
+ "voice_text": "Not registered with Social Security Fund? Govt services may be restricted. For you, register with the Social Security Fund or you may lose access to government services.",
+ "voiced": true
 }
