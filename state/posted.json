@@ -1268,5 +1268,17 @@
   "video_s": 8.57,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Ay4FYzYgT9BOTWASYCpT37P\"}}",
   "youtube": "H85uWh1_S4Q"
+ },
+ {
+  "time": "2026-12-09T05:51+05:45",
+  "id": "17942552529407719",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "In 249 BC an emperor walked into a garden in Nepal and left a message in stone 🪨🇳🇵",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h03-ashoka",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ArQwTXQ_CYSUkBxS2F3thLD\"}}",
+  "youtube": "-IpSI4oGkFw"
  }
 ]
