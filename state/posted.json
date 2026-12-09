@@ -1298,5 +1298,21 @@
   "video_s": 25.84,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Axxv1KWu8NrKvXjXsII5VYc\"}}",
   "youtube": "do7g09ssL9Y"
+ },
+ {
+  "time": "2026-12-09T13:23+05:45",
+  "id": "18111136208244095",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Part-time and probation workers now must get minimum pay",
+  "headline_ne": "पार्टटाइम र परीक्षणकालका श्रमिकलाई पनि न्यूनतम तलब अनिवार्य",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2073524/minimum-wage-and-social-security-mandatory-for-part-time-and-probationary-workers",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "fast",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A0LXQ018OxZyaPD7IT0qAZU\"}}",
+  "youtube": "5CIDn4N-TX4"
  }
 ]
