@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "index": 39,
+ "category": "Health",
+ "headline_ne": "विदेश जाने र आउने यात्रुका लागि ट्राभल क्लिनिक निर्देशिका स्वीकृत",
+ "headline_en": "Travel clinic rules approved for Nepalis flying abroad and returning",
+ "points_ne": [
+  "स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालयले ट्राभल क्लिनिक सञ्चालन निर्देशिका, २०८३ स्वीकृत गरेको छ।",
+  "निर्देशिका विदेश जाने तथा विदेशबाट नेपाल आउने यात्रुका लागि हो।",
+  "यसले यात्रुको स्वास्थ्य जोखिम पहिचान, रोकथाम र उपचार सेवा व्यवस्थित बनाउने लक्ष्य राखेको छ।",
+  ""
+ ],
+ "points_en": [
+  "The Health Ministry has approved the Travel Clinic Operation Guideline, 2083.",
+  "The guideline covers travellers going abroad and those coming back to Nepal.",
+  "It aims to organise health risk identification, prevention and treatment services for travellers.",
+  "."
+ ],
+ "caption": "Nepal travel clinic guideline approved. The Ministry of Health and Food Hygiene has approved the Travel Clinic Operation Guideline, 2083. It aims to make health risk identification, prevention and treatment services for people travelling abroad and returning to Nepal more organised and effective.\n\nनेपाल ट्राभल क्लिनिक निर्देशिका स्वीकृत भएको छ। स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालयले ट्राभल क्लिनिक सञ्चालन निर्देशिका, २०८३ स्वीकृत गरेको छ। यसले विदेश जाने र फर्कने यात्रुको स्वास्थ्य जोखिम पहिचान, रोकथाम र उपचार सेवालाई व्यवस्थित बनाउने लक्ष्य राखेको छ।\n\nWill you use a travel clinic before your next trip?\n\nSend this to a friend who is planning to work abroad.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "TravelHealth",
+  "Nepal",
+  "HealthMinistry"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Do you check health risks before flying abroad?",
+ "means_en": "For you: matters if you travel abroad or return to Nepal.",
+ "means_ne": "तपाईंका लागि: विदेश जाँदा वा नेपाल फर्कंदा यो निर्देशिका महत्त्वपूर्ण हुन सक्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/610877/travel-clinic-operating-guidelines-approved-to-address-health-risks-for-travelers",
+  "title": "यात्रुका स्वास्थ्य जोखिम सम्बोधन गर्न ट्राभल क्लिनिक सञ्चालन निर्देशिका स्वीकृत",
+  "summary": "काठमाडौँ । विदेश जाने तथा विदेशबाट नेपाल आउने यात्रुहरूको स्वास्थ्य जोखिम पहिचान, रोकथाम तथा उपचार सेवालाई व्यवस्थित र प्रभावकारी बनाउन स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालयले ट्राभल क्लिनिक सञ्चालन निर्देशिका, २०८३ स्वीकृत गरेको छ । २०८३ मङ्सिर",
+  "age_h": 0.9
+ },
+ "no": 119,
+ "story_image": "20261210-1721-story.jpg",
+ "theme": "bone",
+ "image": "20261210-1721.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "valley-pads",
+ "slide_s": [
+  4.63,
+  5.54,
+  5.77,
+  5.99,
+  4.72
+ ],
+ "cut_s": [
+  4.28,
+  9.12,
+  14.19,
+  19.48
+ ],
+ "slide_kinds": [
+  "hook",
+  "number",
+  "photo",
+  "photo",
+  "question"
+ ],
+ "video": "20261210-1721.mp4",
+ "cover": "20261210-1721.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-10",
+ "voice_stamp": "20261210-1721",
+ "voice_text": "Travel clinic rules approved for Nepalis flying abroad and returning. For you, matters if you travel abroad or return to Nepal."
+}
