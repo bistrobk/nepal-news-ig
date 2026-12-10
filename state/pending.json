@@ -70,10 +70,11 @@
   "photo",
   "question"
  ],
- "video": "20261210-1721.mp4",
+ "video": "20261210-1721-vo.mp4",
  "cover": "20261210-1721.jpg",
  "type": "reel",
  "voice_for": "2026-12-10",
  "voice_stamp": "20261210-1721",
- "voice_text": "Travel clinic rules approved for Nepalis flying abroad and returning. For you, matters if you travel abroad or return to Nepal."
+ "voice_text": "Travel clinic rules approved for Nepalis flying abroad and returning. For you, matters if you travel abroad or return to Nepal.",
+ "voiced": true
 }
