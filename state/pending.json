@@ -1,0 +1,75 @@
+{
+ "ok": true,
+ "index": 25,
+ "category": "Diaspora",
+ "headline_ne": "एनआरएनले अब नेपालको सेयर बजारमा लगानी गर्न पाउने",
+ "headline_en": "Nepalis abroad can now invest and trade in Nepal's share market",
+ "points_ne": [
+  "गैरआवासीय नेपालीले नेपालको सेयर बजारमा लगानी र कारोबार गर्न पाउने भएका छन्।",
+  "अर्थसम्बन्धी केही नेपाल ऐन संशोधन गर्ने अध्यादेशले यो व्यवस्था गरेको हो।",
+  "उनीहरूले नेपालमा संस्थापित कम्पनीको प्राथमिक र दोस्रो बजारमा कारोबार गर्न सक्नेछन्।"
+ ],
+ "points_en": [
+  "Non-resident Nepalis (NRNs) can now invest and trade in Nepal's share market.",
+  "An ordinance amending several finance-related Nepal laws, including the securities act, makes this provision.",
+  "They can trade in both the primary and secondary markets of companies established in Nepal."
+ ],
+ "caption": "Nepal NRN share market investment: Non-resident Nepalis can now invest in Nepal's stock market.\n\nAn ordinance amending several finance-related laws amends the securities act to let NRNs invest and trade in Nepal's share market. They can deal in the primary and secondary markets of companies established in Nepal.\n\nगैरआवासीय नेपालीले अब नेपालको सेयर बजारमा लगानी र कारोबार गर्न पाउने भएका छन्। अध्यादेशले धितोपत्र सम्बन्धी ऐन संशोधन गरी यस्तो व्यवस्था गरेको हो। उनीहरूले प्राथमिक र दोस्रो दुवै बजारमा कारोबार गर्न सक्नेछन्।\n\nWould you invest in Nepal's share market from abroad?\n\nSend this to a family member living abroad who wants to invest back home.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "NRN",
+  "ShareMarket",
+  "NepalInvestment",
+  "Diaspora"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Would you invest in Nepal from abroad?",
+ "means_en": "For you: NRNs abroad can now buy and trade Nepali company shares.",
+ "means_ne": "तपाईंका लागि: विदेशमा बस्ने नेपालीले अब नेपाली कम्पनीका सेयर किन्न र बेच्न पाउँछन्।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2074067/nrns-will-be-allowed-to-invest-and-trade-in-the-stock-market",
+  "title": "एनआरएनले सेयर बजारमा लगानी र कारोबार गर्न पाउने",
+  "summary": "२४ मंसिर, काठमाडौं । गैरआवासीय नेपाली (एनआरएन) ले नेपालको सेयर बजारमा लगानी र कारोबार गर्न पाउने भएका छन् । अर्थ सम्बन्धी केही नेपाल ऐनलाई संशोधन गर्न बनेको अध्यादेशले धितोपत्र सम्बन्धी ऐन संशोधन गर्दै यस्तो व्यवस्था गरेको हो । गैरआवासीय नेपालीले नेपालमा संस्थापित कम्पनीको प्राथमिक र दोस्रो बजारमा कारोबार गर्न सक्नेछन् ऐनमा भनिएको छ । धितोपत्रको […]",
+  "age_h": 1.0
+ },
+ "no": 118,
+ "story_image": "20261210-0821-story.jpg",
+ "theme": "forest",
+ "image": "20261210-0821.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "bansuri-dawn",
+ "slide_s": [
+  4.0,
+  5.77,
+  6.0,
+  6.0,
+  5.32,
+  4.5
+ ],
+ "cut_s": [
+  3.65,
+  8.72,
+  14.02,
+  19.32,
+  23.94
+ ],
+ "slide_kinds": [
+  "hook",
+  "text",
+  "photo",
+  "text",
+  "foryou",
+  "question"
+ ],
+ "video": "20261210-0821.mp4",
+ "cover": "20261210-0821.jpg",
+ "type": "reel"
+}
