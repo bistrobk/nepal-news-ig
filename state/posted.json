@@ -1396,5 +1396,23 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A0dP2v9DAiFeylWkeT7pE7A\"}}",
   "youtube": "9cv1d7nI1kQ"
+ },
+ {
+  "time": "2026-12-11T08:23+05:45",
+  "id": "18207123517377490",
+  "type": "reel",
+  "category": "Weather",
+  "headline_en": "Kathmandu gets colder, rain possible tomorrow",
+  "headline_ne": "काठमाडौंमा जाडो बढ्यो, भोलि पानी पर्न सक्ने",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2074877/winter-has-intensified-in-kathmandu-rain-likely-tomorrow",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "santoor-rain",
+  "video_s": 26.07,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ACiixHGoT0iB7G2wunH98C3\"}}",
+  "youtube": "uEY6f58dd-c"
  }
 ]
