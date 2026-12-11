@@ -1414,5 +1414,21 @@
   "video_s": 26.07,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ACiixHGoT0iB7G2wunH98C3\"}}",
   "youtube": "uEY6f58dd-c"
+ },
+ {
+  "time": "2026-12-11T13:23+05:45",
+  "id": "18043035065851279",
+  "type": "reel",
+  "category": "Education",
+  "headline_en": "School trips now need management committee approval first",
+  "headline_ne": "स्कुले भ्रमणअघि व्यवस्थापन समितिको अनुमति अनिवार्य",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/11/stricter-school-visits-10-point-safety-standards-issued/",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "fast",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AKd2b-Uu_HfPPl_VcSwVERV\"}}",
+  "youtube": "-rgVSy0JS8k"
  }
 ]
