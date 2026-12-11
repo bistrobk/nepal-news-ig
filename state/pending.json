@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "index": 25,
+ "category": "Education",
+ "headline_ne": "स्कुले भ्रमणअघि व्यवस्थापन समितिको अनुमति अनिवार्य",
+ "headline_en": "School trips now need management committee approval first",
+ "points_ne": [
+  "शिक्षा विभागले देशभरका विद्यालयका लागि १० बुँदे सुरक्षा मापदण्ड जारी गरेको छ।",
+  "शैक्षिक भ्रमण, वनभोज र अध्ययन भ्रमणजस्ता लामो दूरीका यात्रामा यो लागू हुन्छ।",
+  "भ्रमणअघि विद्यालयले व्यवस्थापन समितिको अनुमति लिनुपर्ने भएको छ।"
+ ],
+ "points_en": [
+  "10-point safety guidelines have been issued by the Department of Education for schools nationwide.",
+  "They cover educational tours, picnics, study visits and other long-distance travel.",
+  "Schools must now get school management committee permission before taking students on a trip."
+ ],
+ "caption": "Nepal school trip rules: 10-point safety guidelines issued. The Department of Education has issued 10-point guidelines to make student tours and long-distance travel safer. Schools must now get permission from their school management committee before a trip.\n\nनेपालमा स्कुले भ्रमणसम्बन्धी नयाँ नियम: शिक्षा विभागले विद्यार्थीको भ्रमण र लामो दूरीको यात्रा सुरक्षित बनाउन १० बुँदे मापदण्ड जारी गरेको छ। अब भ्रमणअघि विद्यालयले व्यवस्थापन समितिको अनुमति लिनुपर्छ।\n\nDoes your child's school follow safety rules on trips?\n\nSend this to a parent whose child goes on school trips.\n\nSource: Nepal News",
+ "hashtags": [
+  "NepalNews",
+  "SchoolTrip",
+  "NepalEducation",
+  "StudentSafety"
+ ],
+ "stat": "10",
+ "stat_label": "point safety guidelines",
+ "question": "Does your child's school plan trips?",
+ "means_en": "For you: matters if your child joins a school tour or picnic.",
+ "means_ne": "तपाईंका लागि: तपाईंको बच्चा स्कुलको भ्रमण वा वनभोजमा जान्छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/11/stricter-school-visits-10-point-safety-standards-issued/",
+  "title": "विद्यालयको शैक्षिक भ्रमणमा कडाइ, १० बुँदे सुरक्षा मापदण्ड जारी",
+  "summary": "काठमाडौँ। विद्यार्थीको शैक्षिक भ्रमण तथा लामो दूरीको यात्रालाई सुरक्षित बनाउन विद्यालयले भ्रमण गर्नुअघि विद्यालय व्यवस्थापन समितिको अनुमति लिनुपर्ने भएको छ। शिक्षा विभागले विद्यार्थीको शैक्षिक भ्रमण, वनभोज, अध्ययन तथा अवलोकन भ्रमणलगायत लामो दूरीको यात्रामा सडक सुरक्षा सुनिश्चित गर्न देशभरका विद्यालयका लागि १० बुँदे मापदण्ड जारी गरेको हो। विभागले पछिल्लो समय शैक्षिक भ्रमण तथा वनभोजमा सहभागी विद्यार्थी […]",
+  "age_h": 0.4
+ },
+ "no": 122,
+ "story_image": "20261211-1321-story.jpg",
+ "theme": "vermilion",
+ "image": "20261211-1321.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261211-1321.mp4",
+ "cover": "20261211-1321.jpg",
+ "type": "reel"
+}
