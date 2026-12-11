@@ -1,83 +1,33 @@
 {
- "ok": true,
- "index": 13,
- "category": "Society",
- "headline_ne": "राहदानी विभागबाट १० बिचौलिया पक्राउ, सेवा लिने सावधान",
- "headline_en": "Passport office middlemen arrested: apply only through official channels",
- "points_ne": [
-  "काठमाडौंको राहदानी विभाग क्षेत्रबाट प्रहरीले १० जना बिचौलिया पक्राउ गरेको छ।",
-  "पक्राउ पर्नेमध्ये एक पुरुष र नौ जना महिला रहेका छन्।",
-  "जिल्ला प्रहरी परिसर काठमाडौंले पक्राउ परेकाहरूलाई सार्वजनिक गरेको छ।",
-  ""
- ],
- "points_en": [
-  "10 middlemen were arrested by police from the Department of Passports in Tripureshwor, Kathmandu.",
-  "Those arrested include one man and nine women.",
-  "The Kathmandu District Police Range made the 10 suspects public.",
-  "Spokesperson SP Dan Bahadur Thapa shared the details."
- ],
- "caption": "Nepal passport middlemen arrested: Police in Kathmandu have arrested 10 middlemen from the Department of Passports.\n\nA team from the Kathmandu District Police Range arrested 10 suspects at Tripureshwor, one man and nine women, and made them public. SP Dan Bahadur Thapa, the spokesperson, gave the details.\n\nकाठमाडौं जिल्ला प्रहरी परिसरले त्रिपुरेश्वरस्थित राहदानी विभागबाट १० जना बिचौलिया पक्राउ गरेको छ। पक्राउ पर्नेमा एक पुरुष र नौ महिला छन्।\n\nHave you ever been approached by a middleman at a government office?\n\nSend this to a friend applying for a passport to go abroad.\n\nSource: Onlinekhabar English",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: two updates to know before tomorrow.\n\n1. School trips now need committee approval\n2. Kathmandu gets colder, rain possible tomorrow\n\nनेपालमा आज:\n१. विद्यालय भ्रमणमा अब समितिको स्वीकृति आवश्यक\n२. काठमाडौँमा चिसो बढ्दै, भोलि वर्षा सम्भव\n\nWhat do you think of the new school trip rule?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "Passport",
-  "Kathmandu",
-  "DepartmentOfPassports"
+  "TodayInNepal",
+  "Education",
+  "KathmanduWeather"
  ],
- "stat": "10",
- "stat_label": "middlemen arrested",
- "question": "Ever met a middleman at a passport office?",
- "means_en": "For you: matters if you are applying for a passport in Kathmandu.",
- "means_ne": "तपाईंका लागि: काठमाडौंमा राहदानी बनाउँदै हुनुहुन्छ भने यो जानकारी काम लाग्छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Education",
+   "School trips now need committee approval",
+   "विद्यालय भ्रमणमा अब समितिको स्वीकृति आवश्यक"
+  ],
+  [
+   "Weather",
+   "Kathmandu gets colder, rain possible tomorrow",
+   "काठमाडौँमा चिसो बढ्दै, भोलि वर्षा सम्भव"
+  ]
+ ],
  "story": {
-  "source": "Onlinekhabar English",
-  "link": "https://english.onlinekhabar.com/police-arrest-10-middlemen-from-department-of-passports.html",
-  "title": "Police arrest 10 middlemen from Department of Passports",
-  "summary": "Kathmandu, December 11 Police have arrested 10 middlemen from the Department of Passports in Tripureshwor, Kathmandu. A team from the Kathmandu District Police Range arrested and made the 10 suspects public. According to SP and spokesperson Dan Bahadur Thapa of the Kathmandu District Police Range, those arrested include one man and nine women. Police said […] The post Police arrest 10 middlemen from Department of Passports appeared first on OnlineKhabar English News .",
-  "age_h": 0.5
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 123,
- "story_image": "20261211-1721-story.jpg",
- "theme": "forest",
- "image": "20261211-1721.jpg",
- "arm_hook": "stat",
- "experiment": "E1",
- "voice_cues": [
-  0.4,
-  3.99
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "dusk-piano",
- "slide_s": [
-  4.24,
-  6.23,
-  6.0,
-  4.88,
-  5.32,
-  4.72
- ],
- "cut_s": [
-  3.89,
-  9.42,
-  14.72,
-  18.9,
-  23.52
- ],
- "slide_kinds": [
-  "hook",
-  "foryou",
-  "map",
-  "photo",
-  "map",
-  "question"
- ],
- "video": "20261211-1721.mp4",
- "cover": "20261211-1721.jpg",
- "type": "reel",
- "voice_for": "2026-12-11",
- "voice_stamp": "20261211-1721",
- "voice_text": "Passport office middlemen arrested: apply only through official channels. For you, matters if you are applying for a passport in Kathmandu."
+ "theme": "navy",
+ "image": "20261211-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261211-2121.mp4",
+ "cover": "20261211-2121.jpg"
 }
