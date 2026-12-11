@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "index": 26,
+ "category": "Weather",
+ "headline_ne": "काठमाडौंमा जाडो बढ्यो, भोलि पानी पर्न सक्ने",
+ "headline_en": "Kathmandu gets colder, rain possible tomorrow",
+ "points_ne": [
+  "मौसम विज्ञान विभागका अनुसार काठमाडौंको न्यूनतम तापक्रम आज झन् घटेको छ।",
+  "हिजो बिहानको तुलनामा आज काठमाडौंमा जाडो बढेको छ।",
+  "भोलि काठमाडौंमा पानी पर्ने सम्भावना रहेको मौसमविदले बताएका छन्।"
+ ],
+ "points_en": [
+  "Kathmandu's minimum temperature has dropped further today, the Meteorological Department says.",
+  "It is colder in Kathmandu today than yesterday morning.",
+  "A weather expert says rain is possible in Kathmandu tomorrow."
+ ],
+ "caption": "Kathmandu weather: colder today, rain possible tomorrow.\n\nThe Department of Hydrology and Meteorology says Kathmandu's minimum temperature fell further today compared with yesterday morning. A weather expert says rain is possible tomorrow.\n\nनेपाल मौसम विज्ञान विभागका अनुसार काठमाडौंको न्यूनतम तापक्रम आज हिजोभन्दा झन् घटेको छ। भोलि पानी पर्ने सम्भावना पनि छ।\n\nHow cold is it where you are?\n\nSend this to family in Kathmandu so they dress warm.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "Kathmandu",
+  "NepalWeather",
+  "Winter"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "How cold is it where you are?",
+ "means_en": "For you: carry warm clothes and maybe an umbrella in Kathmandu.",
+ "means_ne": "तपाईंका लागि: काठमाडौंमा न्यानो लुगा र सम्भव भए छाता साथमा राख्नुहोस्।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2074877/winter-has-intensified-in-kathmandu-rain-likely-tomorrow",
+  "title": "काठमाडौंमा जाडो बढ्यो, भोलि पानी पर्ने सम्भावना",
+  "summary": "नेपाल मौसम विज्ञान विभागका अनुसार हिजो बिहानको तुलनामा काठमाडौंको न्यूनतम तापक्रम आज झन् घटेको छ । भोलि पानी पर्ने सम्भावना पनि रहेको मौसमविदले बताएका छन् ।",
+  "age_h": 1.0
+ },
+ "no": 121,
+ "story_image": "20261211-0821-story.jpg",
+ "theme": "bone",
+ "image": "20261211-0821.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "santoor-rain",
+ "slide_s": [
+  4.0,
+  5.54,
+  5.1,
+  5.32,
+  5.1,
+  4.5
+ ],
+ "cut_s": [
+  3.65,
+  8.49,
+  12.89,
+  17.51,
+  21.91
+ ],
+ "slide_kinds": [
+  "hook",
+  "map",
+  "map",
+  "map",
+  "foryou",
+  "question"
+ ],
+ "video": "20261211-0821.mp4",
+ "cover": "20261211-0821.jpg",
+ "type": "reel"
+}
