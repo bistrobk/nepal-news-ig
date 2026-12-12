@@ -1444,5 +1444,23 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AeXYU8J6sTt-UiFmOXRyvFB\"}}",
   "youtube": "MS-znkEr0gI"
+ },
+ {
+  "time": "2026-12-12T08:23+05:45",
+  "id": "18132182471475130",
+  "type": "reel",
+  "category": "Sport",
+  "headline_en": "Nepal face Jersey for the first time in World Cup qualifier",
+  "headline_ne": "नेपाल आज पहिलोपटक जर्सीविरुद्ध, विश्वकप छनोटको चौथो खेल",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/12/nepal-taking-the-field-against-jersey-for-the-first-time-batting-improvement-is-the-main-challenge/",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "hill-folk",
+  "video_s": 27.63,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ADJQVM4IWj7UuAbSobuDrI9\"}}",
+  "youtube": "9C7tILK8N34"
  }
 ]
