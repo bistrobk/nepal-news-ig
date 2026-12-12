@@ -1462,5 +1462,17 @@
   "video_s": 27.63,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ADJQVM4IWj7UuAbSobuDrI9\"}}",
   "youtube": "9C7tILK8N34"
+ },
+ {
+  "time": "2026-12-12T12:18+05:45",
+  "id": "18130026559928638",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "Who ruled the Kathmandu valley before any king wrote on stone? 👑🇳🇵",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h04-kirat",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AZBsLghg1_rmbxrLfdqJYih\"}}",
+  "youtube": "16DxvINaE1w"
  }
 ]
