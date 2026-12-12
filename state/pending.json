@@ -1,80 +1,38 @@
 {
- "ok": true,
- "index": 39,
- "category": "Diaspora",
- "headline_ne": "मलेसिया, क्रोएसियाको जागिरको नाममा ठगी गर्ने दुई जना पक्राउ",
- "headline_en": "Two arrested for fake Malaysia and Croatia job offers",
- "points_ne": [
-  "प्रहरीले वैदेशिक रोजगारीको नाममा रकम ठगी गरेको आरोपमा दुई जनालाई पक्राउ गरेको छ।",
-  "उनीहरूले आकर्षक तलबको प्रलोभन देखाउँदै मलेसिया र क्रोएसिया पठाइदिने भनेका थिए।",
-  "पक्राउ परेकामध्ये एक जना रौतहटको चन्द्रपुर नगरपालिका–७ घर भएका ७६ वर्षीय हुन्।",
-  ""
- ],
- "points_en": [
-  "Police have arrested two people accused of cheating money in the name of foreign jobs.",
-  "They promised attractive salaries and offered to send people to Malaysia and Croatia.",
-  "One of those arrested is a 76-year-old from Chandrapur Municipality-7, Rautahat.",
-  "Police made the arrests in Kathmandu."
- ],
- "caption": "Nepal foreign job fraud: two arrested over fake Malaysia and Croatia job offers.\n\nPolice have arrested two people accused of taking money from job seekers by promising attractive salaries and work in Malaysia and Croatia. One of the arrested is a 76-year-old from Chandrapur Municipality-7, Rautahat.\n\nप्रहरीले आकर्षक तलबको प्रलोभन देखाएर मलेसिया र क्रोएसिया पठाइदिने भन्दै रकम ठगी गरेको आरोपमा दुई जनालाई पक्राउ गरेको छ। पक्राउ परेकामध्ये एक जना रौतहटका ७६ वर्षीय हुन्।\n\nHave you or someone you know been offered a job abroad like this?\n\nSend this to a friend planning to work in Malaysia or Croatia.\n\nSource: Ratopati",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Your evening update on what mattered in Nepal today.\n\nToday in Nepal:\n1. Nipah virus kills people in India's Telangana\n2. Neighbouring Indian states on alert\n3. Nepal face Jersey in World Cup qualifier\n4. First ever meeting between Nepal and Jersey\n5. Who ruled Kathmandu valley before inscriptions?\n\nआजका मुख्य समाचार:\n१. भारतको तेलंगानामा निपाह भाइरसले ज्यान लियो\n२. छिमेकी भारतीय राज्यहरू सतर्क\n३. विश्वकप छनोटमा नेपालको जर्सीसँग भिडन्त\n४. नेपाल र जर्सीबीच पहिलो पटक भेट\n५. शिलालेख अघि काठमाडौं उपत्यकामा कसले शासन गर्थे?\n\nWhich story do you want to follow most closely? Tell us below.\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "ForeignEmployment",
-  "JobFraud",
-  "Malaysia",
-  "Croatia"
+  "TodayInNepal",
+  "NepalCricket",
+  "Nipah"
  ],
- "stat": "",
- "stat_label": "",
- "question": "Know someone seeking a job abroad?",
- "means_en": "For you: check any foreign job offer carefully before paying an agent.",
- "means_ne": "तपाईंका लागि: एजेन्टलाई पैसा दिनुअघि विदेशको जागिरको प्रस्ताव राम्ररी जाँच गर्नुहोस्।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Health",
+   "Nipah virus kills people in India's Telangana",
+   "भारतको तेलंगानामा निपाह भाइरसले ज्यान लियो"
+  ],
+  [
+   "Sport",
+   "Neighbouring Indian states on alert",
+   "छिमेकी भारतीय राज्यहरू सतर्क"
+  ],
+  [
+   "Explainer",
+   "Nepal face Jersey in World Cup qualifier",
+   "विश्वकप छनोटमा नेपालको जर्सीसँग भिडन्त"
+  ]
+ ],
  "story": {
-  "source": "Ratopati",
-  "link": "https://www.ratopati.com/story/611316/two-arrested-for-defrauding-millions-of-rupees-by-luring-them-with-attractive-salaries",
-  "title": "आकर्षक तलबको प्रलोभन देखाएर लाखौँ ठगी गर्ने दुई जना पक्राउ",
-  "summary": "काठमाडौँ । वैदेशिक रोजगारीका लागि आकर्षक तलबको प्रलोभन देखाउँदै मलेसिया र क्रोएसिया पठाइदिने भन्दै रकम ठगी गरेको आरोपमा प्रहरीले दुई जनालाई पक्राउ गरेको छ। पक्राउ पर्नेमा काठमाडौँ महानगरपालिका–१४ बस्ने रौतहटको चन्द्रपुर नगरपालिका–७ घर भएका ७६ वर्षीय",
-  "age_h": 1.5
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 127,
- "story_image": "20261212-1721-story.jpg",
- "theme": "forest",
- "image": "20261212-1721.jpg",
- "arm_hook": "impact",
- "experiment": "E1",
- "voice_cues": [
-  0.4
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "low-strings",
- "slide_s": [
-  4.24,
-  6.0,
-  5.99,
-  5.54,
-  4.28
- ],
- "cut_s": [
-  3.89,
-  9.19,
-  14.48,
-  19.32
- ],
- "slide_kinds": [
-  "hook",
-  "number",
-  "map",
-  "map",
-  "question"
- ],
- "video": "20261212-1721.mp4",
- "cover": "20261212-1721.jpg",
- "type": "reel",
- "voice_for": "2026-12-12",
- "voice_stamp": "20261212-1721",
- "voice_text": "Two arrested for fake Malaysia and Croatia job offers. For you, check any foreign job offer carefully before paying an agent."
+ "theme": "navy",
+ "image": "20261212-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261212-2121.mp4",
+ "cover": "20261212-2121.jpg"
 }
