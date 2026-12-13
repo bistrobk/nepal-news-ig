@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "index": 37,
+ "category": "Society",
+ "headline_ne": "उडान रद्द भए यात्रुको जिम्मा एयरलाइन्सको: नयाँ निर्देशन",
+ "headline_en": "Flight cancelled? Airlines must now look after you, CAAN says",
+ "points_ne": [
+  "नागरिक उड्डयन प्राधिकरणले एयरलाइन्सलाई यात्रुको अधिकार सुनिश्चित गर्न निर्देशन दिएको छ।",
+  "उडान रद्द भएमा एयरलाइन्सले यात्रुको व्यवस्थापनको जिम्मा लिनुपर्नेछ।",
+  "चढ्न नदिइएको वा उडान अन्यत्र मोडिएको अवस्थामा पनि यो नियम लागू हुन्छ।",
+  ""
+ ],
+ "points_en": [
+  "CAAN has directed airlines to ensure passengers' rights under the prevailing regulations.",
+  "Airlines must take responsibility for passengers when a flight is cancelled.",
+  "The rule also covers denied boarding and diverted flights.",
+  "The rules of December 11 set out these duties."
+ ],
+ "caption": "Nepal flight cancellation rules: airlines now responsible for passengers.\n\nThe Civil Aviation Authority of Nepal (CAAN) has issued a notice directing airlines to protect passengers' rights. Under the rules of December 11, airlines must manage passengers when flights are cancelled, boarding is denied or flights are diverted.\n\nनेपाल नागरिक उड्डयन प्राधिकरणले एयरलाइन्सहरूलाई यात्रुको अधिकार सुनिश्चित गर्न निर्देशन दिएको छ। उडान रद्द भएमा, चढ्न नदिइएमा वा उडान अन्यत्र मोडिएमा यात्रुको व्यवस्थापन एयरलाइन्सले नै गर्नुपर्छ।\n\nHave you ever been stranded by a cancelled flight?\n\nSend this to a friend flying in or out of Nepal soon.\n\nSource: Onlinekhabar English",
+ "hashtags": [
+  "NepalNews",
+  "CAAN",
+  "NepalAviation",
+  "PassengerRights",
+  "Travel"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Ever had a flight cancelled in Nepal?",
+ "means_en": "For you: matters if you fly in Nepal and your flight is cancelled or diverted.",
+ "means_ne": "तपाईंका लागि: नेपालमा उडान गर्दा उडान रद्द वा अन्यत्र मोडिएमा यो नियम तपाईंलाई काम लाग्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/airlines-responsible-for-managing.html",
+  "title": "Airlines responsible for managing passengers if flights are cancelled or diverted",
+  "summary": "Kathmandu, December 13 Airlines must now take responsibility for passengers’ rights in cases of flight cancellations, denied boarding, and diversions. The Civil Aviation Authority of Nepal (CAAN) issued a notice directing airlines to do so. Under the rules of December 11, airlines must ensure passengers’ rights as per prevailing regulations when a flight is cancelled, […] The post Airlines responsible for managing passengers if flights are cancelled or diverted appeared first on OnlineKhabar English News .",
+  "age_h": 1.0
+ },
+ "no": 130,
+ "story_image": "20261213-1321-story.jpg",
+ "theme": "bone",
+ "image": "20261213-1321.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261213-1321.mp4",
+ "cover": "20261213-1321.jpg",
+ "type": "reel"
+}
