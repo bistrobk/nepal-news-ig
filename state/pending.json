@@ -1,81 +1,38 @@
 {
- "ok": true,
- "index": 8,
- "category": "Business",
- "headline_ne": "भ्याट बिल लिएपछि ६ महिनाभित्र भुक्तानी गर्नैपर्ने",
- "headline_en": "Pay your VAT bill within 180 days or lose the deduction",
- "points_ne": [
-  "भ्याट बिल जारी गरेर उधारो नतिर्नेलाई लक्षित गरी यो व्यवस्था ल्याइएको हो।",
-  "भ्याट बिल लिएपछि १८० दिनभित्र भुक्तानी गर्नैपर्ने व्यवस्था छ।",
-  "बिल जारी भएको ६ महिना कटेपछि भ्याट कट्टी गरेर भुक्तानी गर्न पाइने छैन।"
- ],
- "points_en": [
-  "The rule targets those who get VAT bills but do not pay on credit.",
-  "Payment for a VAT bill must now be made within 180 days.",
-  "Once six months pass after the bill, payment cannot be made with VAT deducted."
- ],
- "caption": "Nepal VAT bill rule: payment now due within 180 days.\n\nA new provision requires payment within 180 days of getting a VAT bill. It targets those who take VAT bills but do not pay what they owe. After six months, VAT cannot be deducted when paying.\n\nभ्याट बिल लिएपछि १८० दिनभित्र भुक्तानी गर्नैपर्ने नयाँ व्यवस्था आएको छ। उधारो नतिर्नेलाई लक्षित गरिएको हो। ६ महिना कटेपछि भ्याट कट्टी गरेर भुक्तानी गर्न पाइने छैन।\n\nDoes your business sell or buy on credit?\n\nSend this to a shopkeeper or business owner you know.\n\nSource: Onlinekhabar",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: here is your evening roundup.\n\n1. Airlines must now assist passengers on cancelled flights, CAAN says\n2. Rain and snow likely in eastern hills and mountains\n3. Week in Nepal: a look back\n\nआजको नेपाल:\n१. उडान रद्द भए एयरलाइन्सले यात्रुलाई सहयोग गर्नुपर्ने\n२. पूर्वी पहाड र हिमालमा वर्षा र हिमपातको सम्भावना\n३. नेपालमा यो साता: एक झलक\n\nHave you ever had a flight cancelled in Nepal? Tell us below.\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "VAT",
-  "NepalBusiness",
-  "Tax"
+  "TodayInNepal",
+  "CAAN",
+  "NepalWeather"
  ],
- "stat": "180 days",
- "stat_label": "deadline to pay VAT bill",
- "question": "Do you run a business that sells on credit?",
- "means_en": "For you: matters if you buy or sell on credit and use VAT bills.",
- "means_ne": "तपाईंका लागि: उधारोमा भ्याट बिलमा किनबेच गर्नुहुन्छ भने यो नियम महत्त्वपूर्ण छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Society",
+   "Airlines must now assist passengers on cancelled flights",
+   "उडान रद्द भए एयरलाइन्सले यात्रुलाई सहयोग गर्नुपर्ने"
+  ],
+  [
+   "Weather",
+   "Rain and snow likely in eastern hills, mountains",
+   "पूर्वी पहाड र हिमालमा वर्षा र हिमपातको सम्भावना"
+  ],
+  [
+   "Week",
+   "Week in Nepal: a look back",
+   "नेपालमा यो साता: एक झलक"
+  ]
+ ],
  "story": {
-  "source": "Onlinekhabar",
-  "link": "https://www.onlinekhabar.com/2026/12/2076428/what-is-the-meaning-of-the-provision-that-vat-must-be-paid-within-180-days-of-receiving-the-bill",
-  "title": "भ्याट बिल लिएपछि १८० दिनभित्र भुक्तानी गर्नैपर्ने व्यवस्थाको अन्तर्य के हो ?",
-  "summary": "सामान्यतया भ्याट बिल जारी गर्ने तर उधारो नतिर्नेलाई लक्षित गर्दै यो व्यवस्था ल्याइएको हो । यो प्रावधान लागु भएपछि बिल जारी भएको ६ महिना कटेपछि भ्याट कट्टी गरेर भुक्तानी गर्न पाइने छैन ।",
-  "age_h": 0.2
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 131,
- "story_image": "20261213-1721-story.jpg",
- "theme": "vermilion",
- "image": "20261213-1721.jpg",
- "arm_hook": "stat",
- "experiment": "E1",
- "voice_cues": [
-  0.4,
-  4.77
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "bansuri-dawn",
- "slide_s": [
-  5.02,
-  7.05,
-  6.0,
-  5.77,
-  6.0,
-  4.94
- ],
- "cut_s": [
-  4.67,
-  11.02,
-  16.32,
-  21.39,
-  26.69
- ],
- "slide_kinds": [
-  "hook",
-  "foryou",
-  "text",
-  "photo",
-  "text",
-  "question"
- ],
- "video": "20261213-1721.mp4",
- "cover": "20261213-1721.jpg",
- "type": "reel",
- "voice_for": "2026-12-13",
- "voice_stamp": "20261213-1721",
- "voice_text": "Pay your VAT bill within 180 days or lose the deduction. For you, matters if you buy or sell on credit and use VAT bills."
+ "theme": "navy",
+ "image": "20261213-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261213-2121.mp4",
+ "cover": "20261213-2121.jpg"
 }
