@@ -1596,5 +1596,23 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AMofQRjY8_6OCsuIsacySJn\"}}",
   "youtube": "JfKeGStGbW8"
+ },
+ {
+  "time": "2026-12-14T18:23+05:45",
+  "id": "17885042022548148",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Malaysia-bound workers' health check fraud: 28 charged in court",
+  "headline_ne": "मलेसिया जाने श्रमिक ठगी: २८ जनाविरुद्ध मुद्दा दायर",
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/malaysia-fraud-case-filed.html",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "santoor-rain",
+  "video_s": 33.87,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AHPGygAMeDd6n-dVT4owHAC\"}}",
+  "youtube": "9O3ciiQQago"
  }
 ]
