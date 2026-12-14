@@ -1,51 +1,79 @@
 # Weekly growth scorecard
 
-Generated 2026-12-07 (Nepal time)
+Generated 2026-12-15 (Nepal time)
 
 | Measure | This week | Target |
 |---|---|---|
-| Followers | 10 (+1) | +5% a week |
-| Account reach | 0 (-1887) | rising |
-| Profile views | 0 (-171) | rising |
+| Followers | 13 (+3) | +5% a week |
+| Account reach | 0 (+0) | rising |
+| Profile views | 0 (+0) | rising |
 | Shares per 100 reach | - | 1%+ |
 | Saves per 100 reach | - | 1%+ |
 | Likes per 100 reach | - | 3%+ |
-| Avg Reel watch time | 0s (-4.8) | 5s+ |
+| Avg Reel watch time | 0s (+0) | 5s+ |
 | Posts | 70 | |
 
 > Reach is 0 for every post: insights could not be read. Check the token has `instagram_manage_insights` and see the workflow log for the API error.
 
 ## Top 5 posts (shares, saves, reach)
 
-- Direct Kathmandu–Sharjah flights for UAE-bound Nepalis from December 23: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dgo5wIzuA3t/)
-- Foreign job fraud victims can now get every complaint heard: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgoX9wDSSHh/)
-- Today in Nepal: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgnMULFil4v/)
-- Nepal win first match at World Cup Qualifier Play-off: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dgm3yOusnB1/)
-- Government plans its own manpower company to send workers abroad: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/DgmVYoryPcC/)
+- Today in Nepal: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dg7yo24P5uM/)
+- Malaysia-bound workers' health check fraud: 28 charged in court: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dg7eGzRqxob/)
+- Strong earthquake hits north-western China, dozens feared trapped: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dg67v8CIAxO/)
+- Speaker wants Qatar labour deal revised to protect Nepali workers: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dg6ZgMuR7jB/)
+- Today in Nepal: reach 0, shares 0, saves 0 (https://www.instagram.com/reel/Dg5N2wFBPTL/)
 
 ## By category
 
 | Category | Posts | Avg reach | Shares/100 reach |
 |---|---|---|---|
-| Diaspora | 14 | 0 | - |
-| Digest | 8 | 0 | - |
-| Sport | 6 | 0 | - |
-| Week | 1 | 0 | - |
-| Explainer | 4 | 0 | - |
+| Digest | 14 | 0 | - |
+| Diaspora | 17 | 0 | - |
 | World | 2 | 0 | - |
-| Business | 2 | 0 | - |
-| Society | 2 | 0 | - |
-| Economy | 18 | 0 | - |
-| Politics | 7 | 0 | - |
-| Health | 2 | 0 | - |
+| Society | 4 | 0 | - |
+| Week | 2 | 0 | - |
+| Weather | 2 | 0 | - |
+| Health | 3 | 0 | - |
+| Explainer | 4 | 0 | - |
+| Sport | 6 | 0 | - |
+| Education | 1 | 0 | - |
+| Politics | 5 | 0 | - |
+| Business | 1 | 0 | - |
+| Economy | 8 | 0 | - |
 | Tech | 1 | 0 | - |
-| Education | 2 | 0 | - |
-| Weather | 1 | 0 | - |
 
 ## All posts
 
 | Date | Type | Category | Reach | Views | Likes | Saves | Shares | Watch s | Headline |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | REELS | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
+| 2026-12-14 | REELS | Diaspora | 0 |  | 0 |  |  |  | Malaysia-bound workers' health check fraud: 28 charged in court |
+| 2026-12-14 | REELS | World | 0 |  | 1 |  |  |  | Strong earthquake hits north-western China, dozens feared trapped |
+| 2026-12-14 | REELS | Diaspora | 0 |  | 0 |  |  |  | Speaker wants Qatar labour deal revised to protect Nepali workers |
+| 2026-12-13 | REELS | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
+| 2026-12-13 | REELS | Society | 0 |  | 0 |  |  |  | Flight cancelled? Airlines must now look after you, CAAN says |
+| 2026-12-13 | FEED | Week | 0 |  | 0 |  |  |  | Week in Nepal |
+| 2026-12-13 | REELS | Weather | 0 |  | 0 |  |  |  | Rain and snow likely today in eastern hills and mountains |
+| 2026-12-12 | REELS | Digest | 0 |  | 1 |  |  |  | Today in Nepal |
+| 2026-12-12 | REELS | Health | 0 |  | 0 |  |  |  | Nipah virus kills people in India's Telangana, neighbouring states on alert |
+| 2026-12-12 | REELS | Explainer | 0 |  | 4 |  |  |  | Who ruled the Kathmandu valley before any king wrote on stone? 👑🇳🇵 |
+| 2026-12-12 | REELS | Sport | 0 |  | 0 |  |  |  | Nepal face Jersey for the first time in World Cup qualifier |
+| 2026-12-11 | REELS | Digest | 0 |  | 3 |  |  |  | Today in Nepal |
+| 2026-12-11 | REELS | Education | 0 |  | 1 |  |  |  | School trips now need management committee approval first |
+| 2026-12-11 | REELS | Weather | 0 |  | 2 |  |  |  | Kathmandu gets colder, rain possible tomorrow |
+| 2026-12-10 | REELS | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
+| 2026-12-10 | REELS | Health | 0 |  | 0 |  |  |  | Travel clinic rules approved for Nepalis flying abroad and returning |
+| 2026-12-10 | REELS | Diaspora | 0 |  | 2 |  |  |  | Nepalis abroad can now invest and trade in Nepal's share market |
+| 2026-12-09 | REELS | Digest | 0 |  | 1 |  |  |  | Today in Nepal |
+| 2026-12-09 | REELS | Society | 0 |  | 0 |  |  |  | Not registered with Social Security Fund? Govt services may be restricted |
+| 2026-12-09 | REELS | Society | 0 |  | 0 |  |  |  | Part-time and probation workers now must get minimum pay |
+| 2026-12-09 | REELS | Sport | 0 |  | 1 |  |  |  | Army shooters smash national records, win three golds |
+| 2026-12-09 | REELS | Explainer | 0 |  | 0 |  |  |  | In 249 BC an emperor walked into a garden in Nepal and left a message in stone 🪨🇳🇵 |
+| 2026-12-08 | REELS | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
+| 2026-12-08 | REELS | Politics | 0 |  | 1 |  |  |  | Parties agree in principle on voting from outside Nepal |
+| 2026-12-08 | REELS | Diaspora | 0 |  | 0 |  |  |  | Portugal visa work to move to Kathmandu, no more Delhi trips |
+| 2026-12-08 | REELS | Diaspora | 0 |  | 0 |  |  |  | UK university licence cancellations put Nepali students in a squeeze |
+| 2026-12-07 | REELS | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
 | 2026-12-07 | REELS | Diaspora | 0 |  | 0 |  |  |  | Direct Kathmandu–Sharjah flights for UAE-bound Nepalis from December 23 |
 | 2026-12-07 | REELS | Diaspora | 0 |  | 0 |  |  |  | Foreign job fraud victims can now get every complaint heard |
 | 2026-12-06 | REELS | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
@@ -88,31 +116,3 @@ Generated 2026-12-07 (Nepal time)
 | 2026-12-01 | FEED | Economy | 0 |  | 0 |  |  |  | Hetauda-Dhalkebar 400 kV transmission line testing begins |
 | 2026-12-01 | REELS | Economy | 0 |  | 1 |  |  |  | Rastra Bank keeps policy rate at 4.25 percent |
 | 2026-12-01 | FEED | Economy | 0 |  | 0 |  |  |  | Nepal Rastra Bank Sets Today's Foreign Exchange Rates |
-| 2026-12-01 | FEED | Economy | 0 |  | 0 |  |  |  | Govt offers up to Rs 800,000 for flood-hit homes |
-| 2026-11-30 | FEED | Digest | 0 |  | 0 |  |  |  | Today in Nepal |
-| 2026-11-30 | FEED | Economy | 0 |  | 0 |  |  |  | Government announces 25-point economic reform programme |
-| 2026-11-30 | FEED | Health | 0 |  | 0 |  |  |  | Nepal Records Over 34,000 HIV Infections |
-| 2026-11-30 | REELS | Economy | 0 |  | 2 |  |  |  | Labour Ministry launches two platforms for returnee migrant workers |
-| 2026-11-30 | FEED | Society | 0 |  | 0 |  |  |  | Road accidents kill 2,707 Nepalis in one year |
-| 2026-11-30 | FEED | Diaspora | 0 |  | 0 |  |  |  | Australia raises onshore visa fees by A$1,500 |
-| 2026-11-30 | FEED | Economy | 0 |  | 0 |  |  |  | Karnali Development Bank depositors keep protesting |
-| 2026-11-30 | FEED | Education | 0 |  | 0 |  |  |  | IIT Kanpur proposes first international campus in Nepal |
-| 2026-11-30 | FEED | Business | 0 |  | 1 |  |  |  | Aashutosh Energy IPO opens for locals, migrant workers |
-| 2026-11-30 | FEED | Sport | 0 |  | 0 |  |  |  | Bhupen Shrestha wins taekwondo gold in Australia |
-| 2026-11-30 | FEED | World | 0 |  | 0 |  |  |  | 7.4 quake hits near Alaska, tsunami warning issued |
-| 2026-11-30 | FEED | Sport | 0 |  | 1 |  |  |  | Nepal cricket head coach Stuart Law resigns |
-| 2026-11-30 | FEED | Politics | 0 |  | 0 |  |  |  | President consults constitutional experts on pending ordinances |
-| 2026-11-30 | REELS | Politics | 0 |  | 1 |  |  |  | Government aims to finish Chepang Road in three years |
-| 2026-11-30 | FEED | Economy | 0 |  | 0 |  |  |  | Budhigandaki project starts with Rs 1.5 billion budget |
-| 2026-11-30 | FEED | Politics | 0 |  | 0 |  |  |  | Deuba claims he remains Congress president |
-| 2026-11-29 | FEED | Digest | 0 |  | 1 |  |  |  | Today in Nepal |
-| 2026-11-29 | FEED | Economy | 0 |  | 1 |  |  |  | Rastra Bank to mint 150 million Rs 5 coins |
-| 2026-11-29 | FEED | Economy | 0 |  | 1 |  |  |  | EV imports rise while standards remain in draft |
-| 2026-11-29 | REELS | Economy | 0 |  | 2 |  |  |  | Foreign Employment Act to Be Amended Broadly |
-| 2026-11-29 | REELS | Explainer | 0 |  | 5 |  |  |  | Nepal's history, in 52 short stories 🇳🇵 |
-| 2026-11-29 | FEED | Economy | 0 |  | 1 |  |  |  | Underground hundi network spreads for remittances |
-| 2026-11-29 | FEED | Education | 0 |  | 2 |  |  |  | Teachers' Federation Warns of Fresh Agitation |
-| 2026-11-29 | FEED | Weather | 0 |  | 1 |  |  |  | Manang's Thulagi Lake Grows Fourfold in Seven Years |
-| 2026-11-29 | REELS | Explainer | 0 |  | 3 |  |  |  | Why do so many Nepalis leave home? 🇳🇵✈️ |
-| 2026-11-29 | FEED | Economy | 0 |  | 1 |  |  |  | Nepal earns Rs 20.48 billion from electricity exports |
-| 2026-11-29 | FEED | Diaspora | 0 |  | 1 |  |  |  | Nepalis in Australia top 213,000, nearly five-fold |
