@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "index": 11,
+ "category": "World",
+ "headline_ne": "चीनको गान्सुमा शक्तिशाली भूकम्प, धेरै मानिस भग्नावशेषमा फसेको आशंका",
+ "headline_en": "Strong earthquake hits north-western China, dozens feared trapped",
+ "points_ne": [
+  "चीनको गान्सु प्रान्तमा सोमबार बिहान ५.८ म्याग्निच्युडको भूकम्प गएको छ।",
+  "भूकम्पमा कम्तीमा ६१ जनाको मृत्यु भएको र १२१ जना घाइते भएका छन्।",
+  "थप ४१ जना भग्नावशेषमुनि फसेको आशंका छ, सीसीटीभीले जनाएको छ।",
+  ""
+ ],
+ "points_en": [
+  "61 people have died in a 5.8-magnitude earthquake in China's Gansu Province on Monday morning.",
+  "At least 121 others have been injured in the quake.",
+  "Another 41 people are feared trapped under rubble, according to CCTV.",
+  "The quake struck at 5:13 am local time."
+ ],
+ "caption": "China Gansu earthquake: 61 dead, 121 injured. A 5.8-magnitude earthquake struck China's north-western Gansu Province on Monday morning. At least 61 people were killed and 121 injured, and another 41 are feared trapped under rubble, according to CCTV.\n\nचीनको गान्सु ... प्रान्तमा सोमबार बिहान ५.८ म्याग्निच्युडको भूकम्प गयो। कम्तीमा ६१ जनाको मृत्यु र १२१ जना घाइते भएका छन्। थप ४१ जना भग्नावशेषमुनि फसेको आशंका छ।\n\nHave you checked on friends or family in China?\n\nSend this to a friend or relative living in China.\n\nSource: Onlinekhabar English",
+ "hashtags": [
+  "NepalNews",
+  "China",
+  "Earthquake",
+  "Gansu",
+  "WorldNews"
+ ],
+ "stat": "61",
+ "stat_label": "people killed in quake",
+ "question": "Know someone living in China?",
+ "means_en": "For you: matters if you have family or friends in north-western China.",
+ "means_ne": "तपाईंका लागि: उत्तरपश्चिम चीनमा आफन्त वा साथी हुनुहुन्छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/earthquake-in-chinas-gansu-province-kills-61-injures-121.html",
+  "title": "Earthquake in China’s Gansu province kills 61, injures 121",
+  "summary": "Beijing, December 14 At least 61 people have been killed and 121 others injured in a 5.8-magnitude earthquake that struck China’s northwestern Gansu Province on Monday morning. Another 41 people are feared trapped under the rubble, according to Chinese state broadcaster CCTV. The earthquake struck at 5:13 am local time, with its epicentre in Huining […] The post Earthquake in China’s Gansu province kills 61, injures 121 appeared first on OnlineKhabar English News .",
+  "age_h": 0.3
+ },
+ "no": 133,
+ "story_image": "20261214-1321-story.jpg",
+ "theme": "mint",
+ "image": "20261214-1321.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261214-1321.mp4",
+ "cover": "20261214-1321.jpg",
+ "type": "reel"
+}
