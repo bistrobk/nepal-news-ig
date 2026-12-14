@@ -1580,5 +1580,21 @@
   "video_s": 27.87,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AIjjLMatVwiGixjwySH03ke\"}}",
   "youtube": "GvyfZ5zWgow"
+ },
+ {
+  "time": "2026-12-14T13:23+05:45",
+  "id": "17916910809560824",
+  "type": "reel",
+  "category": "World",
+  "headline_en": "Strong earthquake hits north-western China, dozens feared trapped",
+  "headline_ne": "चीनको गान्सुमा शक्तिशाली भूकम्प, धेरै मानिस भग्नावशेषमा फसेको आशंका",
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/earthquake-in-chinas-gansu-province-kills-61-injures-121.html",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "fast",
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AMofQRjY8_6OCsuIsacySJn\"}}",
+  "youtube": "JfKeGStGbW8"
  }
 ]
