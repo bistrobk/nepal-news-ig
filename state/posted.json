@@ -1562,5 +1562,23 @@
   "video_s": 8.57,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AMsmi-orUlowYoIGKwZbkWz\"}}",
   "youtube": "jJteg7i_OdI"
+ },
+ {
+  "time": "2026-12-14T08:23+05:45",
+  "id": "17934952929222437",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Speaker wants Qatar labour deal revised to protect Nepali workers",
+  "headline_ne": "कतारमा काम गर्ने नेपालीका लागि श्रम सम्झौता बदल्न सभामुखको जोड",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2076713/speaker-stresses-review-of-labor-agreement-with-qatar-to-ensure-rights-of-nepali-workers",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "valley-pads",
+  "video_s": 27.87,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AIjjLMatVwiGixjwySH03ke\"}}",
+  "youtube": "GvyfZ5zWgow"
  }
 ]
