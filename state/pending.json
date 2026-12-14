@@ -1,0 +1,85 @@
+{
+ "ok": true,
+ "index": 13,
+ "category": "Diaspora",
+ "headline_ne": "मलेसिया जाने श्रमिक ठगी: २८ जनाविरुद्ध मुद्दा दायर",
+ "headline_en": "Malaysia-bound workers' health check fraud: 28 charged in court",
+ "points_ne": [
+  "२८ जनालाई प्रतिवादी बनाएर मुद्दा काठमाडौं जिल्ला अदालतमा दायर गरिएको छ।",
+  "मलेसिया जाने नेपाली श्रमिकको स्वास्थ्य परीक्षणका नाममा ठगी भएको आरोप छ।",
+  "सीआईबीको दुई महिना लामो अनुसन्धानपछि सोमबार जिल्ला सरकारी वकिल कार्यालयले मुद्दा दायर गरेको हो।"
+ ],
+ "points_en": [
+  "A case against 28 defendants has been filed at the Kathmandu District Court.",
+  "The fraud involved health checkups for Nepali workers bound for Malaysia.",
+  "The Kathmandu District Government Attorney's Office filed it on Monday after a two-month CIB investigation."
+ ],
+ "caption": "Nepal Malaysia worker fraud case: 28 charged over health checkup scam.\n\nThe Kathmandu District Government Attorney's Office filed a case at the Kathmandu District Court on Monday over the fraud involving health checkups for Nepali workers bound for Malaysia. It names 28 defendants and claims Rs 2.17 billion, after a two-month CIB investigation by Nepal Police.\n\nमलेसिया जाने नेपाली श्रमिकको स्वास्थ्य परीक्षणका नाममा भएको ठगी प्रकरणमा सोमबार काठमाडौं जिल्ला अदालतमा मुद्दा दायर भएको छ। २८ जनालाई प्रतिवादी बनाइएको छ र २ अर्ब १७ करोड बिगो दाबी गरिएको छ।\n\nDo you know someone who went to Malaysia for work?\n\nSend this to a friend planning to work in Malaysia.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "Malaysia",
+  "ForeignEmployment",
+  "MigrantWorkers",
+  "Fraud"
+ ],
+ "stat": "28",
+ "stat_label": "people named as defendants",
+ "question": "Know someone working in Malaysia?",
+ "means_en": "For you: matters if you or family plan to work in Malaysia.",
+ "means_ne": "तपाईंका लागि: तपाईं वा परिवारका सदस्य मलेसिया काम गर्न जाँदै हुनुहुन्छ भने महत्त्वपूर्ण।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/malaysia-fraud-case-filed.html",
+  "title": "Malaysia fraud case filed against 28 people, Rs 2.17 billion claimed",
+  "summary": "Kathmandu, December 14 A case has been filed over the fraud involving health checkups for Nepali workers bound for Malaysia. The Kathmandu District Government Attorney’s Office filed the case at the Kathmandu District Court on Monday. It did so after a two-month investigation by the Central Investigation Bureau (CIB) of Nepal Police. The case names […] The post Malaysia fraud case filed against 28 people, Rs 2.17 billion claimed appeared first on OnlineKhabar English News .",
+  "age_h": 0.4
+ },
+ "no": 134,
+ "story_image": "20261214-1721-story.jpg",
+ "theme": "forest",
+ "image": "20261214-1721.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4,
+  3.99
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "santoor-rain",
+ "slide_s": [
+  4.24,
+  6.23,
+  5.99,
+  5.99,
+  5.54,
+  6.0,
+  4.06
+ ],
+ "cut_s": [
+  3.89,
+  9.42,
+  14.71,
+  20.0,
+  24.84,
+  30.14
+ ],
+ "slide_kinds": [
+  "hook",
+  "foryou",
+  "number",
+  "map",
+  "map",
+  "map",
+  "question"
+ ],
+ "video": "20261214-1721.mp4",
+ "cover": "20261214-1721.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-14",
+ "voice_stamp": "20261214-1721",
+ "voice_text": "Malaysia-bound workers' health check fraud: 28 charged in court. For you, matters if you or family plan to work in Malaysia."
+}
