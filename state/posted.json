@@ -1628,5 +1628,23 @@
   "video_s": 8.57,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ANaTuK_TBQldLOJoHLVTGBY\"}}",
   "youtube": "2q5VnmFuEtM"
+ },
+ {
+  "time": "2026-12-15T08:24+05:45",
+  "id": "17898648210439829",
+  "type": "reel",
+  "category": "Sport",
+  "headline_en": "Bhurtel's big innings gives Nepal a fourth straight Playoff win",
+  "headline_ne": "भुर्तेलको ९१ रनले नेपालको प्लेअफमा लगातार चौथो जित",
+  "source": "The Rising Nepal",
+  "link": "https://risingnepaldaily.com/news/89785",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "madal-walk",
+  "video_s": 27.18,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AcUH-ZramcXK3OFn3KGrjK5\"}}",
+  "youtube": "NiFC0wCLjOY"
  }
 ]
