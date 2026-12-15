@@ -1,84 +1,32 @@
 {
- "ok": true,
- "index": 26,
- "category": "Economy",
- "headline_ne": "महँगी बढ्यो: घ्यूतेल र फलफूल बढी महँगा",
- "headline_en": "Prices rising faster: ghee, oil and fruit cost more",
- "points_ne": [
-  "कात्तिकमा वार्षिक उपभोक्ता मुद्रास्फीति ६.०८ प्रतिशत पुगेको छ।",
-  "अघिल्लो वर्षको सोही महिनामा यो दर १.११ प्रतिशत मात्र थियो।",
-  "घ्यूतेल र फलफूलको मूल्य उच्च दरमा बढेको छ।"
- ],
- "points_en": [
-  "6.08% was Nepal's annual consumer inflation in Kartik, the central bank reported.",
-  "In the same month last year, inflation was only 1.11%.",
-  "Prices of ghee, cooking oil and fruit rose at a high rate."
- ],
- "caption": "Nepal inflation Kartik: prices are rising much faster than last year.\n\nNepal Rastra Bank says annual consumer inflation reached 6.08% in Kartik, compared with 1.11% a year earlier. Ghee, oil and fruit prices rose at a high rate.\n\nनेपाल राष्ट्र बैंकका अनुसार कात्तिकमा वार्षिक उपभोक्ता मुद्रास्फीति ६.०८ प्रतिशत पुगेको छ, अघिल्लो वर्ष १.११ प्रतिशत थियो। घ्यूतेल र फलफूलको मूल्य उच्च दरमा बढेको छ।\n\nHave you noticed your kitchen bill going up lately?\n\nSend this to a family member who manages the household budget.\n\nSource: Ratopati",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: a cricket win and a road closure to plan around.\n\n1. Bhurtel's big innings gives Nepal fourth straight win\n2. Arniko Highway Dhulikhel-Khawa stretch closed for upgrade\n\n१. भुर्तेलको ठूलो इनिङ्सले नेपाललाई लगातार चौथो जित\n२. अरनिको राजमार्गको धुलिखेल-खवा खण्ड स्तरोन्नतिका लागि बन्द\n\nWhich story matters most to you today?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "Inflation",
-  "NepalEconomy",
-  "NepalRastraBank"
+  "TodayInNepal",
+  "NepalCricket"
  ],
- "stat": "6.08%",
- "stat_label": "annual inflation in Kartik",
- "question": "Which food item got costlier for you?",
- "means_en": "For you: ghee, oil and fruit cost more, so the household food bill may rise.",
- "means_ne": "तपाईंका लागि: घ्यूतेल र फलफूल महँगो भएकाले घरखर्च बढ्न सक्छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Sport",
+   "Bhurtel's big innings gives Nepal fourth straight win",
+   "भुर्तेलको ठूलो इनिङ्सले नेपाललाई लगातार चौथो जित"
+  ],
+  [
+   "Society",
+   "Arniko Highway Dhulikhel-Khawa stretch closed for upgrade",
+   "अरनिको राजमार्गको धुलिखेल-खवा खण्ड स्तरोन्नतिका लागि बन्द"
+  ]
+ ],
  "story": {
-  "source": "Ratopati",
-  "link": "https://www.ratopati.com/story/611939/inflation-reaches-608-percent-in-kartik-prices-of-ghee-and-fruits-increase-at-high-rate",
-  "title": "कात्तिकमा मुद्रास्फीति ६.०८ प्रतिशत पुग्यो, घ्यूतेल र फलफूलको मूल्य उच्च दरमा वृद्धि",
-  "summary": "काठमाडौँ । चालु आर्थिक वर्ष २०८३/८४ को कात्तिक महिनामा वार्षिक विन्दुगत उपभोक्ता मुद्रास्फीति ६.०८ प्रतिशत पुगेको छ । नेपाल राष्ट्र बैंकले मंगलबार सार्वजनिक गरेको प्रतिवेदनअनुसार अघिल्लो वर्षको सोही महिनामा यस्तो मुद्रास्फीति १.११ प्रतिशत मात्र थियो । समीक्षा",
-  "age_h": 0.6
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 138,
- "story_image": "20261215-1721-story.jpg",
- "theme": "mint",
- "image": "20261215-1721.jpg",
- "arm_hook": "headline",
- "experiment": "E1",
- "voice_cues": [
-  0.4,
-  3.99
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "bansuri-dawn",
- "slide_s": [
-  4.24,
-  7.46,
-  5.99,
-  5.77,
-  5.32,
-  5.77,
-  4.5
- ],
- "cut_s": [
-  3.89,
-  10.65,
-  15.94,
-  21.01,
-  25.63,
-  30.7
- ],
- "slide_kinds": [
-  "hook",
-  "foryou",
-  "number",
-  "photo",
-  "photo",
-  "photo",
-  "question"
- ],
- "video": "20261215-1721.mp4",
- "cover": "20261215-1721.jpg",
- "type": "reel",
- "voice_for": "2026-12-15",
- "voice_stamp": "20261215-1721",
- "voice_text": "Prices rising faster: ghee, oil and fruit cost more. For you, ghee, oil and fruit cost more, so the household food bill may rise."
+ "theme": "navy",
+ "image": "20261215-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261215-2121.mp4",
+ "cover": "20261215-2121.jpg"
 }
