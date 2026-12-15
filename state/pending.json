@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "index": 1,
+ "category": "Sport",
+ "headline_ne": "भुर्तेलको ९१ रनले नेपालको प्लेअफमा लगातार चौथो जित",
+ "headline_en": "Bhurtel's big innings gives Nepal a fourth straight Playoff win",
+ "points_ne": [
+  "सलामी ब्याटर कुशल भुर्तेलले १०२ बलमा संयमित ९१ रन बनाए।",
+  "उनको खेलले नेपाललाई प्लेअफमा लगातार चौथो जित दिलायो।",
+  "समाचारअनुसार यो जित डिसेम्बर १५ मा काठमाडौंबाट रिपोर्ट गरिएको हो।",
+  ""
+ ],
+ "points_en": [
+  "91 runs came off 102 balls from opener Kushal Bhurtel, a composed innings.",
+  "His knock steered Nepal to a fourth consecutive victory at the Playoff.",
+  "The result was reported on Dec. 15 from Kathmandu.",
+  "."
+ ],
+ "caption": "Nepal cricket Playoff win: Bhurtel's 91 gives Nepal a fourth straight victory.\n\nOpener Kushal Bhurtel scored a composed 91 off 102 balls to steer Nepal to their fourth consecutive victory at the Playoff.\n\nसलामी ब्याटर कुशल भुर्तेलले १०२ बलमा ९१ रन बनाउँदै नेपाललाई प्लेअफमा लगातार चौथो जित दिलाए।\n\nWhich Nepal player impressed you most so far?\n\nSend this to a friend who follows Nepal cricket.\n\nSource: The Rising Nepal",
+ "hashtags": [
+  "NepalNews",
+  "NepalCricket",
+  "KushalBhurtel",
+  "Playoff"
+ ],
+ "stat": "91",
+ "stat_label": "runs by Kushal Bhurtel",
+ "question": "Who is your player of the tournament?",
+ "means_en": "For you: good news if you follow Nepal cricket and the Playoff.",
+ "means_ne": "तपाईंका लागि: नेपाली क्रिकेट र प्लेअफ हेर्नुहुन्छ भने राम्रो खबर।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "The Rising Nepal",
+  "link": "https://risingnepaldaily.com/news/89785",
+  "title": "Bhurtel's 91 powers Nepal to fourth consecutive victory at Playoff",
+  "summary": "By A Staff Reporter,Kathmandu, Dec. 15: Opener Kushal Bhurtel struck a composed 91 off 102 balls to steer Nepal to a com...",
+  "age_h": 0.1
+ },
+ "no": 136,
+ "story_image": "20261215-0821-story.jpg",
+ "theme": "forest",
+ "image": "20261215-0821.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "madal-walk",
+ "slide_s": [
+  4.0,
+  5.99,
+  5.77,
+  5.1,
+  5.32,
+  4.5
+ ],
+ "cut_s": [
+  3.65,
+  8.94,
+  14.01,
+  18.41,
+  23.03
+ ],
+ "slide_kinds": [
+  "hook",
+  "text",
+  "photo",
+  "map",
+  "foryou",
+  "question"
+ ],
+ "video": "20261215-0821.mp4",
+ "cover": "20261215-0821.jpg",
+ "type": "reel"
+}
