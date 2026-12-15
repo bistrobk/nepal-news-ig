@@ -38,12 +38,16 @@ jobs:
         continue-on-error: true   # a scoring problem never blocks the report
         run: python -m bot.main score
 
+      - name: Auto-tune within safe limits (state/tuning.json, log in state/tuning-log.md)
+        continue-on-error: true   # skips itself when insights failed or data is thin
+        run: python -m bot.tuning
+
       - name: Save report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/report.md state/growth.json
-          for f in state/arm_scores.json state/insights72.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in state/arm_scores.json state/insights72.json state/tuning.json state/tuning-log.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -q -m "report: $(TZ=Asia/Kathmandu date +%Y-%m-%d)"
           git pull -q --rebase && git push -q

@@ -113,6 +113,16 @@ def _keep_complete(post):
     return len(pairs) >= 2
 
 
+def _mix_line(posted):
+    """Target topic mix from state/tuning.json (bot/tuning.py); empty when on target or unreadable."""
+    try:
+        from .tuning import mix_note
+        return mix_note(posted)
+    except Exception as e:   # tuning must never stop a post
+        print(f"mix note skipped: {e}")
+        return ""
+
+
 def write_post(stories, posted):
     recent = [p["headline_en"] for p in posted if p.get("type") != "digest"][-30:]
     cands = "\n\n".join(
@@ -127,7 +137,8 @@ def write_post(stories, posted):
     econ = round(100 * last.count("Economy") / len(last)) if last else 0
     prompt = (f"Posted today by category: {counts}\n"
               f"Economy share of the last {len(last)} posts: {econ}%"
-              + (" (over the 25% cap)" if econ > 25 else "") + "\n\n"
+              + (" (over the 25% cap)" if econ > 25 else "") + "\n"
+              + (_mix_line(posted) + "\n") + "\n"
               f"Recently posted (do not repeat):\n- " + "\n- ".join(recent or ["(none)"])
               + f"\n\nCandidates:\n\n{cands}")
 

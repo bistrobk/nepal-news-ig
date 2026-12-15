@@ -25,7 +25,8 @@ NPT = config.NPT
 
 
 def caption_text(post):
-    tags = " ".join(f"#{h}" for h in post["hashtags"])
+    from .tuning import max_tags
+    tags = " ".join(f"#{h}" for h in post["hashtags"][:max_tags()])   # 3-5, tuned weekly
     follow = f"Follow {config.HANDLE} for Nepal news in Nepali and English."
     return f"{post['caption'].strip()}\n\n{follow}\n\n{tags}"[:2200]
 
@@ -413,7 +414,7 @@ def calm_plan(post, pics, tall, photo, min_secs=0.0):
 
 
 def publish():
-    from . import publish as ig
+    from . import publish as ig, tuning
     if not config.PENDING_FILE.exists():
         print("No pending post")
         return
@@ -444,6 +445,7 @@ def publish():
         "source": post["story"]["source"],
         "link": post["story"]["link"],
         **{k: post[k] for k in ("experiment", "arm_hook", "arm_cta", "reel_style", "reel_look", "music_bed") if post.get(k)},
+        "n_tags": min(len(post.get("hashtags") or []), tuning.max_tags()),
         **video_secs(post),
         **other,
     })
@@ -547,9 +549,9 @@ def report():
              f"| Likes per 100 reach | {_pct(likes, reach)} | 3%+ |",
              f"| Avg Reel watch time | {week['avg_watch_s']}s{delta('avg_watch_s')} | 5s+ |",
              f"| Posts | {week['posts']} | |", ""]
-    if not reach:
-        lines += ["> Reach is 0 for every post: insights could not be read. Check the token has "
-                  "`instagram_manage_insights` and see the workflow log for the API error.", ""]
+    if not reach:   # loud first line, with the fix steps (bot/tuning.py, docs/INSIGHTS_SETUP.md)
+        from .tuning import insights_alert
+        lines = [insights_alert(ig._errors[0] if ig._errors else "reach is 0 for every post"), ""] + lines
 
     top = sorted(rows, key=lambda r: -(_n(r.get("shares")) * 3 + _n(r.get("saved")) * 2 + _n(r.get("reach")) / 100))[:5]
     lines += ["## Top 5 posts (shares, saves, reach)", ""]

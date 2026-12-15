@@ -2,7 +2,8 @@
 
 One experiment live at a time (LIVE). Arms are picked as a bandit:
   explore  round-robin (fewest posts so far) until every arm has EXPLORE scored posts
-  exploit  best mean score 70% of the time, the other arms share the other 30%
+  exploit  E1 (arm_hook): sample from state/tuning.json hook_weights (weekly Thompson sampling,
+           20% explore floor, bot/tuning.py). Other experiments: best mean 70%, the rest 30%.
 An arm the post cannot show (no stat, no "For you" line) is skipped for that post, and the arm
 actually used is what gets recorded.
 
@@ -62,6 +63,9 @@ def pick(post, posted, photo, rng=random):
     summary = _load(SCORES_FILE, {}).get("arms", {}).get(key, {})
     scored = {a: summary.get(a, {}).get("n", 0) for a in arms}
     if all(scored[a] >= EXPLORE for a in arms):
+        if key == "arm_hook":   # weekly Thompson weights with a 20% explore floor (bot/tuning.py)
+            from . import tuning
+            return tuning.hook_pick(ok, rng), "thompson"
         best = max(arms, key=lambda a: summary[a]["mean"])
         if rng.random() < BEST_SHARE:
             want = [best] + [a for a in arms if a != best]

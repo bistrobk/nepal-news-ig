@@ -16,12 +16,13 @@ import json
 import os
 from datetime import datetime, timedelta
 
-from . import config
+from . import config, tuning
 
 FIRST_HOUR = 6          # first post at 06:00 Nepal time
 LAST_HOUR = 21          # last post in the 21:00 hour; nothing from 22:00
-REEL_HOURS = {8, 18}     # morning reel, evening reel
-CARD_HOURS = {13}        # lunch card: 2 reels + 1 card + digest = 3-4 posts a day
+# Slots open for 60 min from their start. The 08:00 reel and 13:00 card start times come from
+# state/tuning.json (bot/tuning.py moves them at most 60 min a week); the 18:00 voice reel is fixed.
+# 2 reels + 1 card + digest = 3-4 posts a day.
 # Fewer, better posts: routine stories go only into the 21:00 digest.
 CAROUSEL_DAY = 6               # Sunday: 'Week in Nepal' carousel
 CAROUSEL_HOURS = {10, 11, 12}  # first free run in this window (GitHub runs late)
@@ -65,15 +66,27 @@ def decide(now=None, posted=None, pending=None, vo_dir=None):
     if now.weekday() == CAROUSEL_DAY and now.hour in CAROUSEL_HOURS \
             and not any(k == "carousel" for _, k in today):
         return "carousel", "Sunday 'Week in Nepal' not posted yet"
-    if any(t.hour == now.hour and k != "digest" for t, k in today):
-        return "skip", f"already posted in the {now.hour}:00 hour"
-    if now.hour not in REEL_HOURS | CARD_HOURS:
-        return "skip", f"{now.hour}:00 is not a posting hour"
+    slot = current_slot(now)
+    if slot is None:
+        return "skip", f"{now:%H:%M} is not in a posting slot"
+    name, kind, start = slot
+    opened = now.replace(hour=start // 60, minute=start % 60, second=0, microsecond=0)
+    if any(opened <= t <= now and k not in ("digest", "explainer", "explainer-early") for t, k in today):
+        return "skip", f"already posted in the {opened:%H:%M} slot"
     if now.hour == VOICE_HOUR and pending.get("voice_for") == day and pending.get("voice_stamp") \
             and not pending.get("voiced") and now.minute < VOICE_WAIT_UNTIL \
             and not (vo_dir / f"{pending['voice_stamp']}.wav").exists():
         return "skip", "waiting for the voice clip"
-    return ("reel" if now.hour in REEL_HOURS else "card"), f"{now:%H:%M} slot is free"
+    return kind, f"{opened:%H:%M} {name} slot is free"
+
+
+def current_slot(now, settings=None):
+    """(name, kind, start minute) of the slot open at `now`, or None."""
+    m = now.hour * 60 + now.minute
+    for name, kind, start in tuning.slot_table(settings):
+        if start <= m < start + tuning.SLOT_LEN:
+            return name, kind, start
+    return None
 
 
 if __name__ == "__main__":

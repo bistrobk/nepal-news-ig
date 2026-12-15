@@ -1,7 +1,7 @@
 # Reels playbook (daily news posts, reels, Sunday carousel)
 
 Owner: the reels agent (`~/.claude/agents/reels.md`). Read this first, keep it current.
-Last updated: 2026-12-04.
+Last updated: 2026-12-16.
 
 ## Status of the numbers
 
@@ -265,6 +265,31 @@ Bandit rules: round-robin arms until each has 8 scored posts (explore). Then 70%
 Still open: fix the insights token (`instagram_manage_insights`); consider the tall poster as the reel
 `cover_url` (a 4:5 cover may crop in the Reels tab).
 
+## Auto-tuner (live from 2026-12-16, waiting for a working insights token)
+
+The owner chose: the bot applies small tweaks itself inside hard limits, logs every change, and asks
+only for big changes (new formats, design). Code: `bot/tuning.py`. Runs Mondays in weekly-report.yml
+after `score`. Live settings: `state/tuning.json` (defaults in code if missing or out of bounds).
+Log: `state/tuning-log.md`. The Monday `state/report.md` gets "What the bot changed this week" and
+"Suggestions that need the owner" (max 3, big ideas only, never applied).
+
+| Setting | Read by | Limit per week | Hard bounds |
+|---|---|---|---|
+| E1 hook weights | `arms.pick` (after 8 scored posts per arm) | 0.25 per arm | Gaussian Thompson sampling, prior = median post (100); 20% of picks spread evenly |
+| 08:00 reel, 13:00 card start | `when.decide` | 30 min (limit 60) | reel 06:00-11:00, card 10:00-16:00, 60 min windows, 35 min apart, 17:00 voiceprep hour free. 18:00 voice reel, 20:30 digest, Sunday carousel, Tue/Fri explainer are fixed |
+| Topic mix targets | `summarize.write_post` prompt line (soft) | 10 points per category | sums to 100; Economy never above 25% and never pushed up |
+| Max hashtags | `main.caption_text` | 1 | 3-5; tag count saved per post as `n_tags` from 2026-12-15 |
+
+Guardrails: no tuning when insights failed, when fewer than 10 posts were scored in the last 28 days,
+or when the last tune was under 6 days ago. A group (arm, hour, category, tag count) needs 3+ scored
+posts before it can move anything; a slot or tag count moves only on a 15-point lead; a category
+moves only when its mean is 10%+ off the average. Never touched: design, formats, voice, brand.
+When the stats token fails, the report's first line says so with the fix steps (docs/INSIGHTS_SETUP.md).
+
+First change set (local dry run on the 49 posts scored 3 Dec, not applied because insights fail):
+Diaspora 24 -> 28%, Politics 14 -> 13%, Economy 22 -> 21%, Sport 10 -> 9%, Society 8 -> 7%.
+No hook, slot or hashtag change (too few scored posts).
+
 ## Changes log
 
 - 2026-12-03: Safe-band layout for all reel slides and the tall poster (words y 270-1380, right
@@ -308,6 +333,17 @@ Still open: fix the insights token (`instagram_manage_insights`); consider the t
     upbeat bed for sad news.
   - No scores yet.
 
+- 2026-12-16: Auto-tuner (`bot/tuning.py`, `state/tuning.json`, `state/tuning-log.md`, weekly-report.yml
+  step). `when.py` reads slot start times (default 08:00/13:00, same decisions as before: a simulated week
+  matched the old code exactly); `arms.pick` samples E1 hooks from the tuned weights once each arm has 8
+  scored posts; `summarize` adds a topic-mix line to the prompt; `caption_text` caps tags; `publish` saves
+  `n_tags`; the report opens with a plain "STATS ARE BROKEN" line and fix steps when insights fail.
+  Not a design change. No scores yet.
+
 ## Results
 
 None yet: insights not readable (see top). E1 is exploring (round-robin) from 2026-12-04.
+
+2026-12-16: insights read fails with code 190 (token invalidated) since at least 15 Dec. The 49 posts
+scored on 3 Dec (26-30 Nov, before E1) are the only numbers: reels median reach 58, cards 3; shares+saves
+0.3 per 100 reach. No E1 arm post has been scored yet (30 posted).

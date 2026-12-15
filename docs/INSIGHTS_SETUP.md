@@ -4,6 +4,10 @@ The Monday scorecard and the reels hook experiment read stats with a separate se
 Posting keeps using `IG_ACCESS_TOKEN`, so a bad insights token can never stop posts.
 If `IG_INSIGHTS_TOKEN` is empty, the bot falls back to `IG_ACCESS_TOKEN`.
 
+**Status on 15 Dec 2026:** every read fails with code 190, "The session has been invalidated because the
+user changed their password or Facebook has changed the session". The token is dead; make a new one (Part B to D).
+Posting is not affected. The Monday report now says this on its first line.
+
 **Status on 3 Dec 2026:** the saved token still fails with
 `(#10) Application does not have permission for this action` (weekly-report run 47080660072).
 That means the token was made without `instagram_manage_insights`, or the app has not added that
@@ -56,6 +60,7 @@ app's Administrator. So the problem is the saved token: it was made without that
 | Error in the log | What it means | Fix |
 |---|---|---|
 | `(#10) Application does not have permission` | the scope is missing from the token or the app | Part A step 3, then make a new token |
+| `(#190) ... session has been invalidated` | Facebook cancelled the token (password change or security reset). Seen 15 Dec 2026 | make a new token: Part B, C, D |
 | `(#190) ... expired` or `Session has expired` | a short user token was saved, not the Page token | Part B steps 4–5 |
 | `(#100) ... does not exist` | a token for the wrong Page or account | in Part B step 3, tick Sparsha and the Instagram account |
 | `(#200) ... permission` | you are not an admin of the app or the Page | Part A step 4 |

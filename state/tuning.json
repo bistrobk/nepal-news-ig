@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "updated": "2026-12-16T04:00+05:45",
+ "last_tuned": null,
+ "hook_weights": {
+  "headline": 0.333,
+  "stat": 0.333,
+  "impact": 0.333
+ },
+ "slots": {
+  "reel_am": "08:00",
+  "card": "13:00"
+ },
+ "category_mix": {
+  "Diaspora": 24,
+  "Economy": 22,
+  "Politics": 14,
+  "Sport": 10,
+  "Society": 8,
+  "Health": 7,
+  "World": 5,
+  "Education": 4,
+  "Weather": 3,
+  "Business": 2,
+  "Tech": 1
+ },
+ "economy_cap": 25,
+ "hashtags": 5,
+ "note": "Live settings read by bot/when.py, bot/arms.py, bot/summarize.py, bot/main.py. Only bot/tuning.py changes them, inside its limits."
+}
