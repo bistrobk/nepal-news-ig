@@ -1,0 +1,76 @@
+{
+  "slug": "h07-amshuverma",
+  "theme": "sparsha",
+  "look": "amshuverma",
+  "mood": "pulse",
+  "era": {
+    "bpm": 90,
+    "root": 329.63,
+    "chords": [[0, 3, 7, 10], [-4, 0, 3, 7], [3, 7, 10, 14], [-2, 2, 5, 10]],
+    "bars": 2,
+    "scale": [0, 2, 3, 5, 7, 8, 10],
+    "lead": [["bowls", 0.6, "pre"], ["santoor8", 0.75, "all"], ["ostinato", 0.85, "drum"]],
+    "drum": "dhimay",
+    "half": false,
+    "drum_from": 0,
+    "bass": 0.22,
+    "bright": 7800,
+    "verb": 2.8,
+    "intro": "drone",
+    "tanpura": "pa",
+    "strike": "bowl2.wav"
+  },
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h07-amshuverma/photos",
+  "source": "Sources: Licchavi inscriptions of Shivadeva I and Amshuverma · Xuanzang, Records of the Western Regions (646), tr. Beal · Tamot & Alsop, The Licchavi Kings · Whelpton, A History of Nepal (2005) · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 7,
+    "hook": "question",
+    "length": 45
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "How did a minister become king?",
+      "say": "How did a minister become the king of Nepal? Around six hundred AD, one man did it.",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["Amshuverma."],
+      "say": "Amshuverma served the Licchavi king, Shivadeva. The king's stones call him the Mahasamanta, the great lord."
+    },
+    {
+      "kind": "text",
+      "lines": ["His name alone."],
+      "say": "Then the stones change. From about six oh five AD, they carry his name alone."
+    },
+    {
+      "kind": "text",
+      "lines": ["King of kings."],
+      "say": "He took the title great king of kings, and put his name on coins."
+    },
+    {
+      "kind": "text",
+      "lines": ["A learned king."],
+      "say": "Even the Chinese monk Xuanzang praised him, as a learned king who wrote a book on grammar."
+    },
+    {
+      "kind": "text",
+      "lines": ["Bhrikuti's father?"],
+      "say": "Tibetan tradition calls him Bhrikuti's father. Some historians doubt it."
+    },
+    {
+      "kind": "text",
+      "lines": ["Stone by stone."],
+      "say": "So how did a minister become king? Slowly. Stone by stone, until his name stood alone."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: Araniko, the Nepali artist at Kublai Khan's court. Follow for more."
+    }
+  ]
+}

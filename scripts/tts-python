@@ -1,0 +1,6 @@
+#!/bin/bash
+# The TTS venv's python with the env the explainer needs (raqm for Nepali text, repo on PYTHONPATH).
+# Used by the episode factory so the headless editor can be allowed this one command.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib PYTHONPATH="$ROOT" PYTHONUNBUFFERED=1
+cd "$ROOT" && exec "$ROOT/.venv-tts/bin/python" "$@"

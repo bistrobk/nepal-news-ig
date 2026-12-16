@@ -1,0 +1,88 @@
+{
+  "slug": "h08-araniko",
+  "theme": "sparsha",
+  "look": "araniko",
+  "mood": "pulse",
+  "era": {
+    "bpm": 92,
+    "root": 293.66,
+    "chords": [[0, 4, 7, 11], [2, 6, 9, 14], [-1, 2, 6, 9], [-5, -1, 2, 7]],
+    "bars": 2,
+    "scale": [0, 2, 4, 6, 7, 9, 11],
+    "lead": [["santoor16", 0.8, "all"], ["flute", 0.6, "drum"]],
+    "drum": "madal",
+    "half": false,
+    "drum_from": 0,
+    "bass": 0.22,
+    "bright": 8500,
+    "verb": 2.8,
+    "intro": "bowl",
+    "tanpura": "pa",
+    "horn": true,
+    "strike": "bowl1.wav"
+  },
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h08-araniko/photos",
+  "source": "Sources: Cheng Jufu, epitaph of Anige (1316) · Yuanshi (History of Yuan) · Jing Anning, Artibus Asiae (1994) · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 8,
+    "hook": "shocking fact",
+    "length": 75
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "17, and bound for Kublai Khan",
+      "say": "At seventeen, a boy from the Kathmandu valley crossed the Himalaya, to work for Kublai Khan.",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["A golden stupa."],
+      "say": "In twelve sixty, Kublai Khan wanted a golden stupa in Tibet. His teacher, Phagpa, asked Nepal for a hundred artists."
+    },
+    {
+      "kind": "text",
+      "lines": ["Araniko."],
+      "say": "Nepal sent eighty. A young man named Araniko asked to lead them. The king said he was too young."
+    },
+    {
+      "kind": "text",
+      "lines": ["Young body,", "old mind."],
+      "say": "My body is young, he replied, but my mind is not."
+    },
+    {
+      "kind": "text",
+      "lines": ["To the Khan."],
+      "say": "He finished the stupa in two years. Then Phagpa sent him on, to Kublai Khan's court."
+    },
+    {
+      "kind": "stat",
+      "big": "50.9 m",
+      "sub": "White Stupa, Beijing, 1279",
+      "say": "In twelve seventy-nine, he built the White Stupa in Beijing. Almost fifty-one metres tall, and still standing."
+    },
+    {
+      "kind": "text",
+      "lines": ["The Khan's portrait."],
+      "say": "The famous portraits of Kublai and his wife Chabi are believed to be his work too."
+    },
+    {
+      "kind": "text",
+      "lines": ["Not in Nepal's records."],
+      "say": "He died in China in thirteen oh six, head of all the empire's craftsmen. Yet Nepal's own records never name him."
+    },
+    {
+      "kind": "text",
+      "lines": ["Who was Araniko?"],
+      "say": "So who was Araniko? A Nepali teenager who became the master builder of an empire."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: Shamsuddin's raid, thirteen forty-nine. Follow for more."
+    }
+  ]
+}

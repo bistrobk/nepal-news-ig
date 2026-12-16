@@ -2022,6 +2022,19 @@ class Explainer:
         return out
 
 
+def look_class(look):
+    """The Explainer subclass defined in bot/<look>.py (the one named like the module, else the last one)."""
+    import importlib
+    import inspect
+    mod = importlib.import_module(f"bot.{look}")
+    found = [c for _, c in inspect.getmembers(mod, inspect.isclass)
+             if c.__module__ == mod.__name__ and c.__name__.endswith("Explainer")]
+    if not found:
+        raise SystemExit(f"bot/{look}.py has no *Explainer class")
+    named = [c for c in found if c.__name__.lower() == f"{look.replace('_', '')}explainer"]
+    return (named or found)[-1]
+
+
 def make(script_path, preview=True):
     script = json.loads(Path(script_path).read_text())
     if script.get("theme"):
@@ -2050,6 +2063,8 @@ def make(script_path, preview=True):
             from bot.manadeva import ManadevaExplainer as cls
         elif script.get("look") == "bhrikuti":  # paper-map look, ep6
             from bot.bhrikuti import BhrikutiExplainer as cls
+        elif script.get("look"):  # any newer look: bot/<look>.py with one Explainer subclass (episode factory)
+            cls = look_class(script["look"])
         r = cls(script, scenes, caps, end, spoken)
         mood = script.get("mood", "calm")
         cuts = [t for t, _ in getattr(r, "shots", [])[1:]] or [a for a, _ in scenes[1:]]

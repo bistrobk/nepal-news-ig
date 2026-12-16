@@ -250,7 +250,8 @@ def reverb(x, secs=2.4, seed=7):
 # ---------- the score ----------
 
 def make(path, seconds, era="buddha", hits=(), big=()):
-    p = PROFILES[era]
+    # era: a PROFILES name, or a dict of overrides on BASE (new episodes keep their profile in the script JSON)
+    p = dict(BASE, **era) if isinstance(era, dict) else PROFILES[era]
     total = int((seconds + 0.5) * SR)
     dry = np.zeros((total, 2), np.float32)      # drums, fx: little reverb
     wet = np.zeros((total, 2), np.float32)      # melodic: through the reverb

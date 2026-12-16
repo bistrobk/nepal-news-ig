@@ -1,0 +1,4 @@
+#!/bin/bash
+# The bundled ffmpeg (imageio_ffmpeg in the TTS venv), runs from the repo root.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT" && exec "$ROOT/.venv-tts/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0" "$@"
