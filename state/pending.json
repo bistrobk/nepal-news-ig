@@ -1,0 +1,38 @@
+{
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: a quick look at what mattered.\n\n1. Health insurance now needs National ID card\n2. Govt picks nine new ambassadors\n3. Where does Nepal's written history begin?\n\n१. स्वास्थ्य बीमामा अब राष्ट्रिय परिचयपत्र चाहिन्छ\n२. सरकारले नौ नयाँ राजदूत छान्यो\n३. नेपालको लिखित इतिहास कहाँबाट सुरु हुन्छ?\n\nWhich of these stories matters most to you?\n\nSend this to someone who missed today's news.",
+ "hashtags": [
+  "NepalNews",
+  "TodayInNepal",
+  "HealthInsurance",
+  "Nepal"
+ ],
+ "items": [
+  [
+   "Health",
+   "Health insurance now needs National ID card",
+   "स्वास्थ्य बीमामा अब राष्ट्रिय परिचयपत्र चाहिन्छ"
+  ],
+  [
+   "Diaspora",
+   "Govt picks nine new ambassadors",
+   "सरकारले नौ नयाँ राजदूत छान्यो"
+  ],
+  [
+   "Explainer",
+   "Where does Nepal's written history begin?",
+   "नेपालको लिखित इतिहास कहाँबाट सुरु हुन्छ?"
+  ]
+ ],
+ "story": {
+  "source": "SPARSHA",
+  "link": ""
+ },
+ "theme": "navy",
+ "image": "20261216-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261216-2121.mp4",
+ "cover": "20261216-2121.jpg"
+}
