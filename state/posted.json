@@ -1676,5 +1676,17 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ADaP8AO1knh6XkrPyPgK-9x\"}}",
   "youtube": "9f_k9SLQOpQ"
+ },
+ {
+  "time": "2026-12-16T12:19+05:45",
+  "id": "18149575525719212",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "Where does Nepal's written history begin? 🪨🇳🇵",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h05-manadeva",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AAKt7k4bd-cs38qb4vgZdeh\"}}",
+  "youtube": "HRRwnNUYtCo"
  }
 ]
