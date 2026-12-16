@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "index": 39,
+ "category": "Health",
+ "headline_ne": "स्वास्थ्य बिमा सेवा लिन अब राष्ट्रिय परिचयपत्र अनिवार्य",
+ "headline_en": "Health insurance now needs your National ID card",
+ "points_ne": [
+  "स्वास्थ्य बिमा सेवा लिन आजदेखि राष्ट्रिय परिचयपत्र अनिवार्य गरिएको छ।",
+  "यो व्यवस्था स्वास्थ्य बिमा बोर्डले लागू गरेको हो।",
+  "यो व्यवस्था सरकारको १०० बुँदे सुशासन सुधार एजेन्डामा पनि छ।",
+  ""
+ ],
+ "points_en": [
+  "National ID is mandatory for health insurance services from today.",
+  "The Health Insurance Board introduced the requirement.",
+  "The rule is also part of the government's 100-point governance reform agenda.",
+  "The board is gradually digitising its health insurance services."
+ ],
+ "caption": "Nepal health insurance National ID rule: National ID is now mandatory.\n\nThe National Identity Card has been made mandatory for health insurance services from today. The Health Insurance Board introduced the rule, which is also in the government's 100-point governance reform agenda. The board is gradually digitising its services.\n\nस्वास्थ्य बिमा सेवा लिन आजदेखि राष्ट्रिय परिचयपत्र अनिवार्य गरिएको छ। स्वास्थ्य बिमा बोर्डले यो व्यवस्था लागू गरेको हो। बोर्डले आफ्ना सेवा क्रमशः डिजिटल बनाउँदै छ।\n\nDo you already have your National ID card?\n\nSend this to a family member who uses health insurance.\n\nSource: Onlinekhabar English",
+ "hashtags": [
+  "NepalNews",
+  "HealthInsurance",
+  "NationalID",
+  "Nepal"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Do you have your National ID yet?",
+ "means_en": "For you: you need a National ID to use health insurance services.",
+ "means_ne": "तपाईंका लागि: स्वास्थ्य बिमा सेवा लिन राष्ट्रिय परिचयपत्र चाहिन्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/national-id-health-insurance-services.html",
+  "title": "National ID now mandatory for health insurance services",
+  "summary": "Kathmandu, December 16 The National Identity Card (NID) has been made mandatory for availing health insurance services from today. The Health Insurance Board introduced the requirement. Board Information Officer Bikesh Malla said the provision is also included in the government’s 100-point governance reform agenda. It comes as the board gradually digitises its health insurance services. […] The post National ID now mandatory for health insurance services appeared first on OnlineKhabar English News .",
+  "age_h": 0.6
+ },
+ "no": 140,
+ "story_image": "20261216-1324-story.jpg",
+ "theme": "vermilion",
+ "image": "20261216-1324.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261216-1324.mp4",
+ "cover": "20261216-1324.jpg",
+ "type": "reel"
+}
