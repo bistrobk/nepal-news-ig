@@ -1739,5 +1739,24 @@
   "video_s": 8.57,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AWp7aGJ8GUmqPZfO71B4GDA\"}}",
   "youtube": "y5fFTNgpqZI"
+ },
+ {
+  "time": "2026-12-17T08:24+05:45",
+  "id": "18106706636433556",
+  "type": "reel",
+  "category": "World",
+  "headline_en": "Four Nepali UN peacekeepers killed in Syria's Golan Heights shelling",
+  "headline_ne": "गोलानमा इजरायली आक्रमणमा चार नेपाली शान्ति सैनिकको मृत्यु",
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/four-nepali-peacekeepers-killed.html",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "low-strings",
+  "n_tags": 5,
+  "video_s": 28.08,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AyPSepkOuoG6tL9QIuct_FR\"}}",
+  "youtube": "DE7g6AunL6s"
  }
 ]
