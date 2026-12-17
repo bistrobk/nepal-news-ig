@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "index": 13,
+ "category": "Sport",
+ "headline_ne": "नेपाल–नामिबिया खेल अब भर्चुअल फाइनल, जित्ने टोली शीर्षमा",
+ "headline_en": "Nepal vs Namibia is now a virtual World Cup Playoff final",
+ "points_ne": [
+  "आईसीसी पुरुष क्रिकेट विश्वकप क्वालिफायर प्लेअफमा नेपाल र नामिबिया शुक्रबार भिड्दैछन्।",
+  "अंक र जित संख्या बराबर भए हेड टु हेड नतिजाले वरीयता तय हुन्छ।",
+  "शुक्रबार जित्ने टोलीले प्रत्यक्ष भिडन्तमा अग्रता लिएर शीर्ष स्थानमै रहनेछ।",
+  ""
+ ],
+ "points_en": [
+  "Nepal and Namibia meet on Friday in the ICC Men's Cricket World Cup Qualifier Play-off.",
+  "If points and wins are level, head-to-head results will decide the ranking.",
+  "Friday's winner takes the head-to-head lead and stays at the top.",
+  "."
+ ],
+ "caption": "Nepal vs Namibia cricket: the Friday match is now a virtual final at the World Cup Qualifier Play-off.\n\nNepal play Namibia on Friday in the ICC Men's Cricket World Cup Qualifier Play-off. If points and wins end up equal, head-to-head results decide the ranking, so the winner takes the lead and stays on top.\n\nनेपाल र नामिबियाबीच शुक्रबार आईसीसी पुरुष क्रिकेट विश्वकप क्वालिफायर प्लेअफको खेल हुँदैछ। अंक र जित बराबर भए हेड टु हेड नतिजाले वरीयता तय गर्ने भएकाले जित्ने टोली शीर्षमै रहनेछ।\n\nWill you watch Nepal vs Namibia on Friday?\n\nSend this to a cricket fan who follows every Nepal match.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "NepalCricket",
+  "CricketWorldCup",
+  "NepalvsNamibia"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Who wins Nepal vs Namibia on Friday?",
+ "means_en": "For you: matters if you follow Nepal cricket and want to watch Friday's decider.",
+ "means_ne": "तपाईंका लागि: नेपाली क्रिकेट हेर्नुहुन्छ भने शुक्रबारको निर्णायक खेल महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2078985/namibia-nepal-clash-now-a-virtual-final",
+  "title": "नामिबिया-नेपाल भिडन्त अब ‘भर्चुअल फाइनल’",
+  "summary": "अंक र जित संख्या बराबर भए हेड टु हेड नतिजाका आधारमा वरीयता निर्धारण हुने भएकाले शुक्रबार जित्ने टोलीले प्रत्यक्ष भिडन्तमा अग्रता बनाउनेछ र शीर्ष स्थानमै रहनेछ।",
+  "age_h": 0.2
+ },
+ "no": 145,
+ "story_image": "20261217-1722-story.jpg",
+ "theme": "forest",
+ "image": "20261217-1722.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "hill-folk",
+ "slide_s": [
+  5.02,
+  6.0,
+  5.77,
+  5.54,
+  4.5
+ ],
+ "cut_s": [
+  4.67,
+  9.97,
+  15.04,
+  19.88
+ ],
+ "slide_kinds": [
+  "hook",
+  "text",
+  "photo",
+  "text",
+  "question"
+ ],
+ "video": "20261217-1722.mp4",
+ "cover": "20261217-1722.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-17",
+ "voice_stamp": "20261217-1722",
+ "voice_text": "Nepal vs Namibia is now a virtual World Cup Playoff final. For you, matters if you follow Nepal cricket and want to watch Friday's decider."
+}
