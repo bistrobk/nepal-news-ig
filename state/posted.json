@@ -1853,5 +1853,17 @@
   "slug": "h06-bhrikuti",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ALAQXWTDGV5ybeJAtboZvqr\"}}",
   "youtube": "ZOk2h5Z5Tis"
+ },
+ {
+  "time": "2026-12-19T00:38+05:45",
+  "id": "17930316879441918",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "How did a minister become the king of Nepal? 👑🇳🇵",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h07-amshuverma",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AvxnGSZcI-kJ3DF7efy0Y1-\"}}",
+  "youtube": "cNGmDWDRmcA"
  }
 ]
