@@ -1809,5 +1809,22 @@
   "video_s": 26.53,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Ao4XMChKJSNxm8WX1RiV9_I\"}}",
   "youtube": "WQdK10ZW_R4"
+ },
+ {
+  "time": "2026-12-18T13:23+05:45",
+  "id": "17932341648442238",
+  "type": "reel",
+  "category": "Sport",
+  "headline_en": "Rohit Paudel becomes first Nepali to play 100 ODIs",
+  "headline_ne": "रोहित पौडेल एकदिवसीयमा १०० खेल खेल्ने पहिलो नेपाली बने",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/612573/rohit-poudel-sets-record-becomes-first-nepali-player-to-play-100-odi-matches",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "fast",
+  "n_tags": 5,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ArE8CQiGk5tbVq7ZYJptxsE\"}}",
+  "youtube": "Kv87YTt7-4k"
  }
 ]
