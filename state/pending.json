@@ -1,0 +1,81 @@
+{
+ "ok": true,
+ "index": 28,
+ "category": "Society",
+ "headline_ne": "दुवै वैध पत्नीले पाउँछन् पेन्सन: सर्वोच्चको फैसला",
+ "headline_en": "Both legal wives get equal pension rights, Supreme Court rules",
+ "points_ne": [
+  "सर्वोच्च अदालतले निवृत्त कर्मचारीको मृत्युपछिको पेन्सनमा दुवै कानुनी पत्नीको समान हक हुने व्याख्या गरेको छ।",
+  "पतिसँग अंश लिएर अलग बसेको भए पनि पेन्सनमा हक रहने अदालतले जनाएको छ।",
+  "पेन्सनपट्टामा 'इच्छाएको व्यक्ति' तोकिँदैमा अर्की वैध पत्नीको हक खोसिँदैन।"
+ ],
+ "points_en": [
+  "The Supreme Court ruled both legal wives have equal rights to a retired employee's family pension after death.",
+  "Even a wife who took her share and lives separately keeps the right.",
+  "Naming one 'nominated person' on the pension record does not remove another legal wife's rights."
+ ],
+ "caption": "Nepal pension rights: Supreme Court says both legal wives are equal. The court ruled that after a retired government employee dies, both legally married wives have an equal right to the family pension. Naming one person as the nominee does not take away the other wife's social security and pension rights.\n\nसर्वोच्च अदालतले सरकारी सेवाबाट निवृत्त कर्मचारीको मृत्युपछि पाउने पारिवारिक पेन्सनमा कानुनबमोजिमका दुवै पत्नीको समान हक हुने व्याख्या गरेको छ। 'इच्छाएको व्यक्ति' तोकिँदैमा अर्की वैध पत्नीको हक खोसिँदैन।\n\nShould the pension rules be clearer for families like these?\n\nSend this to a family member who is unsure about pension rights.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "SupremeCourt",
+  "Pension",
+  "SocialSecurity"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Know a family confused about pension rights?",
+ "means_en": "For you: matters if a retired government employee in your family has two legal wives.",
+ "means_ne": "तपाईंका लागि: परिवारमा निवृत्त सरकारी कर्मचारीका दुई कानुनी पत्नी भए यो फैसला महत्त्वपूर्ण हुन्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/612661/supreme-court-rules-that-social-security-and-pension-rights-of-another-legal-wife-will-not-be-affected-if-a-desired-person-is-designated",
+  "title": "'इच्छाएको व्यक्ति' तोकिँदैमा अर्की वैध पत्नीको सामाजिक सुरक्षा र पेन्सन हक नखोसिने सर्वोच्चको फैसला",
+  "summary": "काठमाडौँ । सर्वोच्च अदालतले सरकारी सेवाबाट निवृत्त कर्मचारीको मृत्युपछि पाउने पारिवारिक निवृत्तिभरण (पेन्सन) मा कानुन बमोजिमका दुवै पत्नीको समान हक हुने व्याख्या गरेको छ । पतिसँग अंश लिएर अलग बसेको भए पनि र पेन्सनपट्टामा 'इच्छाएको",
+  "age_h": 0.7
+ },
+ "no": 148,
+ "story_image": "20261218-1721-story.jpg",
+ "theme": "bone",
+ "image": "20261218-1721.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4,
+  4.38
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "dusk-piano",
+ "slide_s": [
+  4.63,
+  7.46,
+  6.0,
+  5.99,
+  6.0,
+  4.5
+ ],
+ "cut_s": [
+  4.28,
+  11.04,
+  16.34,
+  21.63,
+  26.93
+ ],
+ "slide_kinds": [
+  "hook",
+  "foryou",
+  "photo",
+  "photo",
+  "photo",
+  "question"
+ ],
+ "video": "20261218-1721.mp4",
+ "cover": "20261218-1721.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-18",
+ "voice_stamp": "20261218-1721",
+ "voice_text": "Both legal wives get equal pension rights, Supreme Court rules. For you, matters if a retired government employee in your family has two legal wives."
+}
