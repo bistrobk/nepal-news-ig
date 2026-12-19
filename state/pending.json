@@ -1,80 +1,38 @@
 {
- "ok": true,
- "index": 0,
- "category": "Economy",
- "headline_ne": "दूध महँगो: डीडीसीले उपभोक्ताबाट प्रतिलिटर २० रुपैयाँसम्म असुल्ने",
- "headline_en": "Milk gets costlier: DDC to charge consumers up to Rs 20 more",
- "points_ne": [
-  "सरकारले कच्चा दूधको मूल्य प्रतिलिटर जम्मा ७ रुपैयाँ बढाएको छ।",
-  "दुग्ध विकास संस्थान (डीडीसी) ले उपभोक्ताबाट प्रतिलिटर २० रुपैयाँसम्म असुल्ने निर्णय गरेको छ।",
-  "किसानलाई राहत दिने नाममा मूल्य बढाइएको भए पनि भार उपभोक्तामा परेको छ।"
- ],
- "points_en": [
-  "The government raised the raw milk price by just Rs 7 per litre.",
-  "Dairy Development Corporation (DDC) will charge consumers up to Rs 20 more per litre.",
-  "The hike is meant to help farmers, but the burden falls on consumers."
- ],
- "caption": "Nepal milk price hike: DDC to charge up to Rs 20 more per litre\n\nThe government raised the raw milk price by Rs 7 per litre in the name of relief for farmers. Through its own Dairy Development Corporation (DDC), it has decided to collect up to Rs 20 more per litre from consumers.\n\nसरकारले कच्चा दूधको मूल्य प्रतिलिटर ७ रुपैयाँ बढाएको छ। दुग्ध विकास संस्थान (डीडीसी) मार्फत उपभोक्ताबाट भने प्रतिलिटर २० रुपैयाँसम्म असुल्ने निर्णय गरेको छ।\n\nWill this change how much milk your family buys?\n\nSend this to someone who buys milk for the household every day.\n\nSource: Ratopati",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Here is what mattered in Nepal today 🇳🇵\n\n1. Flood-hit families to get relief for warm clothes and essentials\n2. Nepali-origin woman jailed in UK for Instagram romance scam\n3. Explainer: how a minister became the king of Nepal\n\nआजका मुख्य समाचार:\n१. बाढीपीडित परिवारले न्यानो कपडा र आवश्यक सामग्रीका लागि राहत पाउने\n२. बेलायतमा नेपाली मूलकी महिला इन्स्टाग्राम रोमान्स ठगीमा जेल\n३. व्याख्या: मन्त्री कसरी नेपालका राजा बने\n\nWhich of today's stories matters most to you?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "MilkPrice",
-  "DDC",
-  "Nepal"
+  "TodayInNepal",
+  "FloodRelief",
+  "NepaliDiaspora"
  ],
- "stat": "Rs 20",
- "stat_label": "max rise per litre for consumers",
- "question": "Will you buy less milk now?",
- "means_en": "For you: milk from DDC may cost up to Rs 20 more per litre.",
- "means_ne": "तपाईंका लागि: डीडीसीको दूध प्रतिलिटर २० रुपैयाँसम्म महँगो हुन सक्छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Society",
+   "Flood-hit families to get relief for essentials",
+   "बाढीपीडित परिवारलाई आवश्यक सामग्रीका लागि राहत"
+  ],
+  [
+   "Diaspora",
+   "Nepali-origin woman jailed in UK for romance scam",
+   "बेलायतमा नेपाली मूलकी महिला रोमान्स ठगीमा जेल"
+  ],
+  [
+   "Explainer",
+   "Explainer: how a minister became Nepal's king",
+   "व्याख्या: मन्त्री कसरी नेपालका राजा बने"
+  ]
+ ],
  "story": {
-  "source": "Ratopati",
-  "link": "https://www.ratopati.com/story/612844/government-increases-milk-prices-a-burden-on-farmers-and-consumers",
-  "title": "सरकारले गर्‍यो दूधको मूल्य वृद्धि : उपभोक्तालाई भार",
-  "summary": "काठमाडौँ । किसानलाई राहत दिने नाममा कच्चा दूधको मूल्य प्रतिलिटर जम्मा ७ रुपैयाँ मात्र बढाएको सरकारले आफ्नै स्वामित्वको दुग्ध विकास संस्थान (डीडीसी) मार्फत उपभोक्ताबाट भने प्रतिलिटर २० रुपैयाँसम्म असुल्ने निर्णय गरेको छ । पुस ५",
-  "age_h": 0.1
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 153,
- "story_image": "20261219-1721-story.jpg",
- "theme": "bone",
- "image": "20261219-1721.jpg",
- "arm_hook": "impact",
- "experiment": "E1",
- "voice_cues": [
-  0.4
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "santoor-rain",
- "slide_s": [
-  5.41,
-  6.0,
-  5.99,
-  6.0,
-  5.99,
-  4.28
- ],
- "cut_s": [
-  5.06,
-  10.36,
-  15.65,
-  20.95,
-  26.24
- ],
- "slide_kinds": [
-  "hook",
-  "number",
-  "photo",
-  "photo",
-  "photo",
-  "question"
- ],
- "video": "20261219-1721.mp4",
- "cover": "20261219-1721.jpg",
- "type": "reel",
- "voice_for": "2026-12-19",
- "voice_stamp": "20261219-1721",
- "voice_text": "Milk gets costlier: DDC to charge consumers up to Rs 20 more. For you, milk from DDC may cost up to Rs 20 more per litre."
+ "theme": "navy",
+ "image": "20261219-2116.jpg",
+ "reel_style": "fast",
+ "video": "20261219-2116.mp4",
+ "cover": "20261219-2116.jpg"
 }
