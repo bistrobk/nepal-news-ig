@@ -1,0 +1,79 @@
+{
+ "ok": true,
+ "index": 4,
+ "category": "Society",
+ "headline_ne": "बाढीले घर गुमाएका परिवारले पाउने एक लाख राहत, १ अर्ब निकासा",
+ "headline_en": "Flood-hit families to get relief for warm clothes and essentials",
+ "points_ne": [
+  "सरकारले रसुवा–भोटेकोशी बाढीपीडित परिवारका लागि एक अर्ब रुपैयाँ निकासा गरेको छ।",
+  "घरबारविहीन प्रत्येक परिवारले एक लाख रुपैयाँ राहत पाउनेछन्।",
+  "रकम चिसो मौसममा न्यानो कपडा र आवश्यक सामग्री किन्न दिइने हो।",
+  ""
+ ],
+ "points_en": [
+  "The government has released Rs 1 billion for Rasuwa-Bhotekoshi flood victims.",
+  "Each family left homeless will receive Rs 100,000 in relief.",
+  "The money is meant for warm clothes and essentials in the cold weather.",
+  "Relief comes from the money collected in the Prime Minister's relief fund."
+ ],
+ "caption": "Rasuwa-Bhotekoshi flood relief: Rs 100,000 per family.\n\nThe government has released Rs 1 billion for families made homeless by the Rasuwa-Bhotekoshi flood. Each family gets Rs 100,000 to buy warm clothes and essentials in the cold season. The government says this follows growing criticism.\n\nसरकारले रसुवा–भोटेकोशी बाढीबाट घरबारविहीन भएका परिवारका लागि एक अर्ब रुपैयाँ निकासा गरेको छ। प्रत्येक परिवारले न्यानो कपडा र आवश्यक सामग्री किन्न एक लाख रुपैयाँ पाउनेछन्।\n\nIs relief reaching affected families in your area?\n\nSend this to someone with family in Rasuwa.\n\nSource: Ratopati, Setopati",
+ "hashtags": [
+  "NepalNews",
+  "Rasuwa",
+  "FloodRelief",
+  "Bhotekoshi"
+ ],
+ "stat": "Rs 1 lakh",
+ "stat_label": "relief per family",
+ "question": "Know a family affected by the Rasuwa flood?",
+ "means_en": "For you: matters if your family was displaced by the Rasuwa-Bhotekoshi flood.",
+ "means_ne": "तपाईंका लागि: तपाईंको परिवार रसुवा–भोटेकोशी बाढीबाट विस्थापित भएको भए यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/612749/after-criticism-the-government-said-we-have-released-one-billion-rupees-for-flood-victims",
+  "title": "आलोचना बढेपछि सरकारले भन्यो - बाढी प्रभावितलाई एक अर्ब रुपैयाँ निकासा गरेका छौँ",
+  "summary": "काठमाडौँ । सरकारले रसुवा–भोटेकोशी बाढीबाट प्रभावित भई घरबारविहीन बनेका परिवारलाई चिसो मौसममा न्यानो कपडा तथा आवश्यक सामग्री खरिद गर्न प्रतिपरिवार एक लाख रुपैयाँका दरले राहत उपलब्ध गराउन एक अर्ब रुपैयाँ निकासा गरेको जनाएको छ। जाडोयाममा पीडित",
+  "age_h": 0.2
+ },
+ "no": 151,
+ "story_image": "20261219-0821-story.jpg",
+ "theme": "mint",
+ "image": "20261219-0821.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "dusk-piano",
+ "slide_s": [
+  4.0,
+  5.99,
+  5.54,
+  5.32,
+  5.99,
+  5.32,
+  4.72
+ ],
+ "cut_s": [
+  3.65,
+  8.94,
+  13.78,
+  18.4,
+  23.69,
+  28.31
+ ],
+ "slide_kinds": [
+  "hook",
+  "number",
+  "map",
+  "photo",
+  "photo",
+  "foryou",
+  "question"
+ ],
+ "video": "20261219-0821.mp4",
+ "cover": "20261219-0821.jpg",
+ "type": "reel"
+}
