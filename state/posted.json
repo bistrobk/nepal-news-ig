@@ -1884,5 +1884,22 @@
   "video_s": 32.68,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ARJ-NFMdYMNbVTXM38fV4Rc\"}}",
   "youtube": "pZn93QFVAW0"
+ },
+ {
+  "time": "2026-12-19T13:23+05:45",
+  "id": "18175309462482499",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Nepali-origin woman jailed in UK for Instagram romance scam",
+  "headline_ne": "बेलायतमा नक्कली प्रेम देखाएर ठग्ने नेपाली युवतीलाई जेल",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/19/nepali-woman-sentenced-to-five-and-a-half-years-in-prison-for-defrauding-two-people-including-a-british-soldier/",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "fast",
+  "n_tags": 5,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AHis_SogqF3HIeC83BOjTzA\"}}",
+  "youtube": "42y-UqtVeSI"
  }
 ]
