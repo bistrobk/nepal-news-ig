@@ -1865,5 +1865,24 @@
   "slug": "h07-amshuverma",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AvxnGSZcI-kJ3DF7efy0Y1-\"}}",
   "youtube": "cNGmDWDRmcA"
+ },
+ {
+  "time": "2026-12-19T08:24+05:45",
+  "id": "18146525470718885",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Flood-hit families to get relief for warm clothes and essentials",
+  "headline_ne": "बाढीले घर गुमाएका परिवारले पाउने एक लाख राहत, १ अर्ब निकासा",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/612749/after-criticism-the-government-said-we-have-released-one-billion-rupees-for-flood-victims",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "dusk-piano",
+  "n_tags": 4,
+  "video_s": 32.68,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ARJ-NFMdYMNbVTXM38fV4Rc\"}}",
+  "youtube": "pZn93QFVAW0"
  }
 ]
