@@ -1,0 +1,83 @@
+{
+  "slug": "h10-khas",
+  "theme": "sparsha",
+  "look": "khas",
+  "mood": "pulse",
+  "era": {
+    "bpm": 92,
+    "root": 293.66,
+    "chords": [[0, 3, 7, 10], [-4, 0, 3, 7], [-2, 2, 5, 9], [0, 3, 7, 12]],
+    "bars": 2,
+    "scale": [0, 2, 3, 5, 7, 8, 10],
+    "lead": [["flute", 0.7, "pre"], ["bowls", 0.5, "pre"], ["santoor16", 0.75, "drum"], ["ostinato", 0.6, "drum"]],
+    "drum": "madal",
+    "half": false,
+    "drum_from": 0,
+    "bass": 0.22,
+    "bright": 8000,
+    "verb": 2.8,
+    "intro": "drone",
+    "tanpura": "ni",
+    "horn": false,
+    "strike": "bowl1.wav"
+  },
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h10-khas/photos",
+  "source": "Sources: Tucci, Preliminary Report on Two Scientific Expeditions in Nepal (1956) · Adhikary, The Khasa Kingdom (1997) · Wikipedia: Khasa Kingdom, Sinja Valley, Ripu Malla, Baise Rajya · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 10,
+    "hook": "shocking fact",
+    "length": 45
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Nepali was born in Jumla",
+      "say": "The Nepali language was born not in Kathmandu, but in a remote valley in Jumla.",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["Who spoke it first?"],
+      "say": "Who spoke it first?"
+    },
+    {
+      "kind": "text",
+      "lines": ["The Khas."],
+      "say": "The Khas. From about the twelfth century, their kings ruled from Sinja, near Jumla."
+    },
+    {
+      "kind": "text",
+      "lines": ["Tibet to Pokhara."],
+      "say": "At its peak, their empire reached from western Tibet to near Pokhara."
+    },
+    {
+      "kind": "text",
+      "lines": ["Ripu Malla, 1312."],
+      "say": "In thirteen twelve, King Ripu Malla carved his name on an Ashoka pillar near Lumbini, then marched into the Kathmandu valley."
+    },
+    {
+      "kind": "text",
+      "lines": ["Oldest Nepali writing."],
+      "say": "Some of the oldest Nepali writing is carved in stone at Sinja and Dullu."
+    },
+    {
+      "kind": "stat",
+      "big": "22",
+      "sub": "small kingdoms",
+      "say": "After the fourteenth century, the empire broke into twenty-two small kingdoms."
+    },
+    {
+      "kind": "text",
+      "lines": ["Born in the Karnali."],
+      "say": "So where was Nepali born? In the Karnali hills, under the Khas kings."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: Jayasthiti Malla's caste code. Follow for more."
+    }
+  ]
+}

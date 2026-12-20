@@ -25,7 +25,7 @@ Agreed 2026-11-29.
 | 7 | Amshuverma | 21 Dec | Tue | question | 45 |
 | 8 | Araniko and Kublai Khan | 21 Dec | Fri | shocking fact | 75 |
 | 9 | Shamsuddin's raid, 1349 | 28 Dec | Tue | mid-scene | 60 |
-| 10 | The Khas empire of Jumla | | | | |
+| 10 | The Khas empire of Jumla | 28 Dec | Fri | shocking fact | 45 |
 | 11 | Jayasthiti Malla's caste code | | | | |
 | 12 | One valley becomes three kingdoms, 1482 | | | | |
 | 13 | Pratap Malla | | | | |
