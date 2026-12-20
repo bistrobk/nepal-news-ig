@@ -1,0 +1,54 @@
+{
+ "type": "carousel",
+ "category": "Week",
+ "headline_en": "Week in Nepal",
+ "caption": "Nepal news this week: Nepali UN peacekeepers killed Golan Heights, Qatar labour deal, Malaysia health check fraud, health insurance National ID, CAAN flight cancellation rules\n\n1. Four Nepali UN peacekeepers killed in Golan Heights shelling\n2. Speaker wants Qatar labour deal revised\n3. 28 charged in Malaysia-bound workers' health check fraud\n4. Health insurance now needs National ID card\n5. Airlines must look after passengers on cancelled flights\n\n१. गोलान हाइट्समा चार नेपाली शान्ति सैनिकको मृत्यु\n२. कतार श्रम सम्झौता संशोधन गर्न सभामुखको माग\n३. मलेसियागामी कामदारको स्वास्थ्य जाँच ठगीमा २८ उपर मुद्दा\n४. स्वास्थ्य बीमाका लागि राष्ट्रिय परिचयपत्र अनिवार्य\n५. उडान रद्द भए यात्रुको हेरचाह एयरलाइन्सले गर्नुपर्ने\n\nWhich story from this week matters most to you?\n\nSave this and send it to someone who missed the week's news.",
+ "hashtags": [
+  "NepalNews",
+  "WeekInNepal",
+  "NepaliWorkers",
+  "Nepal"
+ ],
+ "items": [
+  [
+   "World",
+   "Four Nepali UN peacekeepers killed in Golan Heights shelling",
+   "गोलान हाइट्स गोलाबारीमा चार नेपाली शान्ति सैनिकको मृत्यु"
+  ],
+  [
+   "Diaspora",
+   "Speaker wants Qatar labour deal revised to protect workers",
+   "कामदार जोगाउन कतार श्रम सम्झौता संशोधन गर्न सभामुखको माग"
+  ],
+  [
+   "Diaspora",
+   "28 charged over Malaysia-bound workers' health check fraud",
+   "मलेसियागामी कामदारको स्वास्थ्य जाँच ठगीमा २८ उपर मुद्दा"
+  ],
+  [
+   "Health",
+   "Health insurance now requires National ID card",
+   "स्वास्थ्य बीमाका लागि अब राष्ट्रिय परिचयपत्र चाहिने"
+  ],
+  [
+   "Society",
+   "Airlines must look after passengers on cancelled flights, CAAN says",
+   "उडान रद्द भए यात्रुको हेरचाह गर्नुपर्ने: नागरिक उड्डयन प्राधिकरण"
+  ]
+ ],
+ "story": {
+  "source": "SPARSHA",
+  "link": ""
+ },
+ "theme": "sparsha",
+ "slides": [
+  "20261220-1019-w0.jpg",
+  "20261220-1019-w1.jpg",
+  "20261220-1019-w2.jpg",
+  "20261220-1019-w3.jpg",
+  "20261220-1019-w4.jpg",
+  "20261220-1019-w5.jpg",
+  "20261220-1019-w6.jpg"
+ ],
+ "image": "20261220-1019-w0.jpg"
+}
