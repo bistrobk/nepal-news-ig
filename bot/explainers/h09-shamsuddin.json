@@ -1,0 +1,88 @@
+{
+  "slug": "h09-shamsuddin",
+  "theme": "sparsha",
+  "look": "shamsuddin",
+  "mood": "pulse",
+  "era": {
+    "bpm": 98,
+    "root": 196.0,
+    "chords": [[0, 3, 7, 10], [1, 5, 8, 13], [0, 3, 7, 10], [-2, 2, 5, 10]],
+    "bars": 2,
+    "scale": [0, 1, 3, 5, 7, 8, 10],
+    "lead": [["ostinato", 0.9, "all"], ["santoor8", 0.5, "drum"]],
+    "drum": "march",
+    "half": false,
+    "drum_from": 0,
+    "bass": 0.26,
+    "bright": 6500,
+    "verb": 2.6,
+    "intro": "horn",
+    "tanpura": "pa",
+    "horn": true,
+    "strike": "bowl2.wav"
+  },
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h09-shamsuddin/photos",
+  "source": "Sources: Petech, Medieval History of Nepal (1984) · Shaha, Ancient and Medieval Nepal (1990) · Wikipedia: Shamsuddin Ilyas Shah, Jayarajadeva · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 9,
+    "hook": "mid-scene",
+    "length": 60
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Temples burning, 1349",
+      "say": "November, thirteen forty-nine. A Bengal army is inside the Kathmandu valley. Temples are burning.",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["Who? And what was lost?"],
+      "say": "Who led it, and what did it leave behind?"
+    },
+    {
+      "kind": "stat",
+      "big": "20,000",
+      "sub": "Bengal's army, 1349",
+      "say": "Shamsuddin Ilyas, sultan of Bengal. He marched north through the Terai, with about twenty thousand men."
+    },
+    {
+      "kind": "text",
+      "lines": ["A weak king."],
+      "say": "Nepal's king, Jayarajadeva, had little real power."
+    },
+    {
+      "kind": "text",
+      "lines": ["Pashupati. Swayambhu."],
+      "say": "At Pashupatinath, the raiders broke the holy image. At Swayambhu, they smashed a stupa."
+    },
+    {
+      "kind": "text",
+      "lines": ["Looted."],
+      "say": "They looted the valley for days, then went home with the spoils."
+    },
+    {
+      "kind": "text",
+      "lines": ["One temple escaped?"],
+      "say": "Tradition says one temple escaped. The raiders never found Changu Narayan."
+    },
+    {
+      "kind": "text",
+      "lines": ["Decades of repair."],
+      "say": "Repairs took decades. Pashupati's image returned in thirteen sixty. Swayambhu, in thirteen seventy-two."
+    },
+    {
+      "kind": "text",
+      "lines": ["What it left."],
+      "say": "So what did it leave? Some historians say no building in the valley is older than this raid."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: the Khas empire of Jumla. Follow for more."
+    }
+  ]
+}
