@@ -1946,5 +1946,22 @@
   "source": "SPARSHA",
   "link": "",
   "n_tags": 4
+ },
+ {
+  "time": "2026-12-20T13:23+05:45",
+  "id": "18157263367570767",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Both wives get equal pension share of deceased civil servant",
+  "headline_ne": "मृतक कर्मचारीको पेन्सनमा पहिलो र दोस्रो श्रीमतीको बराबर हक",
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/first-second-wives-claim-pension.html",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "fast",
+  "n_tags": 5,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Ak3n1obMHuXkQ4PfEMLM2BR\"}}",
+  "youtube": "hfCukGi9f5w"
  }
 ]
