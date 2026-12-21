@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "index": 0,
+ "category": "Diaspora",
+ "headline_ne": "नेपाली गार्ड भर्ना रोकिँदा मलेसियाका ४७७ सुरक्षा कम्पनी प्रभावित",
+ "headline_en": "Halt in Nepali guard hiring hits Malaysian security firms",
+ "points_ne": [
+  "मलेसियाको दैनिक द स्टारले नेपाली सुरक्षा गार्ड भर्नामा अवरोध भएको उल्लेख गरेको छ।",
+  "यसले मलेसियाका ४७७ वटा लाइसेन्स प्राप्त सुरक्षा कम्पनी प्रभावित भएका छन्।",
+  "मलेसियाली व्यवसायीले नेपालसँग समन्वय गर्न आग्रह गरेका छन्।",
+  ""
+ ],
+ "points_en": [
+  "477 licensed security companies in Malaysia are affected by the disruption in hiring Nepali guards, The Star reports.",
+  "Malaysia's English daily The Star reported the obstruction in recruiting Nepali security guards.",
+  "Malaysian business owners have urged coordination with Nepal.",
+  "Malaysian business owners have urged coordination with Nepal."
+ ],
+ "caption": "Nepali guards Malaysia: Hiring of Nepali security guards for Malaysia is stuck. Malaysia's The Star reports that 477 licensed security companies there are affected by the disruption. Business owners have asked to coordinate with Nepal.\n\nमलेसियाको द स्टारका अनुसार नेपाली सुरक्षा गार्ड भर्नामा अवरोध भएपछि त्यहाँका ४७७ लाइसेन्स प्राप्त सुरक्षा कम्पनी प्रभावित भएका छन्। व्यवसायीले नेपालसँग समन्वय गर्न आग्रह गरेका छन्।\n\nDo you know someone heading to Malaysia as a guard?\n\nSend this to a friend planning to work in Malaysia.\n\nSource: Setopati",
+ "hashtags": [
+  "NepalNews",
+  "Malaysia",
+  "ForeignEmployment",
+  "NepaliWorkers"
+ ],
+ "stat": "477",
+ "stat_label": "Malaysian security firms affected",
+ "question": "Know someone working in Malaysia?",
+ "means_en": "For you: matters if you or family plan to work as a guard in Malaysia.",
+ "means_ne": "तपाईंका लागि: मलेसियामा गार्डको काम गर्न जाने योजना भए यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Setopati",
+  "link": "https://www.setopati.com/kinmel/employment/405335",
+  "title": "नेपाली श्रमिक भर्ना रोकिँदा मलेसियाली सुरक्षा कम्पनी प्रभावित, नेपालसँग समन्वय गर्न व्यवसायीको आग्रह",
+  "summary": "मलेसियाको अंग्रेजी दैनिक 'द स्टार' ले नेपाली सुरक्षा गार्ड भर्नामा भइरहेको अवरोधबाट त्यहाँका ४७७ वटा लाइसेन्स प्राप्त सुरक्षा कम्पनी प्रभावित भएको उल्लेख गरेको छ।",
+  "age_h": 0.0
+ },
+ "no": 159,
+ "story_image": "20261221-1322-story.jpg",
+ "theme": "forest",
+ "image": "20261221-1322.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261221-1322.mp4",
+ "cover": "20261221-1322.jpg",
+ "type": "reel"
+}
