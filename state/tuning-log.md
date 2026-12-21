@@ -14,3 +14,9 @@ Rules: docs/reels-playbook.md, "Auto-tuner".
     (94 vs 94 before, 87 after), hashtags (tag count recorded from 15 Dec).
 - Not applied: the live insights read fails (code 190, token invalidated). The first real tune runs on the
   first Monday after a new IG_INSIGHTS_TOKEN works.
+
+## 2026-12-21 16:12 NPT
+
+- Skipped: no data: insights failed (code 190, token invalidated).
+- Suggestion for the owner: Format: reels reach 19x more people than cards (median 58 vs 3). Consider making the 13:00 card a reel or a carousel. Needs your OK (format change).
+- Suggestion for the owner: Shares+saves are 0.3 per 100 reach (target 1+). A 'useful info' save card (fees, dates, how-to) is the usual fix. Needs your OK (new format).
