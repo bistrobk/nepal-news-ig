@@ -1989,5 +1989,22 @@
   "source": "Setopati",
   "link": "https://www.setopati.com/sports/cricket/405300",
   "n_tags": 4
+ },
+ {
+  "time": "2026-12-21T13:23+05:45",
+  "id": "17895493455620226",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Halt in Nepali guard hiring hits Malaysian security firms",
+  "headline_ne": "नेपाली गार्ड भर्ना रोकिँदा मलेसियाका ४७७ सुरक्षा कम्पनी प्रभावित",
+  "source": "Setopati",
+  "link": "https://www.setopati.com/kinmel/employment/405335",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "fast",
+  "n_tags": 4,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AtvHCcDB15D120Wh6f6Y2fw\"}}",
+  "youtube": "rsc2TgxjtuQ"
  }
 ]
