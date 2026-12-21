@@ -1978,5 +1978,16 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AjonG0e9fOAHHpFBKxWyPOv\"}}",
   "youtube": "mH506nEBpvU"
+ },
+ {
+  "time": "2026-12-21T08:22+05:45",
+  "id": "17919979929587150",
+  "type": "image",
+  "category": "Sport",
+  "headline_en": "Nepal play Kuwait today in final World Cup qualifier playoff match",
+  "headline_ne": "विश्वकप छनोट प्लेअफमा नेपालको अन्तिम खेल आज कुवेतसँग",
+  "source": "Setopati",
+  "link": "https://www.setopati.com/sports/cricket/405300",
+  "n_tags": 4
  }
 ]
