@@ -2006,5 +2006,24 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AtvHCcDB15D120Wh6f6Y2fw\"}}",
   "youtube": "rsc2TgxjtuQ"
+ },
+ {
+  "time": "2026-12-21T18:35+05:45",
+  "id": "18148357171613861",
+  "type": "reel",
+  "category": "Politics",
+  "headline_en": "Airport customs must show visible reform, minister warns",
+  "headline_ne": "त्रिभुवन विमानस्थल भन्सार सुधारमा अर्थमन्त्रीको ४ साताको म्याद",
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/finance-minister-reforms-airport-customs.html",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "sarangi-lament",
+  "n_tags": 4,
+  "video_s": 27.63,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A4_k1RLReTQdXNH8WlI5sxw\"}}",
+  "youtube": "XCJdgdI04k4"
  }
 ]
