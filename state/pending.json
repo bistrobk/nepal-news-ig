@@ -1,0 +1,80 @@
+{
+ "ok": true,
+ "index": 21,
+ "category": "Politics",
+ "headline_ne": "त्रिभुवन विमानस्थल भन्सार सुधारमा अर्थमन्त्रीको ४ साताको म्याद",
+ "headline_en": "Airport customs must show visible reform, minister warns",
+ "points_ne": [
+  "अर्थमन्त्री स्वर्णिम वाग्लेले सोमबार त्रिभुवन विमानस्थलको आकस्मिक निरीक्षण गरे।",
+  "उनले भन्सारमा देखिने गरी सुधार गर्न अधिकारीहरूलाई ४ साताको समय दिएका छन्।",
+  "सरकारले कर्मचारीलाई गलत काम गर्न दबाब नदिने उनले बताए।"
+ ],
+ "points_en": [
+  "Finance Minister Swarnim Wagle made an unannounced inspection of Tribhuvan airport on Monday.",
+  "He gave customs officials four weeks to make visible improvements.",
+  "He said the government will not pressure staff to engage in wrongdoing."
+ ],
+ "caption": "Tribhuvan airport customs reform: a four-week deadline.\n\nFinance Minister Swarnim Wagle inspected Tribhuvan International Airport unannounced on Monday. He told customs officials to bring visible improvements within four weeks. He said the government would not pressure staff to do wrong.\n\nअर्थमन्त्री स्वर्णिम वाग्लेले सोमबार त्रिभुवन विमानस्थलको आकस्मिक निरीक्षण गरे। उनले भन्सारमा देखिने सुधार गर्न ४ साताको समय दिएका छन्। सरकारले कर्मचारीलाई गलत काम गर्न दबाब नदिने उनले बताए।\n\nHave you faced problems at airport customs?\n\nSend this to a friend who travels through Kathmandu airport.\n\nSource: Onlinekhabar English",
+ "hashtags": [
+  "NepalNews",
+  "TribhuvanAirport",
+  "Customs",
+  "SwarnimWagle"
+ ],
+ "stat": "4 weeks",
+ "stat_label": "deadline for customs reform",
+ "question": "Faced delays at Kathmandu airport customs?",
+ "means_en": "For you: matters if you fly in or out via Tribhuvan airport.",
+ "means_ne": "तपाईंका लागि: त्रिभुवन विमानस्थलबाट आउजाउ गर्नुहुन्छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/finance-minister-reforms-airport-customs.html",
+  "title": "Finance Minister Wagle gives four-week deadline for reforms at Tribhuvan airport customs",
+  "summary": "Kathmandu, December 21 Finance Minister Swarnim Wagle has directed officials to introduce visible improvements in customs operations at Tribhuvan International Airport, giving them four weeks to address existing problems. During an unannounced inspection of the airport on Monday, Wagle told customs officials that the government would not pressure them to engage in wrongdoing and identified […] The post Finance Minister Wagle gives four-week deadline for reforms at Tribhuvan airport customs appeared first on OnlineKhabar English News .",
+  "age_h": 0.6
+ },
+ "no": 160,
+ "story_image": "20261221-1722-story.jpg",
+ "theme": "mint",
+ "image": "20261221-1722.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "sarangi-lament",
+ "slide_s": [
+  4.0,
+  5.77,
+  5.99,
+  5.32,
+  5.77,
+  4.28
+ ],
+ "cut_s": [
+  3.65,
+  8.72,
+  14.01,
+  18.63,
+  23.7
+ ],
+ "slide_kinds": [
+  "hook",
+  "number",
+  "photo",
+  "text",
+  "photo",
+  "question"
+ ],
+ "video": "20261221-1722.mp4",
+ "cover": "20261221-1722.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-21",
+ "voice_stamp": "20261221-1722",
+ "voice_text": "Airport customs must show visible reform, minister warns. For you, matters if you fly in or out via Tribhuvan airport."
+}
