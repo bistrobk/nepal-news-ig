@@ -1,0 +1,83 @@
+{
+ "ok": true,
+ "index": 5,
+ "category": "Education",
+ "headline_ne": "विदेश पढ्न जानेलाई कन्सल्टेन्सीको सेवामा सरकारको निर्देशन",
+ "headline_en": "Government tells study-abroad consultancies to follow the law",
+ "points_ne": [
+  "शिक्षा तथा खेलकुद मन्त्रालयले शैक्षिक कन्सल्टेन्सीलाई ऐनबमोजिम सेवा दिन निर्देशन दिएको छ।",
+  "मन्त्रालयले मंगलबार सूचना जारी गरेर यो निर्देशन दिएको हो।",
+  "प्रवेश परीक्षा र वैदेशिक अध्ययन अनुमतिपत्र नलिएका विद्यार्थीका कागजात संकलन गर्ने काम सूचनामा उल्लेख छ।",
+  ""
+ ],
+ "points_en": [
+  "The Ministry of Education and Sports has told education consultancies to provide services as the law requires.",
+  "The ministry issued the notice on Tuesday.",
+  "The notice covers collecting documents for students who have not passed the entrance exam or got a study permit.",
+  "Notice details are limited in the source text."
+ ],
+ "caption": "Nepal study abroad consultancies: government orders them to follow the law.\n\nThe Ministry of Education and Sports has directed educational consultancies to provide services according to the Act. The notice, issued on Tuesday, covers handling documents and applications for students who have not passed the entrance exam or obtained a study-abroad permit.\n\nशिक्षा तथा खेलकुद मन्त्रालयले शैक्षिक कन्सल्टेन्सीहरूलाई ऐनबमोजिम सेवा दिन निर्देशन दिएको छ। मंगलबार जारी सूचनामा प्रवेश परीक्षा उत्तीर्ण नगरेका र वैदेशिक अध्ययन अनुमतिपत्र नलिएका विद्यार्थीका कागजात र आवेदनसम्बन्धी विषय उल्लेख छ।\n\nHave you or someone you know used a consultancy to study abroad?\n\nSend this to a friend planning to study abroad.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "StudyAbroad",
+  "Education",
+  "Consultancy"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Planning to study abroad soon?",
+ "means_en": "For you: matters if you are using a consultancy to apply for study abroad.",
+ "means_ne": "तपाईंका लागि: कन्सल्टेन्सी मार्फत विदेश पढ्न आवेदन दिँदै हुनुहुन्छ भने यो जान्नुपर्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2082384/government-tells-educational-consultancies-to-provide-services-as-per-the-act",
+  "title": "शैक्षिक कन्सल्टेन्सीलाई सरकारले भन्यो- ऐनबमोजिम सेवा प्रदान गर्नू",
+  "summary": "७ पुस, काठमाडौं । शिक्षा तथा खेलकद मन्त्रालयले शैक्षिक परामर्श दातृ संस्था (कन्सल्टेन्सी) लाई ऐनबमोजिम सेवा प्रदान गर्न निर्देशन दिएको छ । मन्त्रालयले मंगलबार एक सूचना जारी गरेर कन्सल्टेन्सीहरूले आयोगको यस्तो निर्देशन दिएको हो । प्रवेश परीक्षा उत्तीर्ण नगरेका, वैदेशिक अध्ययन अनुमतिपत्र प्राप्त नगरेका विद्यार्थीहरूसमेतको वैदेशिक अध्ययनका लागि प्रमाणपत्र संकलन गर्ने, अफर लेटर झिकाउने, आवेदन […]",
+  "age_h": 0.3
+ },
+ "no": 164,
+ "story_image": "20261222-1721-story.jpg",
+ "theme": "bone",
+ "image": "20261222-1721.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4,
+  3.75
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "santoor-rain",
+ "slide_s": [
+  4.0,
+  7.05,
+  6.0,
+  4.66,
+  6.0,
+  4.06
+ ],
+ "cut_s": [
+  3.65,
+  10.0,
+  15.3,
+  19.26,
+  24.56
+ ],
+ "slide_kinds": [
+  "hook",
+  "foryou",
+  "text",
+  "photo",
+  "text",
+  "question"
+ ],
+ "video": "20261222-1721.mp4",
+ "cover": "20261222-1721.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-22",
+ "voice_stamp": "20261222-1721",
+ "voice_text": "Government tells study-abroad consultancies to follow the law. For you, matters if you are using a consultancy to apply for study abroad."
+}
