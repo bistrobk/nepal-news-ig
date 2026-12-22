@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "index": 23,
+ "category": "Weather",
+ "headline_ne": "चिसो बढ्दै: हिमालमा हिमपात, तराई र उपत्यकामा बाक्लो हुस्सु",
+ "headline_en": "Cold rises: snow in mountains, thick fog in Terai and valley",
+ "points_ne": [
+  "पश्चिमी वायुको आंशिक प्रभावले आगामी केही दिन चिसो बढ्नेछ।",
+  "हिमाली भेगमा वर्षा तथा हिमपात हुने सम्भावना छ।",
+  "तराई र उपत्यकामा बाक्लो हुस्सु लाग्ने भएको छ।"
+ ],
+ "points_en": [
+  "Partial western wind influence will raise the cold over the next few days.",
+  "Rain and snowfall are expected in the Himalayan region.",
+  "Thick fog is expected in the Terai and Kathmandu valley."
+ ],
+ "caption": "Nepal weather this week: cold, snow and fog ahead.\n\nPartial western wind influence will bring rain and snow to the Himalayan region over the next few days. The Terai and the valley will see thick fog, according to the Meteorological Forecasting Division.\n\nपश्चिमी वायुको आंशिक प्रभावले आगामी केही दिन हिमाली भेगमा वर्षा तथा हिमपात हुनेछ। तराई तथा उपत्यकामा बाक्लो हुस्सु लाग्नेछ।\n\nWill you change your travel plans because of the fog?\n\nSend this to family travelling in the hills or Terai this week.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "NepalWeather",
+  "Kathmandu",
+  "Terai",
+  "Snowfall"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "How cold is it where you are?",
+ "means_en": "For you: expect colder days and foggy mornings, so plan travel carefully.",
+ "means_ne": "तपाईंका लागि: चिसो दिन र हुस्सुयुक्त बिहान हुने भएकाले यात्रा सोचेर गर्नुहोस्।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/613402/the-weather-will-remain-like-this-for-five-days-due-to-the-influence-of-the-westerly-wind",
+  "title": "पश्चिमी वायुको प्रभावले चिसो बढ्दै : पाँच दिनसम्म यस्तो रहनेछ मौसम",
+  "summary": "काठमाडौँ । नेपालमा पश्चिमी वायुको आंशिक प्रभावका कारण आगामी केही दिन हिमाली भेगमा वर्षा तथा हिमपात र तराई तथा उपत्यकामा बाक्लो हुस्सु लाग्ने भएको छ। जल तथा मौसम विज्ञान विभागअन्तर्गतको मौसम पूर्वानुमान महाशाखाले मंगलबार बिहान जारी गरेको",
+  "age_h": 0.5
+ },
+ "no": 163,
+ "story_image": "20261222-1322-story.jpg",
+ "theme": "forest",
+ "image": "20261222-1322.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261222-1322.mp4",
+ "cover": "20261222-1322.jpg",
+ "type": "reel"
+}
