@@ -2059,5 +2059,22 @@
   "video_s": 33.17,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AYOxG23HUtBb3fDa_TwJMMh\"}}",
   "youtube": "ox2SLYh4wEw"
+ },
+ {
+  "time": "2026-12-22T13:23+05:45",
+  "id": "18116587205614351",
+  "type": "reel",
+  "category": "Weather",
+  "headline_en": "Cold rises: snow in mountains, thick fog in Terai and valley",
+  "headline_ne": "चिसो बढ्दै: हिमालमा हिमपात, तराई र उपत्यकामा बाक्लो हुस्सु",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/613402/the-weather-will-remain-like-this-for-five-days-due-to-the-influence-of-the-westerly-wind",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "fast",
+  "n_tags": 5,
+  "video_s": 10.6,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AW0dTTqvvNvhqgfwaIrbuMd\"}}",
+  "youtube": "8mgOAhBD_2s"
  }
 ]
