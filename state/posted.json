@@ -2040,5 +2040,24 @@
   "video_s": 8.57,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AA153drJEgQkB4uVYj033Fh\"}}",
   "youtube": "VY15phLulS8"
+ },
+ {
+  "time": "2026-12-22T08:26+05:45",
+  "id": "18042364937900738",
+  "type": "reel",
+  "category": "Sport",
+  "headline_en": "Nepal's Abhishek Bastola sets a new tennis ranking record",
+  "headline_ne": "नेपाली टेनिस खेलाडी अभिषेकको नयाँ इतिहास: उच्च विश्व वरीयता",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/22/abhisheks-achievements-in-the-tennis-world-rankings/",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "city-lofi",
+  "n_tags": 4,
+  "video_s": 33.17,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AYOxG23HUtBb3fDa_TwJMMh\"}}",
+  "youtube": "ox2SLYh4wEw"
  }
 ]
