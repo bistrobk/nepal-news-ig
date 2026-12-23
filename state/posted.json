@@ -2103,5 +2103,24 @@
   "slug": "h08-araniko",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aibnrg6duJx9z5lu4Vvpa2g\"}}",
   "youtube": "331HvYFE6jU"
+ },
+ {
+  "time": "2026-12-23T08:24+05:45",
+  "id": "18171147937490189",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Australia PR rules change: age, degree and English count more",
+  "headline_ne": "अस्ट्रेलियाको पीआर नियम बदलिँदै: उमेर, शिक्षा र अंग्रेजीले बढी अंक",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/23/new-standards-in-australian-pr/",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "bansuri-dawn",
+  "n_tags": 5,
+  "video_s": 27.2,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AQWE8xyMO7ZJMW020g7L8kl\"}}",
+  "youtube": "Ph4sIYnb730"
  }
 ]
