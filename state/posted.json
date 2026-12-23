@@ -2139,5 +2139,24 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A1xsrTONAM4SatVO1viEXkw\"}}",
   "youtube": "4tQws7qG8wE"
+ },
+ {
+  "time": "2026-12-23T18:27+05:45",
+  "id": "18230063599337964",
+  "type": "reel",
+  "category": "Economy",
+  "headline_en": "Prices are rising faster since the new government took office",
+  "headline_ne": "महँगी बढ्यो: बालेन सरकार आएपछि मूल्यवृद्धि दर उक्लियो",
+  "source": "Setopati",
+  "link": "https://www.setopati.com/politics/405521",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "valley-pads",
+  "n_tags": 5,
+  "video_s": 30.2,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A0exuPFG236RfS-2C_M9KXV\"}}",
+  "youtube": "F_ODVa04zqE"
  }
 ]
