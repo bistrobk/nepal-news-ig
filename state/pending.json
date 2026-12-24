@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "index": 28,
+ "category": "Society",
+ "headline_ne": "रसुवा–भोटेकोशी बाढीमा बेपत्ता थप ५४१ जना मृत घोषित",
+ "headline_en": "Rasuwa–Bhotekoshi flood: more missing people declared dead",
+ "points_ne": [
+  "रसुवा–भोटेकोशी बाढीमा बेपत्ता थप ५४१ जनालाई मृत घोषणा गरिएको छ।",
+  "मृत घोषित भएकामध्ये ५०३ जना स्वदेशी छन्।",
+  "बाँकी ३८ जना विदेशी नागरिक छन्।"
+ ],
+ "points_en": [
+  "541 more people missing in the Rasuwa–Bhotekoshi flood have been declared dead.",
+  "Of those declared dead, 503 are Nepali nationals.",
+  "The other 38 are foreign nationals."
+ ],
+ "caption": "Rasuwa Bhotekoshi flood update: 541 more missing declared dead.\n\nAn additional 541 people missing in the Rasuwa–Bhotekoshi flood have been declared dead. They include 503 Nepali and 38 foreign nationals.\n\nरसुवा–भोटेकोशी बाढीमा बेपत्ता थप ५४१ जनालाई मृत घोषणा गरिएको छ। यीमध्ये ५०३ स्वदेशी र ३८ विदेशी छन्।\n\nHow should families of flood victims be supported?\n\nSend this to a friend who is following the Rasuwa flood news.\n\nSource: Setopati",
+ "hashtags": [
+  "NepalNews",
+  "Rasuwa",
+  "Bhotekoshi",
+  "Flood"
+ ],
+ "stat": "541",
+ "stat_label": "more declared dead",
+ "question": "Were you affected by the Rasuwa flood?",
+ "means_en": "For you: matters if you have family or contacts in Rasuwa or the Bhotekoshi area.",
+ "means_ne": "तपाईंका लागि: रसुवा वा भोटेकोशी क्षेत्रमा परिवार वा चिनजानका मानिस छन् भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Setopati",
+  "link": "https://www.setopati.com/social/405550",
+  "title": "रसुवा–भोटेकोशी बाढीमा बेपत्ता थप ५४१ जनालाई मृत घोषणा",
+  "summary": "रसुवा–भोटेकोशी बाढीमा बेपत्ता ५०३ स्वदेशी तथा ३८ विदेशी गरी थप ५४१ जनाको निधन भएको घोषणा गरिएको छ।",
+  "age_h": 1.1
+ },
+ "no": 170,
+ "story_image": "20261224-0821-story.jpg",
+ "theme": "forest",
+ "image": "20261224-0821.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "dusk-piano",
+ "slide_s": [
+  4.0,
+  5.32,
+  5.77,
+  4.88,
+  4.43,
+  4.5
+ ],
+ "cut_s": [
+  3.65,
+  8.27,
+  13.34,
+  17.52,
+  21.25
+ ],
+ "slide_kinds": [
+  "hook",
+  "number",
+  "map",
+  "photo",
+  "text",
+  "question"
+ ],
+ "video": "20261224-0821.mp4",
+ "cover": "20261224-0821.jpg",
+ "type": "reel"
+}
