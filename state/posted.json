@@ -2173,5 +2173,24 @@
   "video_s": 10.6,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AeMVaFFr0sj3wat59kp6We_\"}}",
   "youtube": "ZzreI4IUrH4"
+ },
+ {
+  "time": "2026-12-24T08:23+05:45",
+  "id": "18655412092026236",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Rasuwa–Bhotekoshi flood: more missing people declared dead",
+  "headline_ne": "रसुवा–भोटेकोशी बाढीमा बेपत्ता थप ५४१ जना मृत घोषित",
+  "source": "Setopati",
+  "link": "https://www.setopati.com/social/405550",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "dusk-piano",
+  "n_tags": 4,
+  "video_s": 25.4,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AJPVi8DXtB-u0Gk-is912xI\"}}",
+  "youtube": "EupTLwO1lU0"
  }
 ]
