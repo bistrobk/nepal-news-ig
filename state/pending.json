@@ -1,0 +1,82 @@
+{
+ "ok": true,
+ "index": 15,
+ "category": "Diaspora",
+ "headline_ne": "मलेसिया जाने श्रमिकको शुल्क प्रकरणमा मलेसियाली कूटनीतिज्ञ पक्राउ",
+ "headline_en": "Malaysian diplomat arrested over fee charged to Nepali workers",
+ "points_ne": [
+  "मलेसिया जाने नेपाली श्रमिकबाट प्रतिव्यक्ति तीन हजार रुपैयाँ बायोमेडिकल शुल्क उठाइयो।",
+  "दुई कम्पनीलाई सघाएर घुस लिएको आशंकामा नेपालमा कार्यरत मलेसियाली कूटनीतिज्ञ पक्राउ परेका छन्।",
+  "मलेसियाको भ्रष्टाचारविरुद्धको आयोग एमएसीसीले यो प्रकरणको अनुसन्धान गरिरहेको छ।"
+ ],
+ "points_en": [
+  "Rs 3,000 per person was collected as a biomedical fee from Nepali workers going to Malaysia.",
+  "A Malaysian diplomat based in Nepal was arrested on suspicion of taking bribes to help two companies.",
+  "Malaysia's anti-corruption commission, MACC, is investigating the case."
+ ],
+ "caption": "Nepal workers Malaysia fee case: a Malaysian diplomat is arrested.\n\nA Malaysian diplomat working in Nepal has been arrested on suspicion of taking bribes. He allegedly helped two companies collect a biomedical service fee of Rs 3,000 per person from Nepali workers heading to Malaysia. Malaysia's anti-corruption commission (MACC) is investigating.\n\nनेपालमा कार्यरत एक मलेसियाली कूटनीतिज्ञ पक्राउ परेका छन्। मलेसिया जाने नेपाली श्रमिकबाट प्रतिव्यक्ति तीन हजार रुपैयाँ बायोमेडिकल शुल्क उठाउन दुई कम्पनीलाई सहयोग गरी घुस लिएको आशंका छ। मलेसियाको भ्रष्टाचारविरुद्धको आयोगले अनुसन्धान गरिरहेको छ।\n\nShould workers be told clearly what fees they have to pay?\n\nSend this to a friend heading to Malaysia for work.\n\nSource: Nepal News",
+ "hashtags": [
+  "NepalNews",
+  "Malaysia",
+  "ForeignEmployment",
+  "NepaliWorkers",
+  "Diaspora"
+ ],
+ "stat": "Rs 3,000",
+ "stat_label": "fee charged per worker",
+ "question": "Know someone going to Malaysia for work?",
+ "means_en": "For you: matters if you or family are going to Malaysia for work.",
+ "means_ne": "तपाईंका लागि: तपाईं वा परिवारका सदस्य मलेसिया काम गर्न जाँदै हुनुहुन्छ भने यो जान्नुहोस्।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/24/malaysian-diplomat-arrested-in-nepali-workers-extortion-case/",
+  "title": "नेपाली श्रमिकको रकम असुली प्रकरणमा मलेसियाली कूटनीतिज्ञ पक्राउ",
+  "summary": "काठमाडौं । नेपाली श्रमिकलाई मलेसियामा रोजगारी दिलाउने प्रक्रियासँग जोडिएको बायोमेडिकल सेवा शुल्क असुली प्रकरण मलेसियाको भ्रष्टाचार अनुसन्धानको केन्द्रमा पुगेको छ। रोजगारीका लागि मलेसिया जाने नेपाली श्रमिकबाट प्रतिव्यक्ति तीन हजार रुपैयाँका दरले शुल्क उठाउन दुई कम्पनीलाई सहयोग गरेको र त्यसबापत घुस लिएको आशंकामा नेपालमा कार्यरत एक मलेसियाली कूटनीतिज्ञ पक्राउ परेका छन्। मलेसियाको भ्रष्टाचारविरुद्धको आयोग (एमएसीसी) ले […]",
+  "age_h": 0.3
+ },
+ "no": 172,
+ "story_image": "20261224-1721-story.jpg",
+ "theme": "forest",
+ "image": "20261224-1721.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4,
+  3.99
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "low-strings",
+ "slide_s": [
+  4.24,
+  6.64,
+  6.0,
+  6.0,
+  4.88,
+  4.5
+ ],
+ "cut_s": [
+  3.89,
+  9.83,
+  15.13,
+  20.43,
+  24.61
+ ],
+ "slide_kinds": [
+  "hook",
+  "foryou",
+  "map",
+  "photo",
+  "map",
+  "question"
+ ],
+ "video": "20261224-1721.mp4",
+ "cover": "20261224-1721.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-24",
+ "voice_stamp": "20261224-1721",
+ "voice_text": "Malaysian diplomat arrested over fee charged to Nepali workers. For you, matters if you or family are going to Malaysia for work."
+}
