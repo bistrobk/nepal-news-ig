@@ -1,81 +1,33 @@
 {
- "ok": true,
- "index": 9,
- "category": "Society",
- "headline_ne": "४,४५६ बेपत्ता व्यक्ति मृत घोषित, परिवारले कानुनी सुविधा पाउने",
- "headline_en": "Missing persons declared dead: what families can now claim",
- "points_ne": [
-  "सरकारले ४,४५६ जना बेपत्ता व्यक्तिलाई मृत घोषित गरेको छ।",
-  "बेपत्ता व्यक्तिका परिवारले कानुनी अधिकार प्रयोग गर्न सजिलो होस् भनेर अध्यादेश ल्याइएको हो।",
-  "अध्यादेश, २०८३ ले विपदसम्बन्धी केही नेपाल ऐन संशोधन गर्छ।"
- ],
- "points_en": [
-  "4,456 missing persons have been declared dead by the government.",
-  "An ordinance was brought so their families can use legal rights more easily.",
-  "Ordinance 2083 amends several disaster-related Nepal laws."
- ],
- "caption": "Nepal missing persons declared dead: new legal benefits for families. The government has declared 4,456 missing people dead. An ordinance, 2083, amends some disaster-related laws so their families can use legal rights more easily.\n\nनेपालमा ४,४५६ जना बेपत्ता व्यक्तिलाई मृत घोषित गरिएको छ। परिवारलाई कानुनी अधिकार प्रयोग गर्न सहज होस् भनेर सरकारले विपदसम्बन्धी ऐन संशोधन गर्ने अध्यादेश, २०८३ ल्याएको छ।\n\nDo you know a family affected by a disaster?\n\nSend this to someone who has a missing family member.\n\nSource: Setopati",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: rising kitchen costs and a shift abroad.\n\n1. Milk and vegetables get dearer in a week\n2. More Nepalis now in Japan than US or Australia\n\n१. एक हप्तामै दूध र तरकारी महँगो\n२. अमेरिका र अस्ट्रेलियाभन्दा जापानमा बढी नेपाली\n\nHas the price rise changed what you buy at home?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "MissingPersons",
-  "Ordinance",
-  "DisasterRelief"
+  "TodayInNepal",
+  "CostOfLiving",
+  "NepalisAbroad"
  ],
- "stat": "4,456",
- "stat_label": "missing people declared dead",
- "question": "Know a family affected by disaster?",
- "means_en": "For you: matters if your family member went missing in a disaster.",
- "means_ne": "तपाईंका लागि: विपदमा परिवारका सदस्य बेपत्ता भएका छन् भने यो महत्त्वपूर्ण हुन सक्छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Society",
+   "Milk and vegetables get dearer in a week",
+   "एक हप्तामै दूध र तरकारी महँगो"
+  ],
+  [
+   "Diaspora",
+   "More Nepalis now in Japan than US or Australia",
+   "अमेरिका र अस्ट्रेलियाभन्दा जापानमा बढी नेपाली"
+  ]
+ ],
  "story": {
-  "source": "Setopati",
-  "link": "https://www.setopati.com/social/405663",
-  "title": "४,४५६ जना बेपत्ता व्यक्ति मृत घोषित, अब तिनका परिवारले पाउँछन् के–कस्ता कानुनी सुविधा?",
-  "summary": "बेपत्ता व्यक्तिका परिवारलाई कानुनी अधिकार प्रयोग गर्न सहज होस् भनेर सरकारले विपदसम्बन्धी केही नेपाल ऐन संशोधन गर्ने अध्यादेश, २०८३ ल्याएको थियो।",
-  "age_h": 0.3
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 176,
- "story_image": "20261225-1721-story.jpg",
- "theme": "vermilion",
- "image": "20261225-1721.jpg",
- "arm_hook": "stat",
- "experiment": "E1",
- "voice_cues": [
-  0.4,
-  3.99
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "sarangi-lament",
- "slide_s": [
-  4.24,
-  6.23,
-  5.32,
-  5.99,
-  4.66,
-  4.28
- ],
- "cut_s": [
-  3.89,
-  9.42,
-  14.04,
-  19.33,
-  23.29
- ],
- "slide_kinds": [
-  "hook",
-  "foryou",
-  "text",
-  "photo",
-  "text",
-  "question"
- ],
- "video": "20261225-1721.mp4",
- "cover": "20261225-1721.jpg",
- "type": "reel",
- "voice_for": "2026-12-25",
- "voice_stamp": "20261225-1721",
- "voice_text": "Missing persons declared dead: what families can now claim. For you, matters if your family member went missing in a disaster."
+ "theme": "navy",
+ "image": "20261225-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261225-2121.mp4",
+ "cover": "20261225-2121.jpg"
 }
