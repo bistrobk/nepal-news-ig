@@ -2292,5 +2292,17 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AV2GFmoxnxiradPFxGalh0a\"}}",
   "youtube": "F6aCrBPUfJk"
+ },
+ {
+  "time": "2026-12-26T01:04+05:45",
+  "id": "18460547818127812",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "In 1349, a Bengal army burned the temples of the Kathmandu valley 🔥🇳🇵",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h09-shamsuddin",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A5z9ZNzklE_OLgNKZ7xYL2L\"}}",
+  "youtube": "EkAE8FEdQPw"
  }
 ]
