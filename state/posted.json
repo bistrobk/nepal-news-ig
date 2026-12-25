@@ -2260,5 +2260,22 @@
   "video_s": 24.33,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AHvrjOR3WtSH_njiHuDOd2T\"}}",
   "youtube": "FMRqoURaaFM"
+ },
+ {
+  "time": "2026-12-25T13:23+05:45",
+  "id": "18146321839711109",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "More Nepalis now in Japan than US or Australia",
+  "headline_ne": "जापानमा अमेरिका र अस्ट्रेलियाभन्दा धेरै नेपाली",
+  "source": "Setopati",
+  "link": "https://www.setopati.com/kinmel/employment/405642",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "fast",
+  "n_tags": 4,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A5G9gewDN_PiTvFVCT1K44E\"}}",
+  "youtube": "FYnSzpyygQk"
  }
 ]
