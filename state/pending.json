@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "index": 16,
+ "category": "Politics",
+ "headline_ne": "सम्पन्न आयोजनाको भुक्तानी रोकिँदैन, कर्मचारीमाथि कारबाही हुने",
+ "headline_en": "Minister orders quick payment for finished projects or staff face action",
+ "points_ne": [
+  "सम्पन्न निर्माण आयोजनाको भुक्तानी २४ घन्टाभित्र गर्नुपर्ने निर्देशन दिइएको छ।",
+  "रकम अभावको बहानामा भुक्तानी रोक्ने विभागका कर्मचारीमाथि कारबाही हुनेछ।",
+  "पूर्वाधार विकासमन्त्री सुनिल लम्सालले यो निर्देशन दिएका हुन्।"
+ ],
+ "points_en": [
+  "24 hours is the deadline to pay for completed construction projects.",
+  "Staff of any department that withholds payment citing lack of funds will face action.",
+  "Infrastructure Development Minister Sunil Lamsal issued the directive."
+ ],
+ "caption": "Nepal completed project payment: Minister orders payment within 24 hours.\n\nInfrastructure Development Minister Sunil Lamsal has directed that payment for completed construction projects be made within 24 hours. He said staff of any department that withholds payment citing lack of funds will face action.\n\nपूर्वाधार विकासमन्त्री सुनिल लम्सालले सम्पन्न निर्माण आयोजनाको भुक्तानी २४ घन्टाभित्र गर्न निर्देशन दिएका छन्। रकम अभावको बहानामा भुक्तानी रोक्ने विभागका कर्मचारीमाथि कारबाही हुने उनले बताए।\n\nShould officials be held responsible for delayed payments?\n\nSend this to a contractor friend waiting for payment.\n\nSource: Setopati",
+ "hashtags": [
+  "NepalNews",
+  "Contractors",
+  "Infrastructure",
+  "SunilLamsal"
+ ],
+ "stat": "24 hours",
+ "stat_label": "deadline to pay finished projects",
+ "question": "Know a contractor waiting for payment?",
+ "means_en": "For you: matters if you work as a contractor or on government projects.",
+ "means_ne": "तपाईंका लागि: तपाईं सरकारी आयोजनामा ठेकेदार वा कामदार हुनुहुन्छ भने यसले असर गर्छ।",
+ "quote_ne": "२४ घन्टाभित्र रकम भुक्तानी हुन्छ, त्यसैले भुक्तानी रोक्न मिल्दैन।",
+ "quote_en": "Payment will be made within 24 hours, so it cannot be withheld.",
+ "quote_by": "Minister Sunil Lamsal",
+ "story": {
+  "source": "Setopati",
+  "link": "https://www.setopati.com/politics/405717",
+  "title": "निर्माण सम्पन्न आयोजनाको भुक्तानी २४ घन्टाभित्र गर्न मन्त्री लम्सालको निर्देशन",
+  "summary": "‘निर्माण कार्य सम्पन्न भएको तर सम्बन्धित विभागले रकम अभावका नाममा भुक्तानी गरेको छैन भने त्यो विभागका कर्मचारीलाई कारबाही हुनेछ। २४ घन्टाभित्र रकम भुक्तानी हुन्छ, त्यसैले भुक्तानी रोक्न मिल्दैन,’ उनले भने।",
+  "age_h": 0.4
+ },
+ "no": 180,
+ "story_image": "20261226-1721-story.jpg",
+ "theme": "bone",
+ "image": "20261226-1721.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4,
+  4.77
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "sarangi-lament",
+ "slide_s": [
+  5.02,
+  6.64,
+  6.0,
+  5.54,
+  6.0,
+  4.88,
+  4.28
+ ],
+ "cut_s": [
+  4.67,
+  10.61,
+  15.91,
+  20.75,
+  26.05,
+  30.23
+ ],
+ "slide_kinds": [
+  "hook",
+  "foryou",
+  "quote",
+  "photo",
+  "text",
+  "photo",
+  "question"
+ ],
+ "video": "20261226-1721.mp4",
+ "cover": "20261226-1721.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-26",
+ "voice_stamp": "20261226-1721",
+ "voice_text": "Minister orders quick payment for finished projects or staff face action. For you, matters if you work as a contractor or on government projects."
+}
