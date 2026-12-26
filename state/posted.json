@@ -2304,5 +2304,22 @@
   "slug": "h09-shamsuddin",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A5z9ZNzklE_OLgNKZ7xYL2L\"}}",
   "youtube": "EkAE8FEdQPw"
+ },
+ {
+  "time": "2026-12-26T08:23+05:45",
+  "id": "18343611547302726",
+  "type": "reel",
+  "category": "Weather",
+  "headline_en": "Heavy snow and rain warning for four provinces Monday and Tuesday",
+  "headline_ne": "सोमबार र मंगलबार चार प्रदेशमा भारी हिमपात र वर्षाको चेतावनी",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2084719/heavy-snowfall-and-rain-warning-issued-in-four-provinces-on-monday-and-tuesday",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "slideshow",
+  "n_tags": 4,
+  "video_s": 23.89,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AfTpClefZoSbdj_83RI7tc5\"}}",
+  "youtube": "gAGjlSV5zuU"
  }
 ]
