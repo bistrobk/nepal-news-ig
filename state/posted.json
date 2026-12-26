@@ -2321,5 +2321,22 @@
   "video_s": 23.89,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AfTpClefZoSbdj_83RI7tc5\"}}",
   "youtube": "gAGjlSV5zuU"
+ },
+ {
+  "time": "2026-12-26T13:23+05:45",
+  "id": "18099429359183886",
+  "type": "reel",
+  "category": "Tech",
+  "headline_en": "Nepal-made AI lets deaf people use public services alone",
+  "headline_ne": "कान नसुन्नेले दोभाषेबिना सार्वजनिक सेवा लिन सक्ने नेपाली एआई",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2084809/ai-bridge-that-allows-deaf-people-to-access-public-services-themselves",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "fast",
+  "n_tags": 5,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A9_qywDw7WUg4FV7yOyDR4M\"}}",
+  "youtube": "oQKRrxfFhdM"
  }
 ]
