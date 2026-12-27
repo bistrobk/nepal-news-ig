@@ -1,0 +1,73 @@
+{
+  "slug": "h12-valley",
+  "theme": "sparsha",
+  "look": "valley",
+  "mood": "pulse",
+  "era": {
+    "bpm": 100,
+    "root": 233.08,
+    "chords": [[0, 3, 7, 10], [5, 9, 12, 15], [-2, 2, 5, 10], [0, 3, 7, 14]],
+    "bars": 1,
+    "scale": [0, 2, 3, 5, 7, 9, 10],
+    "lead": [["santoor8", 0.85, "all"], ["ostinato", 0.7, "drum"], ["flute", 0.4, "all"]],
+    "drum": "jhyaure",
+    "half": false,
+    "drum_from": null,
+    "bass": 0.23,
+    "bright": 8200,
+    "verb": 2.2,
+    "intro": "horn",
+    "tanpura": "ma",
+    "horn": true,
+    "strike": "bowl1.wav"
+  },
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h12-valley/photos",
+  "source": "Sources: Petech, Mediaeval History of Nepal (1984) and Slusser, Nepal Mandala (1982), as cited on Wikipedia · Wikipedia: Malla dynasty, Yaksha Malla, Ratna Malla, Raya Malla, Shivasimha Malla, Siddhi Narasimha Malla · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 12,
+    "hook": "mid-scene",
+    "length": 45
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "1482. The king is dead.",
+      "say": "Fourteen eighty-two. The king is dead, and six sons must share one valley.",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["How did it become three kingdoms?"],
+      "say": "How did it become three kingdoms?"
+    },
+    {
+      "kind": "text",
+      "lines": ["1484. Ratna Malla takes Kathmandu."],
+      "say": "At first, the brothers ruled together. Then, in fourteen eighty-four, Ratna Malla took Kathmandu. His brother Raya kept Bhaktapur."
+    },
+    {
+      "kind": "text",
+      "lines": ["1619. Split again."],
+      "say": "Nobles ran Patan, until Kathmandu seized it. Then, in sixteen nineteen, two more brothers split them again."
+    },
+    {
+      "kind": "text",
+      "lines": ["Three courts, one valley."],
+      "say": "Three courts, one valley. They fought, they married, and they tried to outbuild each other."
+    },
+    {
+      "kind": "stat",
+      "big": "137",
+      "sub": "years, first split to last",
+      "say": "So, how? Brothers cracked the valley. And brothers finished it, a hundred and thirty-seven years later."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: Pratap Malla. Follow for more."
+    }
+  ]
+}

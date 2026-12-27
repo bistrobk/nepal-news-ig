@@ -27,7 +27,7 @@ Agreed 2026-11-29.
 | 9 | Shamsuddin's raid, 1349 | 28 Dec | Tue | mid-scene | 60 |
 | 10 | The Khas empire of Jumla | 28 Dec | Fri | shocking fact | 45 |
 | 11 | Jayasthiti Malla's caste code | 4 Jan | Tue | question | 45 |
-| 12 | One valley becomes three kingdoms, 1482 | | | | |
+| 12 | One valley becomes three kingdoms, 1482 | 4 Jan | Fri | mid-scene | 45 |
 | 13 | Pratap Malla | | | | |
 | 14 | The living goddess, Kumari | | | | |
 | 15 | How Kathmandu got its name | | | | |
