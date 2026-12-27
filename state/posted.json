@@ -2400,5 +2400,24 @@
   "video_s": 12.67,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aj5yHWQhO14n3qd2y7Hhb_r\"}}",
   "youtube": "8Riiij5we70"
+ },
+ {
+  "time": "2026-12-27T18:22+05:45",
+  "id": "17964353139335251",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Nepalis abroad may get to vote directly, by post or online",
+  "headline_ne": "विदेशमा बस्ने नेपालीले प्रत्यक्ष, हुलाक वा अनलाइनबाट मतदान गर्न पाउने प्रस्ताव",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/614505/draft-bill-proposed-to-allow-nepalis-living-abroad-to-vote-in-person-by-post-or-online",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "santoor-rain",
+  "n_tags": 4,
+  "video_s": 29.11,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AVPD7V4GtithaxdcP4dThqk\"}}",
+  "youtube": "RdmGUO3ZCKk"
  }
 ]
