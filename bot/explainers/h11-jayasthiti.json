@@ -1,0 +1,73 @@
+{
+  "slug": "h11-jayasthiti",
+  "theme": "sparsha",
+  "look": "jayasthiti",
+  "mood": "pulse",
+  "era": {
+    "bpm": 86,
+    "root": 261.63,
+    "chords": [[0, 3, 7, 12], [-4, 0, 3, 8], [5, 8, 12, 15], [-5, -1, 2, 7]],
+    "bars": 2,
+    "scale": [0, 2, 3, 5, 7, 8, 11],
+    "lead": [["bowls", 0.6, "pre"], ["santoor8", 0.8, "all"], ["ostinato", 0.65, "drum"]],
+    "drum": "dhimay",
+    "half": false,
+    "drum_from": 0,
+    "bass": 0.22,
+    "bright": 7600,
+    "verb": 2.6,
+    "intro": "bowl",
+    "tanpura": "pa",
+    "horn": false,
+    "strike": "bowl2.wav"
+  },
+  "captions": "clean",
+  "gap": 0.35,
+  "scene_gap": 0.7,
+  "photos": "drafts/h11-jayasthiti/photos",
+  "source": "Sources: Petech, Mediaeval History of Nepal (1984), as cited on Wikipedia · Wikipedia: Jayasthiti Malla, Newar caste system, Caste system in Nepal, Muluki Ain · Map: Nepal official map 2020",
+  "charts": "",
+  "series": {
+    "ep": 11,
+    "hook": "question",
+    "length": 45
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "head": "Who chose your job?",
+      "say": "Who decided your job before you were born?",
+      "lead": 1.4
+    },
+    {
+      "kind": "text",
+      "lines": ["Who wrote caste into law?"],
+      "say": "And who wrote caste into Nepal's law?"
+    },
+    {
+      "kind": "text",
+      "lines": ["King of the valley, 1382."],
+      "say": "In thirteen fifty-four, one account says, a noble boy came to Bhaktapur from Mithila. By thirteen eighty-two, Jayasthiti Malla was king of the valley."
+    },
+    {
+      "kind": "stat",
+      "big": "64",
+      "sub": "castes, by tradition",
+      "say": "Caste was already here, centuries old. But by tradition, five Brahmins helped him write it into law: sixty-four castes, sorted by job."
+    },
+    {
+      "kind": "text",
+      "lines": ["1854. 1963."],
+      "say": "In eighteen fifty-four, a new code spread caste law across Nepal. In nineteen sixty-three, caste discrimination was banned."
+    },
+    {
+      "kind": "text",
+      "lines": ["He wrote it down."],
+      "say": "So who wrote it? By tradition, Jayasthiti Malla. He did not invent caste. He wrote the rules down."
+    },
+    {
+      "kind": "outro",
+      "say": "Next time: one valley becomes three kingdoms. Follow for more."
+    }
+  ]
+}
