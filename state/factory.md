@@ -2,6 +2,10 @@
 
 Newest run first. Written by bot/episode_factory.py (docs/EPISODE_FACTORY.md).
 
+## 2026-12-27 10:11 run
+- ep11 h11-jayasthiti: PASS 25/26, posts Tue 2027-01-05. committed and pushed. Weak: Length is 63.8 s against a 45 s target (inside the 40-90 s limit): the script has about 100 words. Colour meaning is loose (item 5). The voice was checked by its word times, not by ear, so the names (Jayasthiti, Mithila) need one listen. Facts were read on Wikipedia only; Petech (1984) is named as W
+- ep12 h12-valley: PASS 25/26, posts Fri 2027-01-08. committed and pushed. Weak: Length is 58 s against a 45 s target (inside the 40-90 s limit). Item 4 is 1: the two chapter cards cut in silence. The voice was checked by its word times, not by ear, so the names (Ratna, Raya, Malla) need one listen. Facts were read on Wikipedia only; Petech (1984) and Slusser (1982) are named as
+
 ## 2026-12-20 10:00 run
 - ep9 h09-shamsuddin: PASS 26/26, posts Tue 2026-12-29. committed and pushed. Weak: The reel runs 75.8 s against a 60 s target (inside the 40-90 s limit). Two pacing numbers sit right on the line: cuts in 0-30 s is exactly 10 (the bar), and the route map's max hold is 1.83 s at 20.8 s (label beats there are below the detector). The five-temple card (about 44.2 s) opens on about 0.2
 - ep10 h10-khas: PASS 25/26, posts Fri 2027-01-01. committed and pushed. Weak: Length is 63 s against a 45 s target (inside the 40-90 s limit): the voice runs long. Item 9: 9.2-16.1 is a 3-card run (question, chapter 01, THE KHAS) with no map or photo. Quiet stretches stay under 1.5 s but are still soft: the Dullu phase 41.4-42.5 and the end of the 22-kingdoms shot 46.6-49.1 (
