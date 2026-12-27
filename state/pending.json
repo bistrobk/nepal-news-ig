@@ -72,10 +72,11 @@
   "photo",
   "question"
  ],
- "video": "20261227-1721.mp4",
+ "video": "20261227-1721-vo.mp4",
  "cover": "20261227-1721.jpg",
  "type": "reel",
  "voice_for": "2026-12-27",
  "voice_stamp": "20261227-1721",
- "voice_text": "Nepalis abroad may get to vote directly, by post or online. For you, if passed, Nepalis living abroad could vote without returning home."
+ "voice_text": "Nepalis abroad may get to vote directly, by post or online. For you, if passed, Nepalis living abroad could vote without returning home.",
+ "voiced": true
 }
