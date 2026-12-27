@@ -2383,5 +2383,22 @@
   "source": "SPARSHA",
   "link": "",
   "n_tags": 4
+ },
+ {
+  "time": "2026-12-27T13:23+05:45",
+  "id": "18177199411513437",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Dolakha helicopter crash: all four victims identified",
+  "headline_ne": "दोलखा हेलिकप्टर दुर्घटनामा परेका चारै जनाको पहिचान खुल्यो",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/27/identities-of-all-four-people-who-died-in-the-dolakha-helicopter-crash-have-been-revealed/",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "fast",
+  "n_tags": 4,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aj5yHWQhO14n3qd2y7Hhb_r\"}}",
+  "youtube": "8Riiij5we70"
  }
 ]
