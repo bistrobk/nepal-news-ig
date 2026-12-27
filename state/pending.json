@@ -1,0 +1,54 @@
+{
+ "type": "carousel",
+ "category": "Week",
+ "headline_en": "Week in Nepal",
+ "caption": "Nepal news this week: rising prices, Rasuwa flood, airport customs reform, Kathmandu-Sharjah flights, pension ruling\n\n1. Prices rising faster since new government took office\n2. Rasuwa–Bhotekoshi flood: more missing declared dead\n3. Airport customs must show visible reform, minister warns\n4. Direct Kathmandu-Sharjah flights begin\n5. Both wives get equal pension share\n\n१. नयाँ सरकारपछि मूल्यवृद्धि तीव्र\n२. रसुवा–भोटेकोसी बाढी: थप बेपत्ता मृत घोषित\n३. विमानस्थल भन्सारमा सुधार गर्न मन्त्रीको चेतावनी\n४. काठमाडौं-सारजाह सिधा उडान सुरु\n५. दुवै पत्नीले बराबर निवृत्तिभरण पाउने\n\nWhich story matters most to you this week?\n\nSave this and send it to someone who missed the week's news.",
+ "hashtags": [
+  "NepalNews",
+  "WeekInNepal",
+  "NepalEconomy",
+  "Nepal"
+ ],
+ "items": [
+  [
+   "Economy",
+   "Prices rising faster since new government took office",
+   "नयाँ सरकारपछि मूल्यवृद्धि तीव्र भएको छ"
+  ],
+  [
+   "Society",
+   "Rasuwa–Bhotekoshi flood: more missing people declared dead",
+   "रसुवा–भोटेकोसी बाढी: थप बेपत्तालाई मृत घोषणा"
+  ],
+  [
+   "Politics",
+   "Airport customs must show visible reform, minister warns",
+   "विमानस्थल भन्सारमा देखिने सुधार गर्न मन्त्रीको चेतावनी"
+  ],
+  [
+   "Diaspora",
+   "Direct Kathmandu-Sharjah flights begin for Gulf workers",
+   "काठमाडौं-सारजाह सिधा उडान सुरु, खाडी कामदारलाई सहज"
+  ],
+  [
+   "Society",
+   "Both wives get equal pension share of civil servant",
+   "दुवै पत्नीले मृत कर्मचारीको निवृत्तिभरण बराबर पाउने"
+  ]
+ ],
+ "story": {
+  "source": "SPARSHA",
+  "link": ""
+ },
+ "theme": "sparsha",
+ "slides": [
+  "20261227-1021-w0.jpg",
+  "20261227-1021-w1.jpg",
+  "20261227-1021-w2.jpg",
+  "20261227-1021-w3.jpg",
+  "20261227-1021-w4.jpg",
+  "20261227-1021-w5.jpg",
+  "20261227-1021-w6.jpg"
+ ],
+ "image": "20261227-1021-w0.jpg"
+}
