@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "index": 13,
+ "category": "Weather",
+ "headline_ne": "काठमाडौँमा बाक्लो तुवाँलो र प्रदूषण, बुधबारदेखि मौसम खुल्ने",
+ "headline_en": "Kathmandu smog and pollution to ease from Wednesday",
+ "points_ne": [
+  "पुसको चिसोसँगै काठमाडौँ उपत्यकामा बाक्लो तुवाँलो र वायु प्रदूषण बढेको छ।",
+  "बिहानैदेखि उपत्यकाको आकाश खरानी रङको तुवाँलोले ढाकिएको छ।",
+  "सवारीसाधनले बत्ती बालेर चल्नुपर्ने अवस्था छ र प्रदूषित हावाले नाक र घाँटीमा असर गरिरहेको छ।"
+ ],
+ "points_en": [
+  "Thick haze and air pollution have grown in Kathmandu valley with the Poush cold.",
+  "The valley sky has been covered in grey haze since early morning.",
+  "Vehicles need headlights on, and the polluted air is irritating the nose and throat."
+ ],
+ "caption": "Kathmandu weather and air pollution: thick haze covers the valley, with clearer skies expected from Wednesday.\n\nThick haze and rising air pollution have covered Kathmandu valley with the Poush cold. Distant mountains and nearby hills look blurred, vehicles need headlights on, and the air is irritating the nose and throat. The weather is expected to clear from Wednesday.\n\nपुसको चिसोसँगै काठमाडौँ उपत्यकामा बाक्लो तुवाँलो र वायु प्रदूषण बढेको छ। टाढाका हिमशृङ्खला र नजिकका डाँडाकाँडा पनि धमिलो देखिएका छन्। बुधबारदेखि मौसम खुल्ने जनाइएको छ।\n\nHow is the air where you live today?\n\nSend this to family in Kathmandu valley who go out in the morning.\n\nSource: Nepal News",
+ "hashtags": [
+  "NepalNews",
+  "Kathmandu",
+  "AirPollution",
+  "NepalWeather"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "How is the air in your area today?",
+ "means_en": "For you: expect hazy mornings and poor air in Kathmandu valley until Wednesday.",
+ "means_ne": "तपाईंका लागि: बुधबारसम्म काठमाडौँ उपत्यकामा बिहान तुवाँलो र प्रदूषित हावाको सामना गर्नुपर्न सक्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/28/pollution-high-in-kathmandu-weather-to-clear-from-wednesday/",
+  "title": "काठमाडौँमा प्रदूषण उच्च, बुधबारदेखि मौसम खुल्ने",
+  "summary": "काठमाडौँ। पुसको चिसोसँगै काठमाडौँ उपत्यकामा बाक्लो तुवाँलो र वायु प्रदूषण बढेको छ। बिहानैदेखि उपत्यकाको आकाश खरानी रङको तुवाँलोले ढाकिएको छ। टाढाका हिमशृङ्खला मात्र होइन, नजिकका डाँडाकाँडा पनि धमिलो देखिएका छन्। सडकमा सवारीसाधनले बत्ती बालेर यात्रा गर्नुपर्ने अवस्था छ भने प्रदूषित हावाले नाक र घाँटीमा समेत असर गरिरहेको छ। जाडोयामसँगै उपत्यकाको वायु गुणस्तर खस्किएको हो। पछिल्लो […]",
+  "age_h": 0.2
+ },
+ "no": 187,
+ "story_image": "20261228-1322-story.jpg",
+ "theme": "mint",
+ "image": "20261228-1322.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261228-1322.mp4",
+ "cover": "20261228-1322.jpg",
+ "type": "reel"
+}
