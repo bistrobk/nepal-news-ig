@@ -2434,5 +2434,24 @@
   "video_s": 8.57,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A49nCEM4Yo9q8EK2pn513cf\"}}",
   "youtube": "MI-VY3LjlUE"
+ },
+ {
+  "time": "2026-12-28T08:24+05:45",
+  "id": "17973894066036562",
+  "type": "reel",
+  "category": "Business",
+  "headline_en": "Govt, farmers and mills meet today on sugarcane price",
+  "headline_ne": "उखुको मूल्यबारे सरकार, किसान र उद्योगीबिच आज वार्ता",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/28/government-farmers-and-industrialists-to-hold-talks-on-sugarcane-prices-today/",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "bansuri-dawn",
+  "n_tags": 4,
+  "video_s": 27.17,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AcGL28pQyhUnmyC_OCspkBb\"}}",
+  "youtube": "JBkE_pYhOzU"
  }
 ]
