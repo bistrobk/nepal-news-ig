@@ -2453,5 +2453,22 @@
   "video_s": 27.17,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AcGL28pQyhUnmyC_OCspkBb\"}}",
   "youtube": "JBkE_pYhOzU"
+ },
+ {
+  "time": "2026-12-28T13:23+05:45",
+  "id": "18394621552237116",
+  "type": "reel",
+  "category": "Weather",
+  "headline_en": "Kathmandu smog and pollution to ease from Wednesday",
+  "headline_ne": "काठमाडौँमा बाक्लो तुवाँलो र प्रदूषण, बुधबारदेखि मौसम खुल्ने",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/28/pollution-high-in-kathmandu-weather-to-clear-from-wednesday/",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "fast",
+  "n_tags": 4,
+  "video_s": 10.6,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ABLuDn_5ujwHbLUQbP5svzy\"}}",
+  "youtube": "shFFV6cirhE"
  }
 ]
