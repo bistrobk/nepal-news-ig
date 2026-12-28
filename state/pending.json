@@ -1,82 +1,33 @@
 {
- "ok": true,
- "index": 34,
- "category": "Politics",
- "headline_ne": "पेट्रोलको मूल्य झट्कासँग जोगिन तीन महिनाको रणनीतिक भण्डार बन्दै",
- "headline_en": "Govt plans three-month fuel reserve to shield you from price shocks",
- "points_ne": [
-  "अर्थमन्त्री डा. स्वर्णिम वाग्लेले सोमबार प्रतिनिधिसभामा महँगी नियन्त्रणको संरचनागत खाका प्रस्तुत गरे।",
-  "अन्तर्राष्ट्रिय बजारमा पेट्रोलियमको मूल्य बढे पनि उपभोक्तालाई असर कम गराउने लक्ष्य छ।",
-  "कम्तीमा तीन महिनाको माग धान्ने रणनीतिक भण्डारण क्षमता बनाउने प्रक्रिया अघि बढेको छ।"
- ],
- "points_en": [
-  "Finance Minister Dr Swarnim Wagle presented a structural plan to control inflation in the House on Monday.",
-  "The aim is to protect consumers from global petroleum price rises.",
-  "The government has begun developing strategic storage that can meet at least three months of demand."
- ],
- "caption": "Nepal fuel reserve plan: government moves to protect consumers from petroleum price rises.\n\nFinance Minister Dr Swarnim Wagle told the House of Representatives on Monday that the government is advancing strategic storage capacity to meet at least three months of demand. The aim is to shield consumers from the effect of rising international petroleum prices.\n\nअर्थमन्त्री डा. स्वर्णिम वाग्लेले सोमबार प्रतिनिधिसभामा महँगी नियन्त्रणको खाका प्रस्तुत गरे। अन्तर्राष्ट्रिय बजारमा पेट्रोलियम महँगिँदा उपभोक्तालाई जोगाउन कम्तीमा तीन महिनाको माग धान्ने भण्डारण क्षमता बनाउने प्रक्रिया अघि बढेको छ।\n\nWill a fuel reserve help ease your cost of living?\n\nSend this to a family member worried about rising prices.\n\nSource: Ratopati",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: sugarcane talks and a smog forecast.\n\n1. Govt, farmers, mills meet on sugarcane price\n2. Kathmandu smog to ease from Wednesday\n\n१. उखुको मूल्यबारे सरकार, किसान, मिल बैठक\n२. काठमाडौंको धुवाँधुलो बुधबारदेखि घट्दै\n\nWhich of these stories matters most to you?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "Inflation",
-  "FuelPrice",
-  "Parliament",
-  "NepalEconomy"
+  "TodayInNepal",
+  "Sugarcane",
+  "KathmanduWeather"
  ],
- "stat": "3 months",
- "stat_label": "planned fuel reserve demand cover",
- "question": "Are rising prices hitting your household budget?",
- "means_en": "For you: a reserve aims to soften the impact of global fuel price rises.",
- "means_ne": "तपाईंका लागि: भण्डारणले विश्व बजारमा इन्धन महँगिँदाको असर कम गर्ने लक्ष्य राखेको छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Business",
+   "Govt, farmers, mills meet on sugarcane price",
+   "उखुको मूल्यबारे सरकार, किसान, मिल बैठक"
+  ],
+  [
+   "Weather",
+   "Kathmandu smog to ease from Wednesday",
+   "काठमाडौंको धुवाँधुलो बुधबारदेखि घट्दै"
+  ]
+ ],
  "story": {
-  "source": "Ratopati",
-  "link": "https://www.ratopati.com/story/614751/finance-minister-presents-structural-framework-for-inflation-control-in-parliament",
-  "title": "संसद्‍मा अर्थमन्त्रीले पेस गरे महँगी नियन्त्रणको संरचनागत खाका",
-  "summary": "काठमाडौँ । अर्थमन्त्री डा. स्वर्णिम वाग्लेले अन्तर्राष्ट्रिय बजारमा हुने पेट्रोलियम पदार्थको मूल्यवृद्धिको असरबाट उपभोक्तालाई जोगाउन कम्तीमा तीन महिनाको माग धान्न सक्ने गरी रणनीतिक भण्डारण क्षमता विकास गर्ने प्रक्रिया सरकारले अघि बढाएको बताएका छन् । प्रतिनिधिसभाको सोमबारको",
-  "age_h": 0.8
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 188,
- "story_image": "20261228-1722-story.jpg",
- "theme": "forest",
- "image": "20261228-1722.jpg",
- "arm_hook": "stat",
- "experiment": "E1",
- "voice_cues": [
-  0.4,
-  4.77
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "dusk-piano",
- "slide_s": [
-  5.02,
-  7.05,
-  6.0,
-  5.54,
-  6.0,
-  4.5
- ],
- "cut_s": [
-  4.67,
-  11.02,
-  16.32,
-  21.16,
-  26.46
- ],
- "slide_kinds": [
-  "hook",
-  "foryou",
-  "photo",
-  "photo",
-  "photo",
-  "question"
- ],
- "video": "20261228-1722.mp4",
- "cover": "20261228-1722.jpg",
- "type": "reel",
- "voice_for": "2026-12-28",
- "voice_stamp": "20261228-1722",
- "voice_text": "Govt plans three-month fuel reserve to shield you from price shocks. For you, a reserve aims to soften the impact of global fuel price rises."
+ "theme": "navy",
+ "image": "20261228-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261228-2121.mp4",
+ "cover": "20261228-2121.jpg"
 }
