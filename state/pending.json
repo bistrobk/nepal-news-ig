@@ -1,82 +1,32 @@
 {
- "ok": true,
- "index": 0,
- "category": "Diaspora",
- "headline_ne": "एनआरएनले अब नेपालको सेयर बजारमा लगानी गर्न पाउने बाटो खुल्दै",
- "headline_en": "Nepalis abroad may soon invest in Nepal's share market",
- "points_ne": [
-  "गैरआवासीय नेपालीले नेपालको सेयर बजारमा लगानी र कारोबार गर्न पाउने कानुनी व्यवस्था भएको छ।",
-  "सेबोनले यो व्यवस्था लागू गर्न नीतिगत तथा नियामकीय तयारी अघि बढाएको छ।",
-  "एनआरएनलाई प्राथमिक र दोस्रो दुवै बजारमा लगानीको बाटो खोल्ने तयारी हो।"
- ],
- "points_en": [
-  "A law now allows non-resident Nepalis to invest and trade in Nepal's share market.",
-  "The Securities Board (SEBON) has begun policy and regulatory preparation to put it into effect.",
-  "The aim is to open both the primary and secondary markets to NRNs."
- ],
- "caption": "Nepal NRN share market investment: SEBON starts preparing the rules.\n\nA legal provision now lets non-resident Nepalis invest and trade in Nepal's share market. The Securities Board of Nepal (SEBON) has begun the policy and regulatory work needed to implement it, aiming to open both primary and secondary markets to NRNs.\n\nगैरआवासीय नेपालीले नेपालको सेयर बजारमा लगानी र कारोबार गर्न पाउने कानुनी व्यवस्था भएको छ। सेबोनले यसलाई लागू गर्न नीतिगत तथा नियामकीय तयारी अघि बढाएको छ।\n\nWould you invest in Nepal's share market from abroad?\n\nSend this to a friend working abroad who wants to invest back home.\n\nSource: Onlinekhabar",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: politics is moving.\n\n1. Local election date may be announced soon\n2. Parties become active ahead of local polls\n3. Cabinet to end special parliament session\n4. Cabinet to call regular parliament session\n\nनेपालमा आज:\n१. स्थानीय चुनावको मिति छिट्टै घोषणा हुन सक्छ\n२. स्थानीय चुनावअघि दलहरू सक्रिय भए\n३. मन्त्रिपरिषद्ले विशेष अधिवेशन अन्त्य गर्ने\n४. मन्त्रिपरिषद्ले नियमित अधिवेशन बोलाउने\n\nWhat do you want to see from the next parliament session?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "NRN",
-  "SEBON",
-  "ShareMarket",
-  "Diaspora"
+  "TodayInNepal",
+  "NepalPolitics"
  ],
- "stat": "",
- "stat_label": "",
- "question": "Would you invest in Nepal from abroad?",
- "means_en": "For you: matters if you live abroad and want to invest in Nepal's shares.",
- "means_ne": "तपाईंका लागि: विदेशमा बस्दै नेपालको सेयरमा लगानी गर्न चाहनुहुन्छ भने यो महत्त्वपूर्ण छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "Politics",
+   "Local election date may be announced soon",
+   "स्थानीय चुनावको मिति छिट्टै घोषणा हुन सक्छ"
+  ],
+  [
+   "Politics",
+   "Parties become active ahead of local polls",
+   "स्थानीय चुनावअघि दलहरू सक्रिय भए"
+  ]
+ ],
  "story": {
-  "source": "Onlinekhabar",
-  "link": "https://www.onlinekhabar.com/2026/12/2086947/sebon-begins-preparations-to-open-the-way-for-nrns-to-invest-in-the-stock-market",
-  "title": "एनआरएनलाई सेयर बजारमा लगानीको बाटो खोल्न सेबोनले थाल्यो तयारी",
-  "summary": "१४ पुस, काठमाडौं । गैरआवासीय नेपाली (एनआरएन) ले नेपालको सेयर बजारमा लगानी तथा कारोबार गर्न पाउने कानुनी व्यवस्था भएसँगै नेपाल धितोपत्र बोर्ड (सेबोन) ले त्यसको कार्यान्वयनका लागि आवश्यक नीतिगत तथा नियामकीय तयारी अघि बढाएको छ । एनआरएनलाई नेपालको प्राथमिक तथा दोस्रो बजारमा लगानीको बाटो खोल्न सेबोनले ‘नेपालको धितोपत्र बजारमा गैरआवासीय नेपालीको लगानीसम्बन्धी नीतिगत तथा नियामकीय […]",
-  "age_h": 0.1
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 191,
- "story_image": "20261229-1722-story.jpg",
- "theme": "bone",
- "image": "20261229-1722.jpg",
- "arm_hook": "headline",
- "experiment": "E1",
- "voice_cues": [
-  0.4,
-  3.99
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "valley-pads",
- "slide_s": [
-  4.24,
-  7.05,
-  6.0,
-  6.0,
-  5.99,
-  4.5
- ],
- "cut_s": [
-  3.89,
-  10.24,
-  15.54,
-  20.84,
-  26.13
- ],
- "slide_kinds": [
-  "hook",
-  "foryou",
-  "text",
-  "photo",
-  "text",
-  "question"
- ],
- "video": "20261229-1722.mp4",
- "cover": "20261229-1722.jpg",
- "type": "reel",
- "voice_for": "2026-12-29",
- "voice_stamp": "20261229-1722",
- "voice_text": "Nepalis abroad may soon invest in Nepal's share market. For you, matters if you live abroad and want to invest in Nepal's shares."
+ "theme": "navy",
+ "image": "20261229-2121.jpg",
+ "reel_style": "fast",
+ "video": "20261229-2121.mp4",
+ "cover": "20261229-2121.jpg"
 }
