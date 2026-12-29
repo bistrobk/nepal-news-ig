@@ -2504,5 +2504,22 @@
   "video_s": 25.84,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Ap6-ZbjaOohE0Dgj0Vwf5CP\"}}",
   "youtube": "qFoubouxd5s"
+ },
+ {
+  "time": "2026-12-29T13:23+05:45",
+  "id": "18125391332589837",
+  "type": "reel",
+  "category": "Politics",
+  "headline_en": "Cabinet to end special session, call regular parliament session",
+  "headline_ne": "संसदको विशेष अधिवेशन अन्त्य गरी नियमित अधिवेशन बोलाउन सिफारिस",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2086714/council-of-ministers-meeting-continues-5",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "fast",
+  "n_tags": 4,
+  "video_s": 10.6,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AJ9Iwy1tc5F7PvDPODmM0_2\"}}",
+  "youtube": "And9Wa5mZc0"
  }
 ]
