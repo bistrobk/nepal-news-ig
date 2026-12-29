@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "index": 11,
+ "category": "Politics",
+ "headline_ne": "स्थानीय चुनावको मिति छिट्टै घोषणा हुने तयारी, दल सक्रिय",
+ "headline_en": "Local election date may be announced soon, parties get active",
+ "points_ne": [
+  "सङ्घीय सरकार स्थानीय तहको निर्वाचन मिति घोषणा गर्ने तयारीमा छ।",
+  "स्थानीय जनप्रतिनिधिको कार्यकाल आगामी वैशाखमा समाप्त हुँदैछ।",
+  "हेटौंडा उपमहानगरमा दलहरू चुनाव लक्षित गतिविधिमा जुटेका छन्।"
+ ],
+ "points_en": [
+  "The federal government is preparing to announce the local election date.",
+  "Local representatives' terms end in the coming Baisakh.",
+  "In Hetauda sub-metropolitan city, parties have begun election-focused activities."
+ ],
+ "caption": "Nepal local election date: the government is getting ready to announce it.\n\nThe federal government is preparing to announce the date for local level elections. Terms of local representatives end in the coming Baisakh. In Hetauda, parties have started election-focused activity.\n\nसङ्घीय सरकार स्थानीय तहको निर्वाचन मिति घोषणा गर्ने तयारीमा छ। जनप्रतिनिधिको कार्यकाल आगामी वैशाखमा सकिँदैछ। हेटौंडामा दलहरू चुनावी गतिविधिमा जुटेका छन्।\n\nWhich local issue matters most to you when you vote?\n\nSend this to a friend who votes in local elections.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "LocalElection",
+  "NepalPolitics",
+  "Hetauda"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Which local issue decides your vote?",
+ "means_en": "For you: matters if you vote in your ward or municipality this year.",
+ "means_ne": "तपाईंका लागि: यस वर्ष आफ्नो वडा वा नगरपालिकामा मतदान गर्ने हो भने महत्त्वपूर्ण।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/614831/parties-gearing-up-for-local-elections-in-hetauda-sub-metropolitan-area",
+  "title": "हेटौंडा उपमहानगरमा स्थानीय तह निर्वाचन लक्षित तयारीमा जुट्दै दलहरू",
+  "summary": "मकवानपुर । सङ्घीय सरकार स्थानीय तहको निर्वाचन मिति घोषणा गर्ने तयारीमा छ । स्थानीय तहका जनप्रतिनिधिको कार्यकाल आगामी वैशाखमा समाप्त हुने भएकाले सरकार निर्वाचनको तयारीमा जुटेको छ । यसै क्रममा स्थानीय तहमा चुनाव लक्षित राजनीतिक गतिविधि",
+  "age_h": 0.4
+ },
+ "no": 189,
+ "story_image": "20261229-0821-story.jpg",
+ "theme": "bone",
+ "image": "20261229-0821.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "sarangi-lament",
+ "slide_s": [
+  4.0,
+  5.54,
+  4.88,
+  5.1,
+  5.54,
+  4.28
+ ],
+ "cut_s": [
+  3.65,
+  8.49,
+  12.67,
+  17.07,
+  21.91
+ ],
+ "slide_kinds": [
+  "hook",
+  "photo",
+  "photo",
+  "map",
+  "foryou",
+  "question"
+ ],
+ "video": "20261229-0821.mp4",
+ "cover": "20261229-0821.jpg",
+ "type": "reel"
+}
