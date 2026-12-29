@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "index": 30,
+ "category": "Politics",
+ "headline_ne": "संसदको विशेष अधिवेशन अन्त्य गरी नियमित अधिवेशन बोलाउन सिफारिस",
+ "headline_en": "Cabinet to end special session, call regular parliament session",
+ "points_ne": [
+  "मन्त्रिपरिषद्को आजको बैठकले संसदको विशेष अधिवेशन अन्त्य गर्ने निर्णय गरेको छ।",
+  "बैठकले नियमित अधिवेशन बोलाउन राष्ट्रपतिसमक्ष सिफारिस गर्ने भएको छ।",
+  "यो जानकारी एक मन्त्रीले बैठक जारी रहेकै बेला दिएका हुन्।"
+ ],
+ "points_en": [
+  "Today's cabinet meeting decided to end the special session of parliament.",
+  "It will recommend to the President that a regular session be called.",
+  "A minister shared this while the meeting was still under way."
+ ],
+ "caption": "Nepal parliament session: cabinet to recommend a regular session.\n\nToday's cabinet meeting will recommend to the President that the special session of parliament be ended and a regular session be called, a minister said while the meeting was still going on.\n\nमन्त्रिपरिषद्को आजको बैठकले संसदको विशेष अधिवेशन अन्त्य गरेर नियमित अधिवेशन बोलाउन राष्ट्रपतिसमक्ष सिफारिस गर्ने एक मन्त्रीले जानकारी दिएका छन्।\n\nWhat do you expect parliament to take up in the regular session?\n\nSend this to a friend who follows Nepali politics.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "NepalParliament",
+  "Cabinet",
+  "NepalPolitics"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "What should parliament take up first?",
+ "means_en": "For you: matters if you follow what parliament will decide in the coming session.",
+ "means_ne": "तपाईंका लागि: आगामी अधिवेशनमा संसदले के निर्णय गर्छ भनेर हेर्नेहरूका लागि महत्त्वपूर्ण।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2026/12/2086714/council-of-ministers-meeting-continues-5",
+  "title": "मन्त्रिपरिषद् बैठक जारी",
+  "summary": "आजको बैठकले संसदको विशेष अधिवेशन अन्त्य गरेर नियमित अधिवेशन बोलाउन राष्ट्रपति समक्ष सिफारिस गर्ने एक मन्त्रीले जानकारी दिए ।",
+  "age_h": 0.6
+ },
+ "no": 190,
+ "story_image": "20261229-1322-story.jpg",
+ "theme": "forest",
+ "image": "20261229-1322.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261229-1322.mp4",
+ "cover": "20261229-1322.jpg",
+ "type": "reel"
+}
