@@ -2536,5 +2536,17 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Af-8ojEk5Q1Y3MBH_4W9LFL\"}}",
   "youtube": "9tbFCOOgENU"
+ },
+ {
+  "time": "2026-12-30T02:32+05:45",
+  "id": "18294442636293277",
+  "type": "explainer",
+  "category": "Explainer",
+  "headline_en": "The Nepali language was born not in Kathmandu, but in a remote valley in Jumla 🏔️🇳🇵",
+  "source": "own analysis",
+  "link": "",
+  "slug": "h10-khas",
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AvvigVcXGpARsuaCdLmSpO_\"}}",
+  "youtube": "9s_yGyeehAo"
  }
 ]
