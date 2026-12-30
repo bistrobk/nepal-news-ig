@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "index": 37,
+ "category": "Society",
+ "headline_ne": "करार कर्मचारीले माघ १ देखि सञ्चय कोष र सामाजिक सुरक्षा पाउने",
+ "headline_en": "Contract govt staff get social security and provident fund from Magh 1",
+ "points_ne": [
+  "सरकारले मन्त्रालय र मातहतका निकायका करार कर्मचारीका लागि एकीकृत मापदण्ड लागू गरेको छ।",
+  "करार कर्मचारीले माघ १ गतेदेखि सामाजिक सुरक्षा र सञ्चय कोषको सुविधा पाउनेछन्।",
+  "महँगी भत्ता २ हजार रुपैयाँ तोकिएको छ।"
+ ],
+ "points_en": [
+  "The government has brought a unified standard for contract staff in ministries and their bodies.",
+  "Contract staff will get social security and provident fund benefits from Magh 1.",
+  "The dearness allowance is set at 2 thousand rupees."
+ ],
+ "caption": "Nepal contract staff benefits: social security and provident fund from Magh 1.\n\nThe government has put in place a unified standard for pay, allowances and social security of contract employees in ministries and their bodies. From Magh 1 they will get social security and provident fund benefits, and the dearness allowance is 2 thousand rupees.\n\nसरकारले मन्त्रालय र मातहतका निकायमा करारमा काम गर्ने कर्मचारीका लागि एकीकृत मापदण्ड लागू गरेको छ। माघ १ गतेदेखि उनीहरूले सामाजिक सुरक्षा र सञ्चय कोषको सुविधा पाउनेछन्, महँगी भत्ता २ हजार रुपैयाँ हुनेछ।\n\nDo you think this is enough for contract workers?\n\nSend this to a friend working on a government contract.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "ContractStaff",
+  "ProvidentFund",
+  "SocialSecurity"
+ ],
+ "stat": "Rs 2,000",
+ "stat_label": "dearness allowance",
+ "question": "Know someone on a government contract?",
+ "means_en": "For you: matters if you work on contract in a government office.",
+ "means_ne": "तपाईंका लागि: सरकारी कार्यालयमा करारमा काम गर्नुहुन्छ भने यो लागू हुन्छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/615141/contract-employees-will-receive-social-security-and-provident-fund-benefits-from-magh-1-dearness-allowance-of-rs-2000",
+  "title": "करार कर्मचारीले माघ १ गतेदेखि सामाजिक सुरक्षा र सञ्चय कोष सुविधा पाउने, महँगी भत्ता २ हजार",
+  "summary": "काठमाडौँ । सरकारले मन्त्रालय तथा मातहतका निकायमा सेवा करारमा कार्यरत कर्मचारीहरूको पारिश्रमिक, भत्ता र सामाजिक सुरक्षा व्यवस्थापन गर्न एकीकृत मापदण्ड कार्यान्वयनमा ल्याएको छ । भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालयमार्फत जारी नेपाल सरकारका",
+  "age_h": 0.8
+ },
+ "no": 194,
+ "story_image": "20261230-1321-story.jpg",
+ "theme": "vermilion",
+ "image": "20261230-1321.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261230-1321.mp4",
+ "cover": "20261230-1321.jpg",
+ "type": "reel"
+}
