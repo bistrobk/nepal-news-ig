@@ -2567,5 +2567,22 @@
   "video_s": 27.86,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AwNXSdzlv4ps8UQkh_Jz9VJ\"}}",
   "youtube": "T2wziWpCtY0"
+ },
+ {
+  "time": "2026-12-30T13:23+05:45",
+  "id": "18144185309501405",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Contract govt staff get social security and provident fund from Magh 1",
+  "headline_ne": "करार कर्मचारीले माघ १ देखि सञ्चय कोष र सामाजिक सुरक्षा पाउने",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/615141/contract-employees-will-receive-social-security-and-provident-fund-benefits-from-magh-1-dearness-allowance-of-rs-2000",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "fast",
+  "n_tags": 4,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AYz-K13bmBme5XRfgffdLbE\"}}",
+  "youtube": "0lLO3oJXVO0"
  }
 ]
