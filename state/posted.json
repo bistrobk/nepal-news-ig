@@ -2548,5 +2548,24 @@
   "slug": "h10-khas",
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AvvigVcXGpARsuaCdLmSpO_\"}}",
   "youtube": "9s_yGyeehAo"
+ },
+ {
+  "time": "2026-12-30T08:23+05:45",
+  "id": "17960657484341034",
+  "type": "reel",
+  "category": "Society",
+  "headline_en": "Dhulikhel–Khawa road reopens today, may close again soon",
+  "headline_ne": "धुलिखेल–खावा सडक आजदेखि खुल्यो, तर फेरि बन्द हुन सक्छ",
+  "source": "Setopati",
+  "link": "https://www.setopati.com/social/405977",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "dusk-piano",
+  "n_tags": 4,
+  "video_s": 27.86,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AwNXSdzlv4ps8UQkh_Jz9VJ\"}}",
+  "youtube": "T2wziWpCtY0"
  }
 ]
