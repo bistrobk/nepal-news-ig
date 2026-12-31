@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "index": 23,
+ "category": "Education",
+ "headline_ne": "विद्यालय भर्ना उच्च, तर पढाइ र गणितको सिप कमजोर",
+ "headline_en": "Nearly all kids are in school, but basic learning stays weak",
+ "points_ne": [
+  "५ देखि १६ वर्षका ९६.३५ प्रतिशत नेपाली बालबालिका विद्यालयमा भर्ना छन्।",
+  "शिक्षा विभागको २०२४/२५ को तथ्याङ्कअनुसार ६४,९१,७४३ बालबालिका भर्ना भएका छन्।",
+  "भर्ना भएकामध्ये ५१.३४ प्रतिशत सामुदायिक विद्यालयमा छन्।"
+ ],
+ "points_en": [
+  "96.35 percent of Nepali children aged 5 to 16 are enrolled in school.",
+  "Department of Education data for 2024/25 shows 6,491,743 children enrolled.",
+  "Of those enrolled, 51.34 percent attend public schools."
+ ],
+ "caption": "Nepal school enrolment is high, but learning is weak. Studies show 96.35 percent of Nepali children aged 5 to 16 are enrolled in school, yet their basic reading and mathematics skills remain weak. Department of Education data for 2024/25 counts 6,491,743 enrolled children.\n\nनेपालमा ५ देखि १६ वर्षका ९६.३५ प्रतिशत बालबालिका विद्यालयमा भर्ना छन्। तर अध्ययनले पढाइ र गणितको आधारभूत सिप कमजोर रहेको देखाएको छ। शिक्षा विभागको २०२४/२५ को तथ्याङ्कमा ६४,९१,७४३ बालबालिका भर्ना भएका छन्।\n\nDo you think schools in your area teach basics well?\n\nShare with a parent or teacher who cares about children's learning.\n\nSource: Onlinekhabar English",
+ "hashtags": [
+  "NepalNews",
+  "NepalEducation",
+  "SchoolEnrolment",
+  "DepartmentOfEducation"
+ ],
+ "stat": "96.35%",
+ "stat_label": "children aged 5-16 enrolled",
+ "question": "Are children in your area learning the basics?",
+ "means_en": "For you: matters if you have children in school or care about education quality.",
+ "means_ne": "तपाईंका लागि: तपाईंका बालबालिका विद्यालयमा छन् वा शिक्षाको गुणस्तरमा चासो छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/study-shows-school-enrolment-is-high.html",
+  "title": "Study shows school enrolment is high in Nepal, but learning remains weak",
+  "summary": "Kathmandu, December 31 While 96.35 percent of Nepali children aged 5 to 16 are enrolled in school, studies show that their basic skills in reading and mathematics remain weak. According to Department of Education data for 2024/25, 6,491,743 children in this age group are enrolled. Of them, 51.34 percent attend public schools and 44.55 percent […] The post Study shows school enrolment is high in Nepal, but learning remains weak appeared first on OnlineKhabar English News .",
+  "age_h": 0.6
+ },
+ "no": 198,
+ "story_image": "20261231-1321-story.jpg",
+ "theme": "bone",
+ "image": "20261231-1321.jpg",
+ "arm_hook": "impact",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20261231-1321.mp4",
+ "cover": "20261231-1321.jpg",
+ "type": "reel"
+}
