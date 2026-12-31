@@ -1,0 +1,82 @@
+{
+ "ok": true,
+ "index": 15,
+ "category": "Diaspora",
+ "headline_ne": "पर्यटक भिसामा विदेश जाने नेपालीलाई फेरि कडा जाँच हुन सक्छ",
+ "headline_en": "Tourist visa travellers from Nepal may face stricter airport checks",
+ "points_ne": [
+  "मानव बेचबिखन अनुसन्धान ब्युरोले यात्रुलाई उडान गर्न दिनुअघि थप कागजात जाँच्न आग्रह गरेको छ।",
+  "पर्यटक भिसामा विदेश जाने नेपालीले फेरि कडा जाँचको सामना गर्नुपर्ने हुन सक्छ।",
+  "अध्यागमन विभागले पूर्वमहानिर्देशक रामचन्द्र तिवारीको पालामा पर्यटक भिसाको प्रक्रिया सहज बनाएको थियो।"
+ ],
+ "points_en": [
+  "The Human Trafficking Investigation Bureau asked authorities to check extra documents before passengers depart.",
+  "Nepalis travelling abroad on tourist visas could face tighter scrutiny again.",
+  "The Department of Immigration had simplified tourist visa procedures under former Director General Ram Chandra Tiwari."
+ ],
+ "caption": "Nepal tourist visa rules may tighten again for people flying out. Nepali citizens travelling abroad on tourist visas could face stricter checks. The Human Trafficking Investigation Bureau has asked authorities to check additional documents before passengers depart, after the Department of Immigration had earlier simplified the procedures.\n\nनेपालबाट पर्यटक भिसामा विदेश जानेहरूले फेरि कडा जाँचको सामना गर्नुपर्ने हुन सक्छ। मानव बेचबिखन अनुसन्धान ब्युरोले यात्रुलाई उडान गर्न दिनुअघि थप कागजात जाँच्न आग्रह गरेको छ। यसअघि अध्यागमन विभागले प्रक्रिया सहज बनाएको थियो।\n\nHave you or someone you know been stopped at the airport on a tourist visa?\n\nSend this to a friend planning to travel abroad on a tourist visa.\n\nSource: Onlinekhabar English",
+ "hashtags": [
+  "NepalNews",
+  "TouristVisa",
+  "Immigration",
+  "TIA",
+  "ForeignTravel"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Faced airport checks on a tourist visa?",
+ "means_en": "For you: matters if you plan to fly abroad on a tourist visa.",
+ "means_ne": "तपाईंका लागि: पर्यटक भिसामा विदेश उड्ने योजना छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar English",
+  "link": "https://english.onlinekhabar.com/tourist-visa-rules-tighten.html",
+  "title": "Tourist visa rules may tighten again as police bureau seeks additional travel documents",
+  "summary": "Kathmandu, December 31 Nepali citizens travelling abroad on tourist visas could face tighter scrutiny again after the Human Trafficking Investigation Bureau asked authorities to check additional documents before allowing passengers to depart. The request comes after the Department of Immigration had simplified tourist visa procedures under former Director General Ram Chandra Tiwari, allowing travellers to […] The post Tourist visa rules may tighten again as police bureau seeks additional travel documents appeared first on OnlineKhabar English News .",
+  "age_h": 0.5
+ },
+ "no": 199,
+ "story_image": "20261231-1722-story.jpg",
+ "theme": "forest",
+ "image": "20261231-1722.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4,
+  4.38
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "valley-pads",
+ "slide_s": [
+  4.63,
+  6.64,
+  6.0,
+  5.54,
+  6.0,
+  4.5
+ ],
+ "cut_s": [
+  4.28,
+  10.22,
+  15.52,
+  20.36,
+  25.66
+ ],
+ "slide_kinds": [
+  "hook",
+  "foryou",
+  "text",
+  "photo",
+  "text",
+  "question"
+ ],
+ "video": "20261231-1722.mp4",
+ "cover": "20261231-1722.jpg",
+ "type": "reel",
+ "voice_for": "2026-12-31",
+ "voice_stamp": "20261231-1722",
+ "voice_text": "Tourist visa travellers from Nepal may face stricter airport checks. For you, matters if you plan to fly abroad on a tourist visa."
+}
