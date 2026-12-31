@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "index": 38,
+ "category": "Education",
+ "headline_ne": "एसइई परीक्षा फागुन २७ देखि सुरु हुने, समय तालिका सार्वजनिक",
+ "headline_en": "SEE exam dates announced: students can plan revision now",
+ "points_ne": [
+  "राष्ट्रिय परीक्षा बोर्डले २०८३ सालको एसइईको समय तालिका सार्वजनिक गरेको छ।",
+  "परीक्षा फागुन २७ गतेदेखि चैत्र ६ गतेसम्म सञ्चालन हुनेछ।",
+  "परीक्षा हरेक दिन बिहान ८ बजेदेखि ११ बजेसम्म चल्नेछ।"
+ ],
+ "points_en": [
+  "The National Examination Board has released the 2083 SEE exam timetable.",
+  "The exams will run from Falgun 27 to Chaitra 6.",
+  "Each exam will be held daily from 8 am to 11 am."
+ ],
+ "caption": "Nepal SEE 2083 exam routine out. The National Examination Board has announced that the Secondary Education Examination will run from Falgun 27 to Chaitra 6, with exams held from 8 am to 11 am.\n\nराष्ट्रिय परीक्षा बोर्डले एसइई २०८३ को समय तालिका सार्वजनिक गरेको छ। परीक्षा फागुन २७ देखि चैत्र ६ गतेसम्म बिहान ८ देखि ११ बजेसम्म हुनेछ।\n\nAre you or someone you know sitting SEE this year?\n\nShare with someone preparing for SEE.\n\nSource: Nepal News",
+ "hashtags": [
+  "NepalNews",
+  "SEE2083",
+  "NepalEducation",
+  "ExamBoard"
+ ],
+ "stat": "फागुन २७",
+ "stat_label": "SEE exams begin",
+ "question": "Who do you know sitting SEE this year?",
+ "means_en": "For you: SEE students and parents can now plan study time around the dates.",
+ "means_ne": "तपाईंका लागि: एसइई दिने विद्यार्थी र अभिभावकले मितिअनुसार पढाइको योजना बनाउन सक्छन्।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/31/see-timetable-made-public/",
+  "title": "एसइईको समय तालिका सार्वजनिक",
+  "summary": "काठमाडौँ । राष्ट्रिय परीक्षा बोर्डले २०८३ सालको माध्यमिक शिक्षा परीक्षा(एसइई)को समय तालिका सार्वजनिक गरेको छ । बोर्डले बिहीबार एसइई परीक्षा आगामी फागुन २७ गतेदेखि चैत्र ६ गतेसम्म सञ्चालन गर्ने निर्णय गरेको हो । परीक्षा बिहान ८ बजेदेखि ११ बजेसम्म सञ्चालन हुने छ । यस्तो छ समय तालिका :",
+  "age_h": 1.6
+ },
+ "no": 197,
+ "story_image": "20261231-0823-story.jpg",
+ "theme": "forest",
+ "image": "20261231-0823.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "santoor-rain",
+ "slide_s": [
+  4.0,
+  5.54,
+  5.32,
+  5.77,
+  5.77,
+  4.72
+ ],
+ "cut_s": [
+  3.65,
+  8.49,
+  13.11,
+  18.18,
+  23.25
+ ],
+ "slide_kinds": [
+  "hook",
+  "text",
+  "photo",
+  "text",
+  "foryou",
+  "question"
+ ],
+ "video": "20261231-0823.mp4",
+ "cover": "20261231-0823.jpg",
+ "type": "reel"
+}
