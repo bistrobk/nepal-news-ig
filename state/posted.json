@@ -2618,5 +2618,24 @@
   "video_s": 10.6,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AnXGls2Yi4AA4BQLy5HcW4-\"}}",
   "youtube": "KDCRotZqJOw"
+ },
+ {
+  "time": "2026-12-31T08:25+05:45",
+  "id": "18065776778547278",
+  "type": "reel",
+  "category": "Education",
+  "headline_en": "SEE exam dates announced: students can plan revision now",
+  "headline_ne": "एसइई परीक्षा फागुन २७ देखि सुरु हुने, समय तालिका सार्वजनिक",
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2026/12/31/see-timetable-made-public/",
+  "experiment": "E1",
+  "arm_hook": "stat",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "santoor-rain",
+  "n_tags": 4,
+  "video_s": 27.63,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AyBpOG9HMHv4xU75GhIzaVq\"}}",
+  "youtube": "PHoXFyQh3lE"
  }
 ]
