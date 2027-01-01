@@ -1,0 +1,78 @@
+{
+ "ok": true,
+ "index": 17,
+ "category": "Diaspora",
+ "headline_ne": "सत्ता फेरियो, तर विदेश जाने नेपालीको लर्को रोकिएन",
+ "headline_en": "Government changed, but Nepalis leaving for work abroad did not slow",
+ "points_ne": [
+  "सन् २०२६ मा ८ लाख १९ हजार ८ सय ७३ नेपाली श्रम स्वीकृति लिएर रोजगारीका लागि विदेश गए।",
+  "यो तथ्यांक वैदेशिक रोजगार विभागको पुस २०८२ देखि मंसिर २०८३ सम्मको हो।",
+  "रोजगारीको खोजीमा विदेशिने नेपालीको संख्या सत्ता परिवर्तनपछि पनि घटेको छैन।"
+ ],
+ "points_en": [
+  "819,873 Nepalis left for work abroad with labour approval in 2026.",
+  "The figures are from the Department of Foreign Employment, covering Poush 2082 to Mangsir 2083.",
+  "The number of Nepalis going abroad for jobs has not dropped despite the change of government."
+ ],
+ "caption": "Nepal foreign employment 2026: 819,873 Nepalis took labour approval and went abroad for work in one year, according to the Department of Foreign Employment. The figures cover Poush 2082 to Mangsir 2083, and the flow has not slowed after the change of government.\n\nनेपाल वैदेशिक रोजगार: सन् २०२६ मा ८ लाख १९ हजार ८ सय ७३ नेपालीले श्रम स्वीकृति लिएर रोजगारीका लागि विदेश गए। वैदेशिक रोजगार विभागका अनुसार सत्ता फेरिएपछि पनि विदेशिनेको लर्को रोकिएको छैन।\n\nDo you have family members working abroad?\n\nSend this to a friend or family member working abroad.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "ForeignEmployment",
+  "Remittance",
+  "NepaliWorkers",
+  "Diaspora"
+ ],
+ "stat": "819,873",
+ "stat_label": "Nepalis took labour approval in 2026",
+ "question": "Who in your family works abroad?",
+ "means_en": "For you: matters if you or your family work or plan to work abroad.",
+ "means_ne": "तपाईंका लागि: तपाईं वा परिवारका सदस्य विदेशमा काम गर्नुहुन्छ वा जाने योजना छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/615544/the-government-changed-but-the-flow-of-people-leaving-the-country-did-not-stop",
+  "title": "सत्ता फेरियो, देश छाड्नेको लर्को रोकिएन",
+  "summary": "काठमाडौँ । सन् २०२६ को एक वर्षको अवधिमा रोजगारीको खोजीमा ८ लाख १९ हजार ८ सय ७३ जना नेपाली श्रम स्वीकृति लिएर बिदेसिएका छन् । वैदेशिक रोजगार विभागको गत पुस २०८२ देखि मंसिर २०८३ सम्ममा ८",
+  "age_h": 0.8
+ },
+ "no": 200,
+ "story_image": "20270101-0821-story.jpg",
+ "theme": "bone",
+ "image": "20270101-0821.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "bansuri-dawn",
+ "slide_s": [
+  4.0,
+  6.0,
+  5.54,
+  6.0,
+  6.0,
+  5.77,
+  4.28
+ ],
+ "cut_s": [
+  3.65,
+  8.95,
+  13.79,
+  19.09,
+  24.39,
+  29.46
+ ],
+ "slide_kinds": [
+  "hook",
+  "number",
+  "photo",
+  "photo",
+  "photo",
+  "foryou",
+  "question"
+ ],
+ "video": "20270101-0821.mp4",
+ "cover": "20270101-0821.jpg",
+ "type": "reel"
+}
