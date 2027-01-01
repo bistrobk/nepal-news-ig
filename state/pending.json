@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "index": 3,
+ "category": "Diaspora",
+ "headline_ne": "मलेसिया श्रमिक ठगी: पूर्वमन्त्री र पूर्वमुख्यसचिव कारागार चलान",
+ "headline_en": "Malaysia worker fraud: ex-minister and ex-chief secretary sent to jail",
+ "points_ne": [
+  "काठमाडौं जिल्ला अदालतले पाँच जनालाई पुर्पक्षका लागि कारागार चलान गर्न आदेश दियो।",
+  "कारागार चलान हुनेमा पूर्वमन्त्री रामेश्वर राय यादव र पूर्वमुख्यसचिव एकनारायण अर्याल छन्।",
+  "मलेसिया जाने श्रमिकको स्वास्थ्य परीक्षणका नाममा ठगी गरेको आरोप हो।",
+  ""
+ ],
+ "points_en": [
+  "5 people were ordered to jail pending trial by the Kathmandu District Court.",
+  "They include former minister Rameshwor Rai Yadav and former chief secretary Eknarayan Aryal.",
+  "The charge is fraud in the name of health checks for workers going to Malaysia.",
+  "Judge Ramchandra Sharma issued the order on Friday after a two-week detention hearing."
+ ],
+ "caption": "Malaysia worker fraud case: ex-minister and ex-chief secretary sent to jail. The Kathmandu District Court ordered five people, including former minister Rameshwor Rai Yadav and former chief secretary Eknarayan Aryal, to jail pending trial. They are accused of fraud in the name of health checks for Nepali workers going to Malaysia. The order came on Friday after a two-week hearing.\n\nमलेसिया ठगी प्रकरणमा काठमाडौं जिल्ला अदालतले पूर्वमन्त्री रामेश्वर राय यादव र पूर्वमुख्यसचिव एकनारायण अर्यालसहित पाँच जनालाई पुर्पक्षका लागि कारागार चलान गर्न आदेश दिएको छ। मलेसिया जाने श्रमिकको स्वास्थ्य परीक्षणका नाममा ठगी गरेको आरोप हो।\n\nShould workers going abroad be protected better from such fraud?\n\nSend this to a friend preparing to work in Malaysia.\n\nSource: Nepal News",
+ "hashtags": [
+  "NepalNews",
+  "Malaysia",
+  "ForeignEmployment",
+  "NepaliWorkers",
+  "Diaspora"
+ ],
+ "stat": "5",
+ "stat_label": "people sent to jail",
+ "question": "Know someone going to work in Malaysia?",
+ "means_en": "For you: matters if you or family plan to work in Malaysia.",
+ "means_ne": "तपाईंका लागि: तपाईं वा परिवारका सदस्य मलेसिया काम गर्न जाँदै हुनुहुन्छ भने महत्त्वपूर्ण।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Nepal News",
+  "link": "https://nepalnews.com/2027/01/01/%e0%a4%ae%e0%a4%b2%e0%a5%87%e0%a4%b8%e0%a4%bf%e0%a4%af%e0%a4%be-%e0%a4%a0%e0%a4%97%e0%a5%80-%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%95%e0%a4%b0%e0%a4%a3%e0%a4%ae%e0%a4%be-%e0%a4%aa%e0%a5%82%e0%a4%b0/",
+  "title": "मलेसिया ठगी प्रकरणमा पूर्वमन्त्री र पूर्वमुख्यसचिवसहित पाँच जना जेल चलान",
+  "summary": "काठमाडौं। मलेसिया जाने श्रमिकमाथि स्वास्थ्य परीक्षणका नाममा ठगी गरेको आरोपमा जिल्ला अदालत, काठमाडौंले पूर्वमन्त्री रामेश्वर राय यादव र पूर्वमुख्यसचिव एकनारायण अर्यालसहित पाँच जनालाई पुर्पक्षका लागि कारागार चलान गर्न आदेश दिएको छ। न्यायाधीश रामचन्द्र शर्माको इजलासले दुई साता लामो थुनछेक बहसपछि शुक्रबार सो आदेश जारी गरेको हो। कारागार चलान हुने अन्यमा कैलाश खड्का, रवीन्द्र केसी र […]",
+  "age_h": 0.0
+ },
+ "no": 202,
+ "story_image": "20270101-1721-story.jpg",
+ "theme": "bone",
+ "image": "20270101-1721.jpg",
+ "arm_hook": "stat",
+ "experiment": "E1",
+ "voice_cues": [
+  0.4,
+  4.38
+ ],
+ "reel_style": "slideshow",
+ "reel_look": "v3",
+ "music_bed": "tabla-pulse",
+ "slide_s": [
+  4.63,
+  6.23,
+  5.99,
+  5.99,
+  6.0,
+  4.5
+ ],
+ "cut_s": [
+  4.28,
+  9.81,
+  15.1,
+  20.39,
+  25.69
+ ],
+ "slide_kinds": [
+  "hook",
+  "foryou",
+  "map",
+  "photo",
+  "map",
+  "question"
+ ],
+ "video": "20270101-1721.mp4",
+ "cover": "20270101-1721.jpg",
+ "type": "reel",
+ "voice_for": "2027-01-01",
+ "voice_stamp": "20270101-1721",
+ "voice_text": "Malaysia worker fraud: ex-minister and ex-chief secretary sent to jail. For you, matters if you or family plan to work in Malaysia."
+}
