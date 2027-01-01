@@ -2669,5 +2669,24 @@
   "video_s": 8.3,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Ah-K03o9tOBVuESFemlXSxG\"}}",
   "youtube": "ayOeGLoZF3k"
+ },
+ {
+  "time": "2027-01-01T08:24+05:45",
+  "id": "17982933458934311",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Government changed, but Nepalis leaving for work abroad did not slow",
+  "headline_ne": "सत्ता फेरियो, तर विदेश जाने नेपालीको लर्को रोकिएन",
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/615544/the-government-changed-but-the-flow-of-people-leaving-the-country-did-not-stop",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "slideshow",
+  "reel_look": "v3",
+  "music_bed": "bansuri-dawn",
+  "n_tags": 5,
+  "video_s": 33.39,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AqCJ0a31g8ZcGLax2GeLd-Z\"}}",
+  "youtube": "lKlu7KMLGlk"
  }
 ]
