@@ -2688,5 +2688,22 @@
   "video_s": 33.39,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AqCJ0a31g8ZcGLax2GeLd-Z\"}}",
   "youtube": "lKlu7KMLGlk"
+ },
+ {
+  "time": "2027-01-01T13:23+05:45",
+  "id": "17927109378530598",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Nepalis abroad may soon invest in Nepal's share market from overseas",
+  "headline_ne": "विदेशबाटै नेपाली सेयर बजारमा लगानी गर्न सकिने बाटो खुल्दै",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2027/01/2088763/outline-for-opening-up-investment-in-the-stock-market-to-nrns-allowing-them-to-buy-and-sell-shares-from-abroad",
+  "experiment": "E1",
+  "arm_hook": "impact",
+  "reel_style": "fast",
+  "n_tags": 5,
+  "video_s": 10.6,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A9vwOSQ-eZkT0HHdoYKgPXs\"}}",
+  "youtube": "5Qzb-PS0b0s"
  }
 ]
