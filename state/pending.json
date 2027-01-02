@@ -1,0 +1,57 @@
+{
+ "ok": true,
+ "index": 14,
+ "category": "World",
+ "headline_ne": "इरानको आक्रमणबीच साउदीले पाँच मिसाइल आकासमै नष्ट गर्‍यो",
+ "headline_en": "Saudi Arabia shoots down Iranian missiles as Gulf tension rises",
+ "points_ne": [
+  "साउदी अरेबियाले इरानबाट प्रहार भएका पाँचवटा ब्यालिस्टिक मिसाइल नष्ट गरेको छ।",
+  "ती मिसाइल राजधानी रियादको दक्षिणमा पर्ने अल-खर्ज प्रान्तमा लक्षित थिए।",
+  "साउदी रक्षा मन्त्रालयका अनुसार मिसाइल आकासमै सुरक्षित रूपमा खसालिए।"
+ ],
+ "points_en": [
+  "5 ballistic missiles fired from Iran were destroyed by Saudi Arabia.",
+  "The missiles targeted Al-Kharj province, south of the capital Riyadh.",
+  "Saudi Defence Ministry says they were safely brought down in the air."
+ ],
+ "caption": "Saudi Arabia Iran missiles: Saudi Arabia says it destroyed five ballistic missiles fired from Iran.\n\nSaudi Arabia says it intercepted five ballistic missiles fired from Iran in mid-air. The missiles were aimed at Al-Kharj province, south of Riyadh, according to the Saudi Defence Ministry.\n\nसाउदी अरेबियाले इरानबाट प्रहार गरिएका पाँचवटा ब्यालिस्टिक मिसाइल आकासमै नष्ट गरेको जनाएको छ। ती मिसाइल रियादको दक्षिणमा पर्ने अल-खर्ज प्रान्तमा लक्षित थिए।\n\nDo you have family in Saudi Arabia?\n\nSend this to a friend or relative working in Saudi Arabia.\n\nSource: Ratopati",
+ "hashtags": [
+  "NepalNews",
+  "SaudiArabia",
+  "Iran",
+  "Gulf",
+  "NepaliWorkers"
+ ],
+ "stat": "5",
+ "stat_label": "missiles destroyed over Saudi",
+ "question": "Have family in Saudi Arabia?",
+ "means_en": "For you: matters if you or family work in Saudi Arabia or the Gulf.",
+ "means_ne": "तपाईंका लागि: तपाईं वा परिवार साउदी वा खाडीमा काम गर्नुहुन्छ भने यो महत्त्वपूर्ण छ।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Ratopati",
+  "link": "https://www.ratopati.com/story/615762/saudi-arabia-intercepts-five-ballistic-missiles-fired-by-iran",
+  "title": "इरानले प्रहार गरेका पाँचवटा ब्यालिस्टिक मिसाइल साउदी अरेबियाद्वारा नष्ट",
+  "summary": "काठमाडौँ । साउदी अरेबियाले इरानबाट प्रहार गरिएका पाँचवटा ब्यालिस्टिक मिसाइल आकासमै रोकेर नष्ट गरेको जनाएको छ । साउदी रक्षा मन्त्रालयका अनुसार राजधानी रियादको दक्षिणमा पर्ने अल–खर्ज प्रान्तलाई निसाना बनाएर प्रहार गरिएका ती मिसाइलहरू सुरक्षित रूपमा खसालिएका",
+  "age_h": 0.6
+ },
+ "no": 204,
+ "story_image": "20270102-0821-story.jpg",
+ "theme": "forest",
+ "image": "20270102-0821.jpg",
+ "reel_style": "slideshow",
+ "slide_s": [
+  5.32,
+  5.54,
+  5.54,
+  5.32,
+  5.77,
+  5.77,
+  4.06
+ ],
+ "video": "20270102-0821.mp4",
+ "cover": "20270102-0821.jpg",
+ "type": "reel"
+}
