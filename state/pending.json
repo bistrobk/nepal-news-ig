@@ -1,78 +1,38 @@
 {
- "ok": true,
- "index": 10,
- "category": "Diaspora",
- "headline_ne": "खाडीमा लाखौं नेपालीको सुरक्षा जोखिममा, सरकारले कदम चाल्न माग",
- "headline_en": "Nepalis in the Gulf at risk as tension rises, leader urges action",
- "points_ne": [
-  "नेपाली कांग्रेस संसदीय दलका नेता भीष्मराज आङ्देम्बेले खाडीमा बढ्दो सैन्य तनावबारे चिन्ता व्यक्त गरे।",
-  "उनका अनुसार त्यहाँ कार्यरत लाखौं नेपालीको जीवन र सुरक्षा जोखिममा परेको छ।",
-  "अबुधाबीको स्विहान क्षेत्रमा हवाई प्रतिरक्षा प्रणालीको अवशेष खस्दा एक नेपाली घाइते भएका छन्।"
- ],
- "points_en": [
-  "Nepali Congress parliamentary party leader Bhishmaraj Angdembe voiced concern over rising military tension in the Gulf.",
-  "He said the lives and safety of lakhs of Nepalis working there are at risk.",
-  "One Nepali was injured when debris of an air defence system fell in Abu Dhabi's Swihan area."
- ],
- "caption": "Nepalis in the Gulf safety: Nepali Congress leader Bhishmaraj Angdembe has urged the government to act immediately as military tension rises in West Asia and the Gulf. He said lakhs of Nepali workers there face risk to their lives and safety. One Nepali was injured in Abu Dhabi's Swihan area when debris of an air defence system fell.\n\nनेपाली कांग्रेस संसदीय दलका नेता भीष्मराज आङ्देम्बेले पश्चिम एसिया र खाडीमा बढ्दो सैन्य तनावका कारण सरकारले तत्काल कदम चाल्नुपर्ने बताएका छन्। उनका अनुसार त्यहाँ कार्यरत लाखौं नेपालीको जीवन र सुरक्षा जोखिममा छ। अबुधाबीको स्विहान क्षेत्रमा हवाई प्रतिरक्षा प्रणालीको अवशेष खस्दा एक नेपाली घाइते भएका छन्।\n\nDo you have family in the Gulf right now?\n\nSend this to a friend or relative working in the Gulf.\n\nSource: Nepal News",
+ "type": "digest",
+ "category": "Digest",
+ "headline_en": "Today in Nepal",
+ "caption": "Today in Nepal: Gulf tension and what it means for Nepalis abroad.\n\n1. Saudi Arabia shoots down Iranian missiles\n2. Gulf tension rises across the region\n3. Nepali embassies told to watch Nepalis' safety\n\n१. साउदी अरबले इरानी मिसाइल खसाल्यो\n२. खाडी क्षेत्रमा तनाव बढ्दै\n३. नेपाली दूतावासलाई नेपालीको सुरक्षामा नजर राख्न निर्देशन\n\nDo you have family or friends working in the Gulf? How are they doing?\n\nSend this to someone who missed today's news.",
  "hashtags": [
   "NepalNews",
-  "Gulf",
-  "NepaliWorkers",
-  "WestAsia",
-  "Diaspora"
+  "TodayInNepal",
+  "GulfTension",
+  "NepaliDiaspora"
  ],
- "stat": "",
- "stat_label": "",
- "question": "Do you have family in the Gulf?",
- "means_en": "For you: matters if you or your family work in the Gulf.",
- "means_ne": "तपाईंका लागि: तपाईं वा परिवारका सदस्य खाडीमा काम गर्नुहुन्छ भने यो महत्त्वपूर्ण छ।",
- "quote_ne": "",
- "quote_en": "",
- "quote_by": "",
+ "items": [
+  [
+   "World",
+   "Saudi Arabia shoots down Iranian missiles",
+   "साउदी अरबले इरानी मिसाइल खसाल्यो"
+  ],
+  [
+   "Diaspora",
+   "Gulf tension rises across the region",
+   "खाडी क्षेत्रमा तनाव बढ्दै"
+  ],
+  [
+   "Explainer",
+   "Nepali embassies told to watch Nepalis' safety",
+   "नेपाली दूतावासलाई नेपालीको सुरक्षामा नजर राख्न निर्देशन"
+  ]
+ ],
  "story": {
-  "source": "Nepal News",
-  "link": "https://nepalnews.com/2027/01/02/%e0%a4%96%e0%a4%be%e0%a4%a1%e0%a5%80-%e0%a4%95%e0%a5%8d%e0%a4%b7%e0%a5%87%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a4%ae%e0%a4%be-%e0%a4%b0%e0%a4%b9%e0%a5%87%e0%a4%95%e0%a4%be-%e0%a4%a8%e0%a5%87%e0%a4%aa/",
-  "title": "खाडी क्षेत्रमा रहेका नेपालीको सुरक्षाका लागि सरकारले तत्काल कदम चाल्नुपर्छ : आङ्देम्बे",
-  "summary": "काठमाडौं: नेपाली कांग्रेस संसदीय दलका नेता भीष्मराज आङ्देम्बेले पश्चिम एसिया तथा खाडी क्षेत्रमा बढ्दो सैन्य तनावका कारण त्यहाँ कार्यरत लाखौं नेपालीको जीवन र सुरक्षा जोखिममा परेको बताएका छन्। शनिबार सामाजिक सञ्जालमार्फत उनले खाडी क्षेत्रको पछिल्लो सुरक्षा अवस्थाप्रति गम्भीर चासो व्यक्त गरेका हुन्। अबुधाबीको स्विहान क्षेत्रमा हवाई प्रतिरक्षा प्रणालीको अवशेष खस्दा एक नेपाली नागरिक घाइते भएको […]",
-  "age_h": 0.2
+  "source": "SPARSHA",
+  "link": ""
  },
- "no": 206,
- "story_image": "20270102-1721-story.jpg",
- "theme": "forest",
- "image": "20270102-1721.jpg",
- "arm_hook": "impact",
- "experiment": "E1",
- "voice_cues": [
-  0.4
- ],
- "reel_style": "slideshow",
- "reel_look": "v3",
- "music_bed": "valley-pads",
- "slide_s": [
-  5.41,
-  6.0,
-  6.0,
-  6.0,
-  4.5
- ],
- "cut_s": [
-  5.06,
-  10.36,
-  15.66,
-  20.96
- ],
- "slide_kinds": [
-  "hook",
-  "text",
-  "photo",
-  "number",
-  "question"
- ],
- "video": "20270102-1721.mp4",
- "cover": "20270102-1721.jpg",
- "type": "reel",
- "voice_for": "2027-01-02",
- "voice_stamp": "20270102-1721",
- "voice_text": "Nepalis in the Gulf at risk as tension rises, leader urges action. For you, matters if you or your family work in the Gulf."
+ "theme": "navy",
+ "image": "20270102-2122.jpg",
+ "reel_style": "fast",
+ "video": "20270102-2122.mp4",
+ "cover": "20270102-2122.jpg"
 }
