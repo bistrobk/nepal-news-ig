@@ -2747,5 +2747,22 @@
   "video_s": 33.13,
   "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A2OzmTmJiFjr3XfyrePB_km\"}}",
   "youtube": "L_gTdSY9gKY"
+ },
+ {
+  "time": "2027-01-02T13:23+05:45",
+  "id": "18101051288148116",
+  "type": "reel",
+  "category": "Diaspora",
+  "headline_en": "Gulf tension: Nepali embassies told to watch Nepalis' safety closely",
+  "headline_ne": "खाडीमा नेपालीको सुरक्षा: दूतावासलाई नजिकबाट निगरानीको निर्देशन",
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2027/01/2089323/foreign-ministry-instructs-embassies-to-closely-monitor-the-situation-of-nepalis",
+  "experiment": "E1",
+  "arm_hook": "headline",
+  "reel_style": "fast",
+  "n_tags": 5,
+  "video_s": 12.67,
+  "facebook": "error: FB start 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AU_IxqqveMKhmzyb7xJJBmd\"}}",
+  "youtube": "4cOTn9fsUeo"
  }
 ]
