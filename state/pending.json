@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "index": 2,
+ "category": "Diaspora",
+ "headline_ne": "खाडीमा नेपालीको सुरक्षा: दूतावासलाई नजिकबाट निगरानीको निर्देशन",
+ "headline_en": "Gulf tension: Nepali embassies told to watch Nepalis' safety closely",
+ "points_ne": [
+  "परराष्ट्र मन्त्रालयले खाडीका नेपाली दूतावासलाई नेपालीको अवस्था नजिकबाट निगरानी गर्न निर्देशन दिएको छ।",
+  "खाडी क्षेत्रका केही स्थानमा छिटफुट घटना भएको जानकारी मन्त्रालयमा आएको छ।",
+  "नियोगहरूले अवस्था मूल्यांकन गर्दै नेपाली नागरिकलाई आवश्यक सतर्कता अपनाउन आग्रह गरिरहेका छन्।"
+ ],
+ "points_en": [
+  "The Foreign Ministry has told Nepali missions in the Gulf to closely monitor the situation of Nepalis.",
+  "The ministry has learned of scattered incidents in some parts of the Gulf region.",
+  "Missions are assessing the situation and urging Nepali citizens to take necessary precautions."
+ ],
+ "caption": "Nepalis in the Gulf safety: Nepal's Foreign Ministry has told its embassies to closely monitor Nepalis as tension rises.\n\nThe ministry has received reports of scattered incidents in parts of the Gulf. Nepali missions are assessing the situation and asking citizens to stay cautious.\n\nपरराष्ट्र मन्त्रालयले खाडीका नेपाली नियोगलाई नेपालीको अवस्था नजिकबाट निगरानी गर्न निर्देशन दिएको छ। खाडीका केही स्थानमा छिटफुट घटना भएको जानकारी आएपछि नेपालीलाई सतर्क रहन आग्रह गरिएको छ।\n\nDo you have family in the Gulf right now?\n\nSend this to a friend or family member working in the Gulf.\n\nSource: Onlinekhabar",
+ "hashtags": [
+  "NepalNews",
+  "Gulf",
+  "NepaliWorkers",
+  "ForeignMinistry",
+  "Diaspora"
+ ],
+ "stat": "",
+ "stat_label": "",
+ "question": "Do you have family in the Gulf?",
+ "means_en": "For you: matters if you or family work in the Gulf; stay cautious and follow embassy advice.",
+ "means_ne": "तपाईंका लागि: तपाईं वा परिवारका सदस्य खाडीमा काम गर्दै हुनुहुन्छ भने सतर्क रहनुहोस्, दूतावासको सल्लाह पछ्याउनुहोस्।",
+ "quote_ne": "",
+ "quote_en": "",
+ "quote_by": "",
+ "story": {
+  "source": "Onlinekhabar",
+  "link": "https://www.onlinekhabar.com/2027/01/2089323/foreign-ministry-instructs-embassies-to-closely-monitor-the-situation-of-nepalis",
+  "title": "नेपालीको अवस्था नजिकबाट निगरानी गर्न दूतावासहरूलाई परराष्ट्रको निर्देशन",
+  "summary": "खाडी क्षेत्रका केही स्थानमा छिटफुट घटना भइसकेको जानकारी मन्त्रालयमा आएको छ । त्यसलाई ध्यानमा राखेर सम्बन्धित नेपाली नियोगले त्यहाँको अवस्था मूल्यांकन गर्दै नेपाली नागरिकलाई आवश्यक सतर्कता अपनाउन आग्रह गरिरहेका छन् ।",
+  "age_h": 0.1
+ },
+ "no": 205,
+ "story_image": "20270102-1322-story.jpg",
+ "theme": "mint",
+ "image": "20270102-1322.jpg",
+ "arm_hook": "headline",
+ "experiment": "E1",
+ "reel_style": "fast",
+ "video": "20270102-1322.mp4",
+ "cover": "20270102-1322.jpg",
+ "type": "reel"
+}
